@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <script>
     document.documentElement.classList.add('js');
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
@@ -198,7 +198,7 @@
         <header class="section__head">
           <span class="section__num" data-i18n="sk.num">Yetkinlikler</span>
           <h2 data-i18n="sk.h">Bir mekatronik sistemin her katmanı</h2>
-          <p class="section__lead" data-i18n="sk.lead">Kavramdan çalışan prototipe: mekanik tasarım, elektronik, gömülü yazılım ve algı/karar katmanı.</p>
+          <p class="section__lead" data-i18n="sk.lead">Kavramdan çalışan prototipe: mekanik tasarım, elektronik, gömülü yazılım, robotik ve algı/karar katmanı.</p>
         </header>
         <div class="layers">
           <article class="layer reveal">
@@ -226,11 +226,20 @@
             </div>
             <h3 data-i18n="sk.3">Gömülü Sistemler &amp; Kontrol</h3>
             <p data-i18n="sk.3p">Bare-metal yazılım, haberleşme mimarisi, kapalı çevrim kontrol.</p>
-            <ul class="chips"><li>STM32 (HAL / register)</li><li>C · C++</li><li>CAN Bus</li><li>ROS2</li><li>MATLAB / Simulink</li><li>Linux</li></ul>
+            <ul class="chips"><li>STM32 (HAL / register)</li><li>C · C++</li><li>CAN Bus</li><li>MATLAB / Simulink</li><li>Linux</li></ul>
           </article>
           <article class="layer reveal">
             <div class="layer__head">
               <span class="layer__idx">L4</span>
+              <div class="layer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 8V4M9 4h6"/><circle cx="9.5" cy="13" r="1.2"/><circle cx="14.5" cy="13" r="1.2"/><path d="M2 12v3M22 12v3"/></svg></div>
+            </div>
+            <h3 data-i18n="sk.5">Robotik &amp; Otonom Sistemler</h3>
+            <p data-i18n="sk.5p">Robot modelleme ve simülasyon, sensör füzyonu, durum kestirimi.</p>
+            <ul class="chips"><li>ROS · ROS2</li><li>Gazebo</li><li>URDF</li><li>RViz</li><li data-i18n="sk.fus">Sensör füzyonu</li><li data-i18n="c.ekf">Kalman filtresi</li></ul>
+          </article>
+          <article class="layer reveal">
+            <div class="layer__head">
+              <span class="layer__idx">L5</span>
               <div class="layer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/></svg></div>
             </div>
             <h3 data-i18n="sk.4">Yapay Zekâ &amp; Bilgisayarlı Görü</h3>
@@ -586,7 +595,7 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=16"></script>
+  <script src="i18n.js?v=17"></script>
   <script src="main.js?v=8"></script>
 </body>
 </html>

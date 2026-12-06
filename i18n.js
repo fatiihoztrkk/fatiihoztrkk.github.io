@@ -70,7 +70,7 @@ const EN = {
 
   'sk.num': 'Skills',
   'sk.h': 'Every layer of a mechatronic system',
-  'sk.lead': 'From concept to working prototype: mechanical design, electronics, embedded software and the perception/decision layer.',
+  'sk.lead': 'From concept to working prototype: mechanical design, electronics, embedded software, robotics and the perception/decision layer.',
   'sk.1': 'Mechanical &amp; Manufacturing',
   'sk.1p': 'Mechanism design, precision positioning, prototype manufacturing.',
   'sk.3d': '3D printing',
@@ -81,6 +81,9 @@ const EN = {
   'sk.3p': 'Bare-metal firmware, communication architecture, closed-loop control.',
   'sk.4': 'AI &amp; Computer Vision',
   'sk.4p': 'Real-time image processing, object detection, deep learning.',
+  'sk.5': 'Robotics &amp; Autonomous Systems',
+  'sk.5p': 'Robot modeling and simulation, sensor fusion, state estimation.',
+  'sk.fus': 'Sensor fusion',
 
   'ex.num': 'Experience',
   'ex.h': 'From the lab to the field',

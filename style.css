@@ -159,7 +159,9 @@ p { margin: 0 0 1rem; }
 .badges li { font: 600 .74rem var(--mono); padding: 4px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
 
 /* Layers (skills) */
-.layers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.layers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.layer { grid-column: span 2; }
+.layer:nth-child(n+4) { grid-column: span 3; }
 .layer { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; transition: border-color .2s, transform .2s, box-shadow .2s; }
 .layer:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); transform: translateY(-3px); box-shadow: var(--shadow); }
 .layer__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
@@ -298,6 +300,8 @@ p { margin: 0 0 1rem; }
 @media (max-width: 1080px) {
   .nav__links { gap: 18px; }
   .layers { grid-template-columns: repeat(2, 1fr); }
+  .layer, .layer:nth-child(n+4) { grid-column: auto; }
+  .layer:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 960px) {
   .hero__inner { grid-template-columns: 1fr; gap: 40px; }
@@ -330,6 +334,7 @@ p { margin: 0 0 1rem; }
   .stats dd { font-size: 1.6rem; }
   .section { padding: 72px 0; }
   .layers { grid-template-columns: 1fr; }
+  .layer:last-child { grid-column: auto; }
   .project__body, .card__body { padding: 24px 20px; }
   .spec { grid-template-columns: 1fr; }
   .spec > div { border-right: 0; border-bottom: 1px solid var(--line); }
