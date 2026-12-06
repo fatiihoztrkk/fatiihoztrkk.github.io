@@ -28,7 +28,7 @@ window.EN_PAGE = {
   'ah.f.fund': 'Funding',
   'ah.f.lab': 'Laboratory',
   'ah.f.adv': 'Advisor',
-  'ah.f.adv.v': 'Prof. Hüseyin Üvet',
+  'ah.f.adv.v': 'Prof. Dr. Hüseyin Üvet',
   'ah.k1': 'Group diameter · 18 m, 150-shot average',
   'ah.k2': 'Target requirement, roughly 2× better',
   'ah.k3': 'Linear resolution per pulse',
