@@ -161,6 +161,8 @@ const EN = {
   'pu.num': 'Publications',
   'pu.h': 'Publications &amp; papers',
   'pu.conf': 'Conference',
+  'pu.wip': 'In preparation',
+  'pu.wip.d': 'Research paper · Currently being written',
 
   'co.num': 'Contact',
   'co.h': 'Let’s build the next system together.',

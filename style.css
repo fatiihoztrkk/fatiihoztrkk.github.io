@@ -255,6 +255,7 @@ p { margin: 0 0 1rem; }
 .pub h3 a { background-image: linear-gradient(var(--accent), var(--accent)); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .25s, color .2s; }
 .pub h3 a:hover { color: var(--accent); background-size: 100% 1px; }
 .pub p { margin: 0; font-size: .9rem; }
+.pub__venue--wip { color: var(--accent); border-style: dashed; border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
 .pub__venue { font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); border: 1px solid var(--line); padding: 4px 9px; border-radius: 6px; }
 
 /* Contact */
