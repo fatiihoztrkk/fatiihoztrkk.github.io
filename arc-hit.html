@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="ah.meta.title">ARC-HIT — Robotik Atış Standardizasyon Sistemi · Fatih Öztürk</title>
+  <meta name="description" data-i18n-attr="content:ah.meta.desc" content="ARC-HIT: oku her seferinde aynı açı ve kuvvetle atarak kusurlu okları tespit eden, yapay zekâ destekli robotik atış standardizasyon sistemi. Mekanik, elektronik, kinematik ve arayüz.">
+  <meta name="author" content="Fatih Öztürk">
+  <meta property="og:title" content="ARC-HIT — Robotik Atış Standardizasyon Sistemi">
+  <meta property="og:description" content="Yapay zekâ destekli robotik atış standardizasyon sistemi · TÜBİTAK 2209-B · YTÜ Mekatronik">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.fatihozturk.net/arc-hit.html">
+  <meta property="og:image" content="https://www.fatihozturk.net/assets/arc-hit/hero-corridor.webp">
+  <link rel="canonical" href="https://www.fatihozturk.net/arc-hit.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="arc-hit.css?v=2">
+  <script>
+    document.documentElement.classList.add('js');
+    document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang'), saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = (q === 'en' || q === 'tr') ? q : saved || ((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
+      window.__lang = lang;
+      if (lang === 'en') document.documentElement.classList.add('i18n-pending');
+    })();
+  </script>
+</head>
+<body class="ah">
+  <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a href="index.html" class="brand" data-i18n-attr="aria-label:ah.home" aria-label="Fatih Öztürk — ana sayfa">
+        <svg class="brand__mark" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+          <path class="arm-base" d="M5 31.5h14M8.5 31.5a4 4 0 0 1 8 0"/>
+          <g class="arm-j1">
+            <path class="arm-link" d="M12.5 27.5L19 13"/>
+            <g class="arm-j2">
+              <path class="arm-link" d="M19 13L29.5 17.5"/>
+              <path class="arm-grip" d="M29.5 17.5l2.6-2.4M29.5 17.5l2.2 3"/>
+              <circle class="arm-tip" cx="29.5" cy="17.5" r="1.9"/>
+            </g>
+            <circle class="arm-joint" cx="19" cy="13" r="2.5"/>
+          </g>
+          <circle class="arm-joint" cx="12.5" cy="27.5" r="2.5"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Fatih Öztürk</span>
+          <span class="brand__role" data-i18n="role">Mekatronik Mühendisi</span>
+        </span>
+      </a>
+      <nav class="nav__links" id="navLinks" data-i18n-attr="aria-label:ah.nav.menu" aria-label="Proje bölümleri">
+        <a href="#problem" data-i18n="ah.nav.problem">Problem</a>
+        <a href="#calisma" data-i18n="ah.nav.how">Çalışma</a>
+        <a href="#mekanik" data-i18n="ah.nav.mech">Mekanik</a>
+        <a href="#elektronik" data-i18n="ah.nav.elec">Elektronik</a>
+        <a href="#kinematik" data-i18n="ah.nav.kin">Kinematik</a>
+        <a href="#arayuz" data-i18n="ah.nav.ui">Arayüz</a>
+        <a href="#prototip" data-i18n="ah.nav.proto">Prototip</a>
+        <a href="#sonuclar" data-i18n="ah.nav.res">Sonuçlar</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--sm btn--primary nav__cv" href="assets/Fatih_Ozturk_CV_tr.pdf" data-cv target="_blank" rel="noopener">CV</a>
+        <button class="icon-btn lang-btn" id="langToggle" aria-label="Switch to English" title="English / Türkçe"><span id="langLabel">EN</span></button>
+        <button class="icon-btn" id="themeToggle" data-i18n-attr="aria-label:theme" aria-label="Tema değiştir">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn nav__burger" id="menuToggle" data-i18n-attr="aria-label:menu" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="ph">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="wrap">
+        <a class="ph__back" href="index.html#projeler"><span aria-hidden="true">←</span> <span data-i18n="ah.back">Tüm projeler</span></a>
+        <div class="ph__head">
+          <div>
+            <p class="ph__kicker" data-i18n="ah.kicker">Bitirme Projesi · Vitrin Proje</p>
+            <h1 class="ph__title">ARC-HIT</h1>
+            <p class="ph__full">Artificial Robotic Control &amp; High-Precision Insight Technology</p>
+          </div>
+          <div class="ph__intro">
+            <p class="lead" data-i18n="ah.lead">Yapay zekâ destekli robotik atış standardizasyon sistemi. Oku her seferinde <strong>aynı açıyla, aynı kuvvetle ve aynı koşullarda</strong> atarak insan kaynaklı değişkenliği ortadan kaldırıyor; geriye yalnızca okun kendi davranışı kalıyor.</p>
+            <div class="hero__cta">
+              <a href="#prototip" class="btn btn--primary">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span data-i18n="ah.cta.video">Demo videosunu izle</span>
+              </a>
+              <a href="assets/Ozturk_MEKON_2026.pdf" class="btn btn--ghost" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>
+                <span data-i18n="ah.cta.paper">MEKON 2026 bildirisi</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="ph__media">
+          <img src="assets/arc-hit/hero-corridor.webp" width="1800" height="1350" alt="ARC-HIT prototipi, ASIL Laboratuvarı koridorunda 18 m ötedeki hedefe dönük" data-i18n-attr="alt:ah.hero.alt" fetchpriority="high"
+               data-lb="hero" data-full="assets/arc-hit/hero-corridor.webp" data-cap-key="ah.hero.alt">
+          <figcaption class="ph__tag"><span class="ph__tag-dot"></span><span data-i18n="ah.hero.tag">18 m test hattı · ASIL Lab, YTÜ</span></figcaption>
+        </figure>
+
+        <dl class="ph__facts">
+          <div><dt data-i18n="ah.f.role">Rolüm</dt><dd data-i18n="ah.f.role.v">Ekip lideri · Sistem mimarı</dd></div>
+          <div><dt data-i18n="ah.f.time">Süre</dt><dd data-i18n="ah.f.time.v">Eyl 2025 — Haz 2026</dd></div>
+          <div><dt data-i18n="ah.f.fund">Destek</dt><dd>TÜBİTAK 2209-B</dd></div>
+          <div><dt data-i18n="ah.f.lab">Laboratuvar</dt><dd>ASIL · YTÜ</dd></div>
+          <div><dt data-i18n="ah.f.adv">Danışman</dt><dd data-i18n="ah.f.adv.v">Doç. Dr. Hüseyin Üvet</dd></div>
+        </dl>
+
+        <div class="kpis">
+          <div class="kpi reveal"><span class="kpi__v"><b data-count="42">42</b> mm</span><span class="kpi__l" data-i18n="ah.k1">Grupman çapı · 18 m, 150 atış ortalaması</span></div>
+          <div class="kpi reveal"><span class="kpi__v">≤ 80 mm</span><span class="kpi__l" data-i18n="ah.k2">Hedeflenen gereksinim — yaklaşık 2 kat daha iyi</span></div>
+          <div class="kpi reveal"><span class="kpi__v">3.125 µm</span><span class="kpi__l" data-i18n="ah.k3">Darbe başına doğrusal çözünürlük</span></div>
+          <div class="kpi reveal"><span class="kpi__v"><b data-count="4">4</b>× NEMA 23</span><span class="kpi__l" data-i18n="ah.k4">3 bağımsız hareket modülü</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROBLEM ================= -->
+    <section class="section" id="problem">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="ah.nav.problem">Problem</span>
+          <h2 data-i18n="ah.p.h">Sapmanın kaynağı ok mu, atış mı?</h2>
+        </header>
+        <div class="split">
+          <div class="prose">
+            <p data-i18n="ah.p.1">Okçulukta oklar antrenman ve yarışma boyunca sürekli darbe alır: hedef yüzeyine, birbirine ya da ıskaladığında sert zeminlere çarpar. Bu darbeler okta gözle fark edilmeyen <strong>çatlaklar ve eğilmeler</strong> bırakabilir ve okun uçuşunu bozar.</p>
+            <p data-i18n="ah.p.2">Kusurlu bir ok hedeften saptığında okçu çoğu zaman sorunu kendi tekniğinde arar; duruşunu, nişanını ya da bırakışını sorgular, hatta doğru olan tekniğini gereksiz yere değiştirir. En deneyimli okçu bile her atışı birebir aynı yapamadığı için sapmanın kaynağı kesin olarak ayırt edilemez.</p>
+            <p data-i18n="ah.p.3"><strong>ARC-HIT bu belirsizliği ortadan kaldırmak için geliştirildi.</strong> İnsan faktörünü denklemden çıkardığımızda, hedefteki her sapma artık okun kendisi hakkında bir veri olur.</p>
+          </div>
+          <figure class="shot shot--target reveal">
+            <img src="assets/arc-hit/test-target-t.webp" width="556" height="741" loading="lazy" alt="İki farklı okun hedefteki grupları" data-i18n-attr="alt:ah.p.fig"
+                 data-lb="problem" data-full="assets/arc-hit/test-target.webp" data-cap-key="ah.p.fig">
+            <figcaption data-i18n="ah.p.fig">Aynı koşullarda atılan iki farklı okun hedefteki grupları: grupların ayrışması okun karakterini ortaya koyar.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="sub-h" data-i18n="ah.m.h">İki aşamalı test yöntemi</h3>
+        <ol class="method">
+          <li class="reveal"><span class="method__n">1</span><h4 data-i18n="ah.m.1">Referans dağılımı</h4><p data-i18n="ah.m.1p">Sağlam olduğu bilinen bir okla tekrarlı atışlar yapılır ve hedefte bir referans grup oluşturulur.</p></li>
+          <li class="reveal"><span class="method__n">2</span><h4 data-i18n="ah.m.2">Test atışları</h4><p data-i18n="ah.m.2p">Test edilen ok birebir aynı açı, kuvvet ve koşullarda atılır.</p></li>
+          <li class="reveal"><span class="method__n">3</span><h4 data-i18n="ah.m.3">İstatistiksel karşılaştırma</h4><p data-i18n="ah.m.3p">Grup çapı, yatay/dikey dağılım ve grup merkezinin nişan noktasından kayması referansla karşılaştırılır.</p></li>
+          <li class="reveal method__out"><span class="method__n">✓</span><h4 data-i18n="ah.m.4">Sayısal karar</h4><p data-i18n="ah.m.4p">Ok, ölçülebilir bir sonuçla <strong>“sağlam”</strong> ya da <strong>“kusurlu”</strong> olarak sınıflandırılır.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section section--alt" id="calisma">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="ah.nav.how">Çalışma</span>
+          <h2 data-i18n="ah.h.h">Nasıl çalışıyor?</h2>
+          <p class="section__lead" data-i18n="ah.h.lead">Mekanik, elektronik ve yazılımın tek bir kapalı çevrimde birlikte çalıştığı mekatronik bir platform. Her test aynı referans noktasından başlar ve insan eli değmeden tamamlanır.</p>
+        </header>
+        <ol class="flow" id="flow">
+          <li class="flow__step reveal"><span class="flow__n">01</span><h3 data-i18n="ah.h.1">Kendini kalibre eder</h3><p data-i18n="ah.h.1p">Eksenler limit anahtarlarına kadar giderek başlangıç konumlarını bulur; her test aynı sıfır noktasından başlar.</p><span class="flow__hw">Limit switch · Homing</span></li>
+          <li class="flow__step reveal"><span class="flow__n">02</span><h3 data-i18n="ah.h.2">Hedefi görür</h3><p data-i18n="ah.h.2p">Raspberry Pi 5 üzerinde çalışan OpenCV tabanlı yazılım kamera görüntüsünden hedefi tespit eder ve gereken nişan düzeltmesini hesaplar.</p><span class="flow__hw">Raspberry Pi 5 · OpenCV</span></li>
+          <li class="flow__step reveal"><span class="flow__n">03</span><h3 data-i18n="ah.h.3">Balistiği hesaplar</h3><p data-i18n="ah.h.3p">Yay çekme kuvveti, ok ağırlığı ve yükseklik farkından atış açısı ve gereken motor konumu hesaplanır.</p><span class="flow__hw" data-i18n="ah.h.3hw">Balistik model</span></li>
+          <li class="flow__step reveal"><span class="flow__n">04</span><h3 data-i18n="ah.h.4">Hassas nişan alır</h3><p data-i18n="ah.h.4p">STM32 tabanlı kontrol kartı step motorları sürer; vidalı mil dönüşü hassas doğrusal harekete, o da atış açısına dönüşür. PI kontrolcü konumu sabitler.</p><span class="flow__hw">STM32 · PI · Ball screw</span></li>
+          <li class="flow__step reveal"><span class="flow__n">05</span><h3 data-i18n="ah.h.5">Atışı yapar</h3><p data-i18n="ah.h.5p">Çekme kuvveti yük hücresiyle izlenir; ok, insan eli değmeden mekanik bırakıcıyla serbest bırakılır.</p><span class="flow__hw">HX711 · Servo</span></li>
+          <li class="flow__step reveal"><span class="flow__n">06</span><h3 data-i18n="ah.h.6">Sonucu analiz eder</h3><p data-i18n="ah.h.6p">Kamera isabet noktasını koordinat olarak kaydeder; grup dağılımı, yatay/dikey sapma ve merkez kayması hesaplanır.</p><span class="flow__hw" data-i18n="ah.h.6hw">Grup istatistikleri</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= MECHANICS ================= -->
+    <section class="section" id="mekanik">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="ah.nav.mech">Mekanik</span>
+          <h2 data-i18n="ah.me.h">Rijit gövde, mikron seviyesinde hareket</h2>
+          <p class="section__lead" data-i18n="ah.me.lead">Yayın 34 lbf’e (≈151 N) varan çekme kuvvetini ve atış anındaki dinamik yükleri esnemeden taşıyan, aynı zamanda nişan açısını mikron seviyesinde ayarlayabilen modüler bir yapı.</p>
+        </header>
+
+        <div class="split split--wide">
+          <figure class="shot reveal">
+            <img src="assets/arc-hit/sketch-t.webp" width="760" height="570" loading="lazy" alt="Beyaz tahtadaki ilk konsept çizimi" data-i18n-attr="alt:ah.me.sketch"
+                 data-lb="mech" data-full="assets/arc-hit/sketch.webp" data-cap-key="ah.me.sketch">
+            <figcaption data-i18n="ah.me.sketch">Her şey bir beyaz tahtada başladı: ilk konsept çizimi ve ana ölçüler.</figcaption>
+          </figure>
+          <div>
+            <h3 class="sub-h sub-h--tight" data-i18n="ah.me.design">Tasarım kararları</h3>
+            <dl class="specs">
+              <div><dt data-i18n="ah.me.s1">Şasi</dt><dd data-i18n="ah.me.s1v">20×40 mm alüminyum <b>6063-T5</b> sigma profiller; modüler, rijit ve hafif.</dd></div>
+              <div><dt data-i18n="ah.me.s2">Tahrik</dt><dd data-i18n="ah.me.s2v"><b>FSU 1605</b> bilyalı vidalı mil (Ø16 mm, 5 mm hatve) — sürtünme ve boşluk minimumda.</dd></div>
+              <div><dt data-i18n="ah.me.s3">Motor</dt><dd data-i18n="ah.me.s3v"><b>NEMA 23</b> step motor, <b>TB6600</b> sürücü ile 1/8 mikroadım.</dd></div>
+              <div><dt data-i18n="ah.me.s4">Kılavuz</dt><dd data-i18n="ah.me.s4v">Bilyalı <b>lineer kızak</b> ve araba; ön yüklemeyle sıfır boşluk, çok eksenli yük taşıma.</dd></div>
+              <div><dt data-i18n="ah.me.s5">Mekanizma</dt><dd data-i18n="ah.me.s5v">Kaldıraç prensibi: doğrusal hareket, pivot üzerinden <b>yükseliş açısına</b> dönüşür.</dd></div>
+              <div><dt data-i18n="ah.me.s6">Strok</dt><dd data-i18n="ah.me.s6v"><b>400 mm</b> ile sınırlı — eğilme kaynaklı konum hatası önlenir.</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Render ↔ Prototip karşılaştırma -->
+        <h3 class="sub-h" data-i18n="ah.me.cmp">Tasarımdan gerçeğe</h3>
+        <p class="sub-lead" data-i18n="ah.me.cmp.p">CAD modeli ile üretilen prototip yan yana. Kartlardaki düğmeyle görünüm arasında geçiş yapabilirsiniz.</p>
+        <div class="pairs">
+          <figure class="pair reveal" data-mode="render">
+            <div class="pair__stage">
+              <img class="pair__render" src="assets/arc-hit/render-front-t.webp" width="760" height="760" loading="lazy" alt="Tüm sistemin CAD render görüntüsü" data-i18n-attr="alt:ah.pair.1"
+                   data-lb="mech" data-full="assets/arc-hit/render-front.webp" data-cap-key="ah.pair.1">
+              <img class="pair__photo" src="assets/arc-hit/proto-cutout-t.webp" width="561" height="760" loading="lazy" alt="Tamamlanmış prototip" data-i18n-attr="alt:ah.pair.1b"
+                   data-lb="mech" data-full="assets/arc-hit/proto-cutout.webp" data-cap-key="ah.pair.1b">
+            </div>
+            <figcaption>
+              <span data-i18n="ah.pair.1t">Genel montaj</span>
+              <span class="seg" role="group"><button type="button" data-show="render" class="is-on">Render</button><button type="button" data-show="photo" data-i18n="ah.proto">Prototip</button></span>
+            </figcaption>
+          </figure>
+          <figure class="pair reveal" data-mode="render">
+            <div class="pair__stage">
+              <img class="pair__render" src="assets/arc-hit/render-chassis-t.webp" width="760" height="608" loading="lazy" alt="Lineer eksenli şasinin render görüntüsü" data-i18n-attr="alt:ah.pair.2"
+                   data-lb="mech" data-full="assets/arc-hit/render-chassis.webp" data-cap-key="ah.pair.2">
+              <img class="pair__photo" src="assets/arc-hit/build-04-axes-t.webp" width="760" height="570" loading="lazy" alt="Lineer eksenlerin şasiye montajı" data-i18n-attr="alt:ah.pair.2b"
+                   data-lb="mech" data-full="assets/arc-hit/build-04-axes.webp" data-cap-key="ah.pair.2b">
+            </div>
+            <figcaption>
+              <span data-i18n="ah.pair.2t">Şasi ve lineer eksenler</span>
+              <span class="seg" role="group"><button type="button" data-show="render" class="is-on">Render</button><button type="button" data-show="photo" data-i18n="ah.proto">Prototip</button></span>
+            </figcaption>
+          </figure>
+          <figure class="pair reveal" data-mode="render">
+            <div class="pair__stage">
+              <img class="pair__render" src="assets/arc-hit/render-head-t.webp" width="760" height="760" loading="lazy" alt="Yay bağlantısı ve pivot kafasının render görüntüsü" data-i18n-attr="alt:ah.pair.3"
+                   data-lb="mech" data-full="assets/arc-hit/render-head.webp" data-cap-key="ah.pair.3">
+              <img class="pair__photo" src="assets/arc-hit/proto-pivot-t.webp" width="570" height="760" loading="lazy" alt="Yay pivot kafasının prototip hali" data-i18n-attr="alt:ah.pair.3b"
+                   data-lb="mech" data-full="assets/arc-hit/proto-pivot.webp" data-cap-key="ah.pair.3b">
+            </div>
+            <figcaption>
+              <span data-i18n="ah.pair.3t">Yay bağlantısı ve pivot</span>
+              <span class="seg" role="group"><button type="button" data-show="render" class="is-on">Render</button><button type="button" data-show="photo" data-i18n="ah.proto">Prototip</button></span>
+            </figcaption>
+          </figure>
+          <figure class="pair reveal" data-mode="render">
+            <div class="pair__stage">
+              <img class="pair__render" src="assets/arc-hit/render-base-t.webp" width="760" height="760" loading="lazy" alt="Gövde ve elektronik tepsisinin render görüntüsü" data-i18n-attr="alt:ah.pair.4"
+                   data-lb="mech" data-full="assets/arc-hit/render-base.webp" data-cap-key="ah.pair.4">
+              <img class="pair__photo" src="assets/arc-hit/build-07-columns-t.webp" width="570" height="760" loading="lazy" alt="Gövde, kolonlar ve sinyal kulesinin montajı" data-i18n-attr="alt:ah.pair.4b"
+                   data-lb="mech" data-full="assets/arc-hit/build-07-columns.webp" data-cap-key="ah.pair.4b">
+            </div>
+            <figcaption>
+              <span data-i18n="ah.pair.4t">Gövde ve elektronik tepsisi</span>
+              <span class="seg" role="group"><button type="button" data-show="render" class="is-on">Render</button><button type="button" data-show="photo" data-i18n="ah.proto">Prototip</button></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Render galerisi -->
+        <h3 class="sub-h" data-i18n="ah.me.renders">CAD render galerisi</h3>
+        <div class="gallery gallery--renders">
+          <figure class="g g--wide reveal"><img src="assets/arc-hit/render-iso-t.webp" width="760" height="760" loading="lazy" alt="İzometrik görünüm" data-i18n-attr="alt:ah.r.1" data-lb="renders" data-full="assets/arc-hit/render-iso.webp" data-cap-key="ah.r.1"><figcaption data-i18n="ah.r.1">İzometrik görünüm</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/render-back-t.webp" width="760" height="760" loading="lazy" alt="Arka görünüm" data-i18n-attr="alt:ah.r.2" data-lb="renders" data-full="assets/arc-hit/render-back.webp" data-cap-key="ah.r.2"><figcaption data-i18n="ah.r.2">Arka görünüm ve kaldıraç kolu</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/render-angle-t.webp" width="760" height="760" loading="lazy" alt="Yükseltilmiş nişan konumu" data-i18n-attr="alt:ah.r.3" data-lb="renders" data-full="assets/arc-hit/render-angle.webp" data-cap-key="ah.r.3"><figcaption data-i18n="ah.r.3">Yükseltilmiş nişan konumu</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/render-side-t.webp" width="760" height="608" loading="lazy" alt="Yan görünüm" data-i18n-attr="alt:ah.r.4" data-lb="renders" data-full="assets/arc-hit/render-side.webp" data-cap-key="ah.r.4"><figcaption data-i18n="ah.r.4">Yan görünüm — atış hattı</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/render-axis-t.webp" width="760" height="428" loading="lazy" alt="Üst eksen ve kamera kutusu" data-i18n-attr="alt:ah.r.5" data-lb="renders" data-full="assets/arc-hit/render-axis.webp" data-cap-key="ah.r.5"><figcaption data-i18n="ah.r.5">Üst eksen, bırakıcı ve kamera kutusu</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/render-top-t.webp" width="760" height="428" loading="lazy" alt="Üstten görünüm" data-i18n-attr="alt:ah.r.6" data-lb="renders" data-full="assets/arc-hit/render-top.webp" data-cap-key="ah.r.6"><figcaption data-i18n="ah.r.6">Üstten görünüm — iki lineer modül</figcaption></figure>
+        </div>
+
+        <!-- Montaj süreci -->
+        <div class="build-head">
+          <div>
+            <h3 class="sub-h sub-h--tight" data-i18n="ah.b.h">Montaj süreci</h3>
+            <p class="sub-lead" data-i18n="ah.b.p">Boş bir şasiden atış yapan bir robota: üretim ve montajın 10 adımı.</p>
+          </div>
+          <div class="strip-nav">
+            <button type="button" class="icon-btn" data-strip="-1" data-i18n-attr="aria-label:ah.prev" aria-label="Önceki"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button type="button" class="icon-btn" data-strip="1" data-i18n-attr="aria-label:ah.next" aria-label="Sonraki"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <ol class="strip" id="buildStrip">
+          <li><figure><img src="assets/arc-hit/build-01-frame-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-01-frame.webp" data-cap-key="ah.b.1"><figcaption><span class="strip__n">01</span><span data-i18n="ah.b.1">Şasi, CAD modeli ekrandayken sigma profillerle kuruluyor</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-02-joint-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-02-joint.webp" data-cap-key="ah.b.2"><figcaption><span class="strip__n">02</span><span data-i18n="ah.b.2">Köşe bağlantıları: rijitliğin kaynağı</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-03-screw-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-03-screw.webp" data-cap-key="ah.b.3"><figcaption><span class="strip__n">03</span><span data-i18n="ah.b.3">NEMA 23 ve bilyalı vidalı mil tahrik modülü</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-04-axes-t.webp" width="760" height="570" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-04-axes.webp" data-cap-key="ah.b.4"><figcaption><span class="strip__n">04</span><span data-i18n="ah.b.4">Lineer eksenler şasiye yerleşiyor</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-05-carriage-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-05-carriage.webp" data-cap-key="ah.b.5"><figcaption><span class="strip__n">05</span><span data-i18n="ah.b.5">Taşıyıcı tabla ve mil hizalaması</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-06-tray-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-06-tray.webp" data-cap-key="ah.b.6"><figcaption><span class="strip__n">06</span><span data-i18n="ah.b.6">Elektronik tepsisi gövdenin altına entegre ediliyor</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-07-columns-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-07-columns.webp" data-cap-key="ah.b.7"><figcaption><span class="strip__n">07</span><span data-i18n="ah.b.7">Kolonlar, pivot ve durum ışığı kulesi</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-08-bow-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-08-bow.webp" data-cap-key="ah.b.8"><figcaption><span class="strip__n">08</span><span data-i18n="ah.b.8">Yay sisteme ilk kez bağlanıyor</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-09-release-t.webp" width="760" height="570" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-09-release.webp" data-cap-key="ah.b.9"><figcaption><span class="strip__n">09</span><span data-i18n="ah.b.9">Çekme arabası ve servo tetik mekanizması</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-10-trigger-t.webp" width="760" height="615" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-10-trigger.webp" data-cap-key="ah.b.10"><figcaption><span class="strip__n">10</span><span data-i18n="ah.b.10">Mekanik bırakıcı ve yük hücresi</span></figcaption></figure></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= ELECTRONICS ================= -->
+    <section class="section section--alt" id="elektronik">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="ah.nav.elec">Elektronik</span>
+          <h2 data-i18n="ah.e.h">Ekibimizin tasarladığı kontrol kartı</h2>
+          <p class="section__lead" data-i18n="ah.e.lead">Üst seviye görüntü işleme ile gerçek zamanlı hareket kontrolünü birbirinden ayıran iki katmanlı mimari. Motor gürültüsü, sensör ve mantık hatlarından ayrı güç hatlarıyla yalıtıldı.</p>
+        </header>
+
+        <!-- Mimari diyagram -->
+        <figure class="arch reveal" data-i18n-attr="aria-label:ah.e.arch" aria-label="ARC-HIT elektronik sistem mimarisi">
+          <svg viewBox="0 0 980 360" role="img">
+            <defs>
+              <marker id="ea" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="a-arrow"/></marker>
+            </defs>
+            <text x="20" y="22" class="a-layer" data-i18n="ah.e.l1">ALGI · KARAR</text>
+            <text x="20" y="142" class="a-layer" data-i18n="ah.e.l2">GERÇEK ZAMANLI KONTROL</text>
+            <text x="20" y="262" class="a-layer" data-i18n="ah.e.l3">GÜÇ · AKTÜATÖR · SENSÖR</text>
+            <line x1="20" y1="120" x2="960" y2="120" class="a-sep"/>
+            <line x1="20" y1="240" x2="960" y2="240" class="a-sep"/>
+
+            <g class="a-box"><rect x="40" y="36" width="170" height="64" rx="10"/><text x="125" y="63" data-i18n="ah.e.cam">Hedef kamerası</text><text x="125" y="82" class="a-sub">USB · OpenCV</text></g>
+            <g class="a-box a-box--key"><rect x="300" y="36" width="220" height="64" rx="10"/><text x="410" y="63">Raspberry Pi 5</text><text x="410" y="82" class="a-sub" data-i18n="ah.e.pi">Görüntü işleme · Arayüz</text></g>
+            <g class="a-box"><rect x="610" y="36" width="170" height="64" rx="10"/><text x="695" y="63" data-i18n="ah.e.gui">Kullanıcı arayüzü</text><text x="695" y="82" class="a-sub" data-i18n="ah.e.gui2">Dokunmatik ekran</text></g>
+
+            <g class="a-box a-box--key"><rect x="300" y="156" width="220" height="64" rx="10"/><text x="410" y="183">STM32F446RE</text><text x="410" y="202" class="a-sub" data-i18n="ah.e.mcu">Özel PCB · PI kontrol</text></g>
+            <g class="a-box"><rect x="610" y="156" width="170" height="64" rx="10"/><text x="695" y="183">4× TB6600</text><text x="695" y="202" class="a-sub" data-i18n="ah.e.drv">1/8 mikroadım · izole</text></g>
+            <g class="a-box"><rect x="40" y="156" width="170" height="64" rx="10"/><text x="125" y="183" data-i18n="ah.e.limit">Limit anahtarları</text><text x="125" y="202" class="a-sub">Homing</text></g>
+
+            <g class="a-box"><rect x="40" y="276" width="170" height="64" rx="10"/><text x="125" y="303" data-i18n="ah.e.psu">24 V güç kaynağı</text><text x="125" y="322" class="a-sub">3.3 V · 5 V · 5 V Pi</text></g>
+            <g class="a-box"><rect x="250" y="276" width="150" height="64" rx="10"/><text x="325" y="303">BNO055</text><text x="325" y="322" class="a-sub" data-i18n="ah.e.imu">IMU · açı</text></g>
+            <g class="a-box"><rect x="420" y="276" width="150" height="64" rx="10"/><text x="495" y="303">HX711</text><text x="495" y="322" class="a-sub" data-i18n="ah.e.lc">Yük hücresi · kuvvet</text></g>
+            <g class="a-box"><rect x="610" y="276" width="170" height="64" rx="10"/><text x="695" y="303">4× NEMA 23</text><text x="695" y="322" class="a-sub" data-i18n="ah.e.mot">3 hareket modülü</text></g>
+            <g class="a-box"><rect x="810" y="276" width="140" height="64" rx="10"/><text x="880" y="303" data-i18n="ah.e.servo">Servo tetik</text><text x="880" y="322" class="a-sub">PWM</text></g>
+
+            <path d="M210 68 H296" class="a-flow" marker-end="url(#ea)"/>
+            <path d="M520 68 H606" class="a-flow" marker-end="url(#ea)"/>
+            <path d="M396 100 V152" class="a-flow" marker-end="url(#ea)"/>
+            <path d="M424 152 V104" class="a-flow a-flow--back" marker-end="url(#ea)"/>
+            <text x="444" y="131" class="a-lbl">UART</text>
+            <path d="M520 188 H606" class="a-flow" marker-end="url(#ea)"/>
+            <path d="M695 220 V272" class="a-flow" marker-end="url(#ea)"/>
+            <path d="M210 188 H296" class="a-flow" marker-end="url(#ea)"/>
+            <path d="M325 276 V224" class="a-flow a-flow--back" marker-end="url(#ea)"/>
+            <path d="M495 276 V224" class="a-flow a-flow--back" marker-end="url(#ea)"/>
+            <path d="M520 208 H800 Q880 208 880 250 V272" class="a-flow" marker-end="url(#ea)"/>
+            <path d="M125 276 V256 Q125 248 133 248 H250" class="a-pwr"/>
+          </svg>
+          <figcaption data-i18n="ah.e.arch">Sistem mimarisi: algı katmanı Raspberry Pi 5’te, gerçek zamanlı kontrol STM32’de.</figcaption>
+        </figure>
+
+        <div class="split split--elec">
+          <!-- PCB -->
+          <div class="pcb reveal" data-mode="top">
+            <div class="pcb__stage">
+              <img class="pcb__top" src="assets/arc-hit/pcb-3d-top-t.webp" width="760" height="410" loading="lazy" alt="Kontrol kartının 3B görünümü — üst yüz" data-i18n-attr="alt:ah.e.pcb1" data-lb="pcb" data-full="assets/arc-hit/pcb-3d-top.webp" data-cap-key="ah.e.pcb1">
+              <img class="pcb__bot" src="assets/arc-hit/pcb-3d-bottom-t.webp" width="760" height="410" loading="lazy" alt="Kontrol kartının 3B görünümü — alt yüz" data-i18n-attr="alt:ah.e.pcb2" data-lb="pcb" data-full="assets/arc-hit/pcb-3d-bottom.webp" data-cap-key="ah.e.pcb2">
+            </div>
+            <div class="pcb__bar">
+              <span class="pcb__title" data-i18n="ah.e.pcbt">Kontrol kartı · 3B</span>
+              <span class="seg" role="group"><button type="button" data-show="top" class="is-on" data-i18n="ah.e.top">Üst yüz</button><button type="button" data-show="bot" data-i18n="ah.e.bot">Alt yüz</button></span>
+            </div>
+          </div>
+          <dl class="specs specs--elec">
+            <div><dt>MCU</dt><dd data-i18n="ah.e.s1"><b>STM32F446RE</b> — 4 step motor, servo, sensörler ve Raspberry Pi ile UART haberleşmesi.</dd></div>
+            <div><dt data-i18n="ah.e.s2t">Sürücüler</dt><dd data-i18n="ah.e.s2"><b>4× TB6600</b>, optokuplör izolasyonlu; Modül 1 senkron çift eksen (M1+M2), Modül 2 ve 3 tek eksen.</dd></div>
+            <div><dt data-i18n="ah.e.s3t">Güç</dt><dd data-i18n="ah.e.s3">24 V girişten üç ayrı regülatör: <b>LM2596S-3.3</b> mantık, <b>LM2596S-5.0</b> servo, <b>XL4015</b> Raspberry Pi.</dd></div>
+            <div><dt data-i18n="ah.e.s4t">Sensörler</dt><dd data-i18n="ah.e.s4"><b>BNO055</b> IMU ile atış açısı, <b>HX711</b> + yük hücresi ile gerçek zamanlı çekme kuvveti.</dd></div>
+            <div><dt data-i18n="ah.e.s5t">Tasarım</dt><dd data-i18n="ah.e.s5">KiCad’de hiyerarşik şema ve 2 katmanlı PCB; önce delikli plakette doğrulandı.</dd></div>
+          </dl>
+        </div>
+
+        <!-- Şema görüntüleyici -->
+        <h3 class="sub-h" data-i18n="ah.e.sch">Devre şemaları</h3>
+        <div class="tabs reveal" data-tabs>
+          <div class="tabs__list" role="tablist">
+            <button role="tab" class="is-on" data-tab="0" data-i18n="ah.e.t0">Ana şema</button>
+            <button role="tab" data-tab="1">MCU</button>
+            <button role="tab" data-tab="2" data-i18n="ah.e.t2">Güç</button>
+            <button role="tab" data-tab="3" data-i18n="ah.e.t3">Motor arayüzü</button>
+            <button role="tab" data-tab="4" data-i18n="ah.e.t4">Sensörler</button>
+          </div>
+          <div class="tabs__panel is-on" data-panel="0">
+            <figure class="sch"><img src="assets/arc-hit/sch-main.webp" width="1088" height="706" loading="lazy" alt="Hiyerarşik ana şema" data-i18n-attr="alt:ah.e.c0" data-lb="sch" data-full="assets/arc-hit/sch-main.webp" data-cap-key="ah.e.c0"></figure>
+            <p class="tabs__cap" data-i18n="ah.e.c0">Hiyerarşik ana şema: güç dağıtımı, MCU, motor sürücü arayüzü ve sensör blokları arasındaki bağlantılar.</p>
+          </div>
+          <div class="tabs__panel" data-panel="1">
+            <figure class="sch"><img src="assets/arc-hit/sch-stm32.webp" width="883" height="790" loading="lazy" alt="STM32F446RE şeması" data-i18n-attr="alt:ah.e.c1" data-lb="sch" data-full="assets/arc-hit/sch-stm32.webp" data-cap-key="ah.e.c1"></figure>
+            <p class="tabs__cap" data-i18n="ah.e.c1">STM32F446RE: 8 MHz kristal, SWD programlama, step/dir/enable hatları, servo PWM, I²C ve Raspberry Pi UART bağlantısı.</p>
+          </div>
+          <div class="tabs__panel" data-panel="2">
+            <figure class="sch"><img src="assets/arc-hit/sch-power.webp" width="1230" height="630" loading="lazy" alt="Güç şeması" data-i18n-attr="alt:ah.e.c2" data-lb="sch" data-full="assets/arc-hit/sch-power.webp" data-cap-key="ah.e.c2"></figure>
+            <p class="tabs__cap" data-i18n="ah.e.c2">24 V girişten üç anahtarlamalı regülatör: 3.3 V mantık, 5 V servo ve 5 V Raspberry Pi hatları birbirinden ayrı.</p>
+          </div>
+          <div class="tabs__panel" data-panel="3">
+            <figure class="sch"><img src="assets/arc-hit/sch-motor.webp" width="1009" height="621" loading="lazy" alt="Motor sürücü arayüzü şeması" data-i18n-attr="alt:ah.e.c3" data-lb="sch" data-full="assets/arc-hit/sch-motor.webp" data-cap-key="ah.e.c3"></figure>
+            <p class="tabs__cap" data-i18n="ah.e.c3">Dört TB6600 sürücüye step/dir/enable çıkışları, filtrelenmiş limit anahtarı girişleri ve servo konnektörü.</p>
+          </div>
+          <div class="tabs__panel" data-panel="4">
+            <figure class="sch"><img src="assets/arc-hit/sch-sensor.webp" width="1114" height="545" loading="lazy" alt="Sensör şeması" data-i18n-attr="alt:ah.e.c4" data-lb="sch" data-full="assets/arc-hit/sch-sensor.webp" data-cap-key="ah.e.c4"></figure>
+            <p class="tabs__cap" data-i18n="ah.e.c4">BNO055 IMU (I²C) ve yük hücresi için HX711 24-bit ADC: açı ve çekme kuvveti ölçümü.</p>
+          </div>
+        </div>
+
+        <!-- Prototipten karta -->
+        <h3 class="sub-h" data-i18n="ah.e.evo">Delikli plaketten sisteme</h3>
+        <div class="gallery gallery--elec">
+          <figure class="g reveal"><img src="assets/arc-hit/elec-proto-top-t.webp" width="760" height="570" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-proto-top.webp" data-cap-key="ah.e.g1"><figcaption data-i18n="ah.e.g1">İlk prototip: Nucleo kartı ve delikli plakette konnektörler</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/elec-proto-wiring-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-proto-wiring.webp" data-cap-key="ah.e.g2"><figcaption data-i18n="ah.e.g2">Prototip kartın arka yüzü: elle yapılan kablolama</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/elec-tray-render-t.webp" width="760" height="428" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-tray-render.webp" data-cap-key="ah.e.g3"><figcaption data-i18n="ah.e.g3">Elektronik tepsisinin CAD yerleşimi</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/elec-tray-t.webp" width="760" height="570" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-tray.webp" data-cap-key="ah.e.g4"><figcaption data-i18n="ah.e.g4">Montajlanmış tepsi: güç kaynağı, sürücüler, röleler ve kontrol kartı</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/elec-bench-t.webp" width="760" height="570" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-bench.webp" data-cap-key="ah.e.g5"><figcaption data-i18n="ah.e.g5">Tezgâh testi: motorlar, sürücüler ve sinyal kulesi birlikte</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KINEMATICS ================= -->
+    <section class="section" id="kinematik">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="ah.nav.kin">Kinematik</span>
+          <h2 data-i18n="ah.k.h">Doğrusal hareketten atış açısına</h2>
+          <p class="section__lead" data-i18n="ah.k.lead">Vidalı milin doğrusal hareketi, kaldıraç mekanizması üzerinden yükseliş açısına dönüşür. Ters kinematik model, kontrol yazılımının “milimetre” ile “derece” arasında doğrudan çeviri yapmasını sağlar.</p>
+        </header>
+
+        <div class="kin">
+          <div class="kin__viewer reveal">
+            <div class="kin__stage" id="kinStage">
+              <img src="assets/arc-hit/kin-1.webp" width="560" height="420" alt="Ters kinematik simülasyonu" data-i18n-attr="alt:ah.k.sim" class="is-on">
+              <img src="assets/arc-hit/kin-2.webp" width="560" height="420" alt="" loading="lazy">
+              <img src="assets/arc-hit/kin-3.webp" width="560" height="420" alt="" loading="lazy">
+              <img src="assets/arc-hit/kin-4.webp" width="560" height="420" alt="" loading="lazy">
+            </div>
+            <div class="kin__ctrl">
+              <button type="button" class="icon-btn" id="kinPlay" data-i18n-attr="aria-label:ah.k.play" aria-label="Oynat / duraklat">
+                <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+              </button>
+              <input type="range" id="kinRange" min="0" max="3" step="1" value="0" data-i18n-attr="aria-label:ah.k.slider" aria-label="Taşıyıcı konumu">
+              <output class="kin__read" id="kinRead"><span>X = <b>0.0</b> cm</span><span>α = <b>0.00°</b></span></output>
+            </div>
+            <p class="kin__cap" data-i18n="ah.k.sim">MATLAB ters kinematik simülasyonu: taşıyıcının X konumu arttıkça kaldıraç yükselir ve atış açısı α büyür.</p>
+          </div>
+
+          <div class="kin__math reveal">
+            <h3 class="sub-h sub-h--tight" data-i18n="ah.k.model">Ters kinematik model</h3>
+            <ol class="eq">
+              <li><code>d = √(y² + L<sub>bottom</sub>²)</code><span data-i18n="ah.k.e1">Pivot ile referans arası köşegen</span></li>
+              <li><code>φ = arctan(L<sub>bottom</sub> / y)</code><span data-i18n="ah.k.e2">Köşegenin yatayla açısı</span></li>
+              <li><code>L<sub>bottom</sub>² = L<sub>joint</sub>² + d² − 2·L<sub>joint</sub>·d·cos γ</code><span data-i18n="ah.k.e3">Kosinüs teoremi</span></li>
+              <li><code>α = φ − γ</code><span data-i18n="ah.k.e4">Yükseliş açısı</span></li>
+            </ol>
+            <h3 class="sub-h sub-h--tight" data-i18n="ah.k.res">Çözünürlük zinciri</h3>
+            <div class="chain">
+              <div><b>200</b><span data-i18n="ah.k.c1">tam adım / tur</span></div>
+              <i>× 8</i>
+              <div><b>1600</b><span data-i18n="ah.k.c2">darbe / tur</span></div>
+              <i>÷</i>
+              <div><b>5 mm</b><span data-i18n="ah.k.c3">hatve</span></div>
+              <i>=</i>
+              <div class="chain__out"><b>3.125 µm</b><span data-i18n="ah.k.c4">darbe başına</span></div>
+            </div>
+            <p class="muted small" data-i18n="ah.k.note">Bu doğrusal çözünürlük, çalışma aralığı boyunca <b>0.05–0.19 m°/darbe</b> açısal çözünürlüğe karşılık gelir; 18 m atış için gereken açı 2.54°. Ayrıntılar MEKON 2026 bildirisinde.</p>
+            <a class="link-arrow" href="assets/Ozturk_MEKON_2026.pdf" target="_blank" rel="noopener"><span data-i18n="ah.k.paper">Bildiriyi oku (PDF)</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTERFACE ================= -->
+    <section class="section section--alt" id="arayuz">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="ah.nav.ui">Arayüz</span>
+          <h2 data-i18n="ah.u.h">Tek ekrandan tam kontrol</h2>
+          <p class="section__lead" data-i18n="ah.u.lead">Kalibrasyondan atışa, balistik hesaptan sonuç analizine kadar tüm test süreci tek bir arayüzden yönetiliyor.</p>
+        </header>
+        <div class="ui reveal" data-tabs>
+          <div class="tabs__list" role="tablist">
+            <button role="tab" class="is-on" data-tab="0" data-i18n="ah.u.t0">Ana panel</button>
+            <button role="tab" data-tab="1" data-i18n="ah.u.t1">Kalibrasyon</button>
+            <button role="tab" data-tab="2" data-i18n="ah.u.t2">Balistik simülasyon</button>
+          </div>
+          <div class="tabs__panel is-on" data-panel="0">
+            <div class="ui__grid">
+              <figure class="ui__shot"><img src="assets/arc-hit/ui-main.webp" width="1600" height="870" loading="lazy" alt="ARC-HIT ana kontrol paneli" data-i18n-attr="alt:ah.u.t0" data-lb="ui" data-full="assets/arc-hit/ui-main.webp" data-cap-key="ah.u.t0"></figure>
+              <ul class="ui__feat">
+                <li data-i18n="ah.u.0a"><b>Kuvvet monitörü</b> — yük hücresinden canlı çekme kuvveti (lbs).</li>
+                <li data-i18n="ah.u.0b"><b>Hedef kamerası</b> — otomatik hizalama ve mm cinsinden dX / dY sapması.</li>
+                <li data-i18n="ah.u.0c"><b>İsabet dağılım analizi</b> — her vuruş koordinat düzleminde.</li>
+                <li data-i18n="ah.u.0d"><b>Atış kayıtları</b> — zaman, kuvvet, konum, mesafe ve puan.</li>
+                <li data-i18n="ah.u.0e"><b>Sistem kontrolü</b> — ok yükleme, ATIŞ ve oturum istatistikleri.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tabs__panel" data-panel="1">
+            <div class="ui__grid">
+              <figure class="ui__shot"><img src="assets/arc-hit/ui-calibration.webp" width="1600" height="870" loading="lazy" alt="Kalibrasyon paneli" data-i18n-attr="alt:ah.u.t1" data-lb="ui" data-full="assets/arc-hit/ui-calibration.webp" data-cap-key="ah.u.t1"></figure>
+              <ul class="ui__feat">
+                <li data-i18n="ah.u.1a"><b>Step Controller</b> — STM32F446RE · 4× NEMA 23 · TB6600 · 3 modül.</li>
+                <li data-i18n="ah.u.1b"><b>10 adımlı tam kalibrasyon</b> — her modül sol/sağ limit ve home konumu.</li>
+                <li data-i18n="ah.u.1c"><b>Tekil modül kalibrasyonu</b> — bakım ve ayar için.</li>
+                <li data-i18n="ah.u.1d"><b>Yük hücresi kalibrasyonu</b> — HX711 dara ve referans ağırlık.</li>
+                <li data-i18n="ah.u.1e"><b>Seri log ve acil STOP</b> — sistem güvenliği.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tabs__panel" data-panel="2">
+            <div class="ui__grid">
+              <figure class="ui__shot"><img src="assets/arc-hit/ui-ballistics.webp" width="1600" height="870" loading="lazy" alt="Balistik simülasyon ekranı" data-i18n-attr="alt:ah.u.t2" data-lb="ui" data-full="assets/arc-hit/ui-ballistics.webp" data-cap-key="ah.u.t2"></figure>
+              <ul class="ui__feat">
+                <li data-i18n="ah.u.2a"><b>Girdi</b> — yay çekme ağırlığı, ok ağırlığı (grain) ve yükseklik farkı.</li>
+                <li data-i18n="ah.u.2b"><b>Çıktı</b> — atış açısı, motor konumu ve ilk hız (ör. 2.15° · 187.1 mm · 52.6 m/s).</li>
+                <li data-i18n="ah.u.2c"><b>Yörünge</b> — 18 m’lik atış hattında okun izleyeceği yol.</li>
+                <li data-i18n="ah.u.2d"><b>STM32’ye gönder</b> — hesaplanan konum tek tıkla kontrol kartına.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROTOTYPE ================= -->
+    <section class="section" id="prototip">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="ah.nav.proto">Prototip</span>
+          <h2 data-i18n="ah.pr.h">Tamamlanmış prototip</h2>
+          <p class="section__lead" data-i18n="ah.pr.lead">ASIL Laboratuvarı’nda, 18 m’lik test hattında çalışan son sistem.</p>
+        </header>
+
+        <div class="demo reveal">
+          <button class="video" data-yt="_PJG-gm4ZSM" data-i18n-attr="aria-label:pr.play" aria-label="ARC-HIT sistem demo videosunu oynat">
+            <img src="https://i.ytimg.com/vi/_PJG-gm4ZSM/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/_PJG-gm4ZSM/hqdefault.jpg'">
+            <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video__label" data-i18n="pr.video">Sistem demo videosu</span>
+          </button>
+        </div>
+
+        <div class="gallery gallery--proto">
+          <figure class="g g--tall reveal"><img src="assets/arc-hit/proto-asil-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-asil.webp" data-cap-key="ah.pr.1"><figcaption data-i18n="ah.pr.1">ARC-HIT ve kontrol ekranı, ASIL Laboratuvarı</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/proto-hall-t.webp" width="760" height="640" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-hall.webp" data-cap-key="ah.pr.2"><figcaption data-i18n="ah.pr.2">18 m test hattında atışa hazır</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/proto-arrow-t.webp" width="760" height="417" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-arrow.webp" data-cap-key="ah.pr.3"><figcaption data-i18n="ah.pr.3">Ok yuvada, yay tam çekimde</figcaption></figure>
+          <figure class="g g--tall reveal"><img src="assets/arc-hit/proto-camera-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-camera.webp" data-cap-key="ah.pr.4"><figcaption data-i18n="ah.pr.4">Kamera ve pivot kafası yakın plan</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/proto-screen-t.webp" width="583" height="760" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-screen.webp" data-cap-key="ah.pr.5"><figcaption data-i18n="ah.pr.5">Arayüzde canlı hedef görüntüsü</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/proto-aim-t.webp" width="516" height="760" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-aim.webp" data-cap-key="ah.pr.6"><figcaption data-i18n="ah.pr.6">Atıcının gözünden: hedef hattı</figcaption></figure>
+          <figure class="g g--tall reveal"><img src="assets/arc-hit/proto-lab-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-lab.webp" data-cap-key="ah.pr.7"><figcaption data-i18n="ah.pr.7">Laboratuvarda son testler</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESULTS ================= -->
+    <section class="section section--alt" id="sonuclar">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="ah.nav.res">Sonuçlar</span>
+          <h2 data-i18n="ah.s.h">Gereksinimin yaklaşık iki katı hassasiyet</h2>
+        </header>
+        <div class="split split--res">
+          <div>
+            <div class="bars reveal" id="bars">
+              <div class="bar">
+                <div class="bar__top"><span data-i18n="ah.s.req">Gereksinim</span><b>≤ 80 mm</b></div>
+                <div class="bar__track"><span class="bar__fill bar__fill--req" style="--w:100%"></span></div>
+              </div>
+              <div class="bar">
+                <div class="bar__top"><span data-i18n="ah.s.meas">Ölçülen (150 atış ortalaması)</span><b class="ok">42 mm</b></div>
+                <div class="bar__track"><span class="bar__fill bar__fill--ok" style="--w:52.5%"></span></div>
+              </div>
+              <p class="muted small" data-i18n="ah.s.bar">18 m mesafede grupman çapı — küçük değer daha iyi.</p>
+            </div>
+
+            <h3 class="sub-h sub-h--tight" data-i18n="ah.s.out">Proje çıktıları</h3>
+            <ul class="outs">
+              <li class="reveal"><span class="outs__i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 22l5-3 5 3-1.5-9.5"/></svg></span><div><b data-i18n="ah.s.o1">TÜBİTAK 2209-B desteği</b><span data-i18n="ah.s.o1d">Proje No: 1139B412503297</span></div></li>
+              <li class="reveal"><span class="outs__i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b data-i18n="ah.s.o2">Patent değerlendirmesi</b><span data-i18n="ah.s.o2d">YTÜ Teknoloji Transfer Ofisi üzerinden başvuru; olumlu patent araştırması sonrası değerlendirmede.</span></div></li>
+              <li class="reveal"><span class="outs__i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div><b><a href="assets/Ozturk_MEKON_2026.pdf" target="_blank" rel="noopener" data-i18n="ah.s.o3">MEKON 2026 bildirisi ↗</a></b><span>Design of a High-Precision Angular Positioning Mechanism</span></div></li>
+              <li class="reveal"><span class="outs__i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><div><b data-i18n="ah.s.o4">ARC-HIT makalesi</b><span data-i18n="ah.s.o4d">Yazım aşamasında</span></div></li>
+            </ul>
+          </div>
+          <figure class="shot shot--target2 reveal">
+            <img src="assets/arc-hit/test-target-2-t.webp" width="570" height="760" loading="lazy" alt="Test oturumunda hedefte işaretlenmiş atış grupları" data-i18n-attr="alt:ah.s.fig" data-lb="res" data-full="assets/arc-hit/test-target-2.webp" data-cap-key="ah.s.fig">
+            <figcaption data-i18n="ah.s.fig">Bir test oturumundan hedef: atışlar numaralandırılarak işaretlendi ve grup istatistikleri çıkarıldı.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NEXT ================= -->
+    <section class="section next">
+      <div class="wrap">
+        <div class="next__card">
+          <div>
+            <p class="ph__kicker" data-i18n="ah.n.k">Sırada ne var?</p>
+            <h2 data-i18n="ah.n.h">Projeyle ilgili konuşmak ister misiniz?</h2>
+            <p class="muted" data-i18n="ah.n.p">Teknik detaylar, iş birliği ya da benzer bir sistem için ulaşabilirsiniz.</p>
+          </div>
+          <div class="next__cta">
+            <a class="btn btn--primary" href="mailto:fatiihoztrkk@hotmail.com" data-i18n="ah.n.mail">E-posta gönder</a>
+            <a class="btn btn--ghost" href="index.html#projeler"><span aria-hidden="true">←</span> <span data-i18n="ah.back">Tüm projeler</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year"></span> Fatih Öztürk · <span data-i18n="ft.city">İstanbul</span></span>
+      <span class="mono" data-i18n="ft.tag">Mekanik · Elektronik · Gömülü · Yapay Zekâ</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" data-i18n-attr="aria-label:ah.lb" aria-label="Görsel görüntüleyici">
+    <button type="button" class="lb__close" id="lbClose" data-i18n-attr="aria-label:ah.close" aria-label="Kapat">×</button>
+    <button type="button" class="lb__nav lb__prev" id="lbPrev" data-i18n-attr="aria-label:ah.prev" aria-label="Önceki">‹</button>
+    <figure class="lb__fig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button type="button" class="lb__nav lb__next" id="lbNext" data-i18n-attr="aria-label:ah.next" aria-label="Sonraki">›</button>
+    <span class="lb__count" id="lbCount"></span>
+  </div>
+
+  <script src="arc-hit.i18n.js?v=1"></script>
+  <script src="i18n.js?v=8"></script>
+  <script src="main.js?v=7"></script>
+  <script src="arc-hit.js?v=1"></script>
+</body>
+</html>

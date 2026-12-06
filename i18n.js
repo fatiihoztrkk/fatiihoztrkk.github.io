@@ -129,6 +129,7 @@ const EN = {
   'pr.a.s3a': 'Patent',
   'pr.a.s3b': 'Under evaluation',
   'pr.more': 'Engineering details',
+  'pr.page': 'Explore the project page',
   'pr.a.e': 'Electronics',
   'pr.a.e2': 'A two-layer architecture separating high-level vision processing from real-time motion control, on a custom PCB with isolated power rails that keep motor noise off the sensor and logic lines.',
   'pr.a.c': 'Control',
@@ -174,6 +175,7 @@ const EN = {
 const CV = { tr: 'assets/Fatih_Ozturk_CV_tr.pdf', en: 'assets/Fatih_Ozturk_CV_en.pdf' };
 
 (function () {
+  if (window.EN_PAGE) Object.assign(EN, window.EN_PAGE);
   const root = document.documentElement;
   const textEls = [...document.querySelectorAll('[data-i18n]')];
   const attrEls = [...document.querySelectorAll('[data-i18n-attr]')];
