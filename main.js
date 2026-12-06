@@ -87,3 +87,17 @@ document.querySelectorAll('.video[data-yt]').forEach(btn => {
     btn.replaceWith(f);
   });
 });
+
+// Proje kartı videoları: ekrandayken oynat
+(function () {
+  const vids = document.querySelectorAll('video.project__vid');
+  if (!vids.length) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vids.forEach(v => { v.controls = true; }); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      const v = en.target;
+      if (en.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+    });
+  }, { threshold: 0.3 });
+  vids.forEach(v => io.observe(v));
+})();

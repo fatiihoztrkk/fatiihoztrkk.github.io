@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <script>
     document.documentElement.classList.add('js');
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
@@ -69,6 +69,7 @@
         <a href="#yetkinlikler" data-i18n="nav.skills">Yetkinlikler</a>
         <a href="#deneyim" data-i18n="nav.exp">Deneyim</a>
         <a href="#projeler" data-i18n="nav.projects">Projeler</a>
+        <a href="#robotik" data-i18n="nav.robotics">Robotik</a>
         <a href="#yayinlar" data-i18n="nav.pubs">Yayınlar</a>
         <a href="#iletisim" data-i18n="nav.contact">İletişim</a>
       </nav>
@@ -446,8 +447,44 @@
       </div>
     </section>
 
+    <!-- ================= ROBOTICS ================= -->
+    <section class="section" id="robotik">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="rob.num">Robotik</span>
+          <h2 data-i18n="rob.h">ROS ile robotik çalışmalar</h2>
+          <p class="section__lead" data-i18n="rob.lead">Gazebo simülasyonunda ROS düğümleri, servisler ve algıya dayalı kontrol üzerine projeler.</p>
+        </header>
+
+        <article class="project project--robot reveal">
+          <div class="project__media">
+            <video class="project__vid" src="assets/ros/ball-chaser.mp4" poster="assets/ros/ball-chaser-t.webp" muted loop playsinline preload="none" data-i18n-attr="aria-label:rob.c.alt" aria-label="Robot Gazebo ortamında beyaz topu takip ediyor"></video>
+            <span class="project__vtag" data-i18n="rob.c.tag">Gazebo · 2× hız</span>
+          </div>
+          <div class="project__body">
+            <div class="project__meta">
+              <span class="tag" data-i18n="rob.c.t">ROS · Simülasyon</span>
+              <span class="project__date" data-i18n="rob.c.d">Nis 2026</span>
+            </div>
+            <h3><a class="project__link" href="ros-ball-chaser.html" data-i18n="rob.c.h">ROS Ball Chaser: Kamerayla top takip eden robot</a></h3>
+            <p class="project__kicker" data-i18n="rob.c.k">MKT4846 Otonom Araçlara Giriş · Yıldız Teknik Üniversitesi</p>
+            <p data-i18n="rob.c.p">Kamera ve lidarlı diferansiyel sürüşlü robotu URDF ile modelledim. C++ ile yazdığım görüş düğümü görüntüyü üç bölgeye ayırıp beyaz topun yerini buluyor ve özel bir ROS servisi üzerinden robotu topa yönlendiriyor.</p>
+            <div class="spec">
+              <div><span data-i18n="rob.c.s1">Mimari</span><strong>2</strong><small data-i18n="rob.c.s1b">ROS paketi · servis + istemci</small></div>
+              <div><span data-i18n="rob.c.s2">Algı</span><strong>3</strong><small data-i18n="rob.c.s2b">görüş bölgesi · RGB ≥ 200</small></div>
+              <div><span data-i18n="rob.c.s3">Kamera</span><strong>30 Hz</strong><small>800×800</small></div>
+            </div>
+            <a class="btn btn--primary project__cta" href="ros-ball-chaser.html"><span data-i18n="pr.page">Proje sayfasını incele</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <ul class="chips"><li>ROS Noetic</li><li>Gazebo</li><li>C++</li><li>URDF</li><li data-i18n="c.ip">Görüntü işleme</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- ================= PUBLICATIONS ================= -->
-    <section class="section" id="yayinlar">
+    <section class="section section--alt" id="yayinlar">
       <div class="wrap">
         <header class="section__head">
           <span class="section__num" data-i18n="pu.num">Yayınlar</span>
@@ -535,7 +572,7 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=13"></script>
-  <script src="main.js?v=7"></script>
+  <script src="i18n.js?v=14"></script>
+  <script src="main.js?v=8"></script>
 </body>
 </html>

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="rb.meta.title">ROS Ball Chaser · Fatih Öztürk</title>
+  <meta name="description" data-i18n-attr="content:rb.meta.desc" content="ROS Noetic ve Gazebo ile kamerasıyla beyaz topu bulup kendiliğinden takip eden diferansiyel sürüşlü robot: URDF modeli, özel ROS servisleri ve C++ görme-hareket döngüsü.">
+  <meta name="author" content="Fatih Öztürk">
+  <meta property="og:title" content="ROS Ball Chaser">
+  <meta property="og:description" content="ROS Noetic ve Gazebo ile kamerayla top takip eden robot">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.fatihozturk.net/ros-ball-chaser.html">
+  <meta property="og:image" content="https://www.fatihozturk.net/assets/ros/ball-chaser.webp">
+  <link rel="canonical" href="https://www.fatihozturk.net/ros-ball-chaser.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="arc-hit.css?v=4">
+  <link rel="stylesheet" href="ros.css?v=1">
+  <script>
+    document.documentElement.classList.add('js');
+    document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang'), saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = (q === 'en' || q === 'tr') ? q : saved || ((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
+      window.__lang = lang;
+      if (lang === 'en') document.documentElement.classList.add('i18n-pending');
+    })();
+  </script>
+</head>
+<body class="ah rb">
+  <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a href="index.html" class="brand" data-i18n-attr="aria-label:rb.home" aria-label="Fatih Öztürk · ana sayfa">
+        <svg class="brand__mark" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+          <path class="arm-base" d="M5 31.5h14M8.5 31.5a4 4 0 0 1 8 0"/>
+          <g class="arm-j1">
+            <path class="arm-link" d="M12.5 27.5L19 13"/>
+            <g class="arm-j2">
+              <path class="arm-link" d="M19 13L29.5 17.5"/>
+              <path class="arm-grip" d="M29.5 17.5l2.6-2.4M29.5 17.5l2.2 3"/>
+              <circle class="arm-tip" cx="29.5" cy="17.5" r="1.9"/>
+            </g>
+            <circle class="arm-joint" cx="19" cy="13" r="2.5"/>
+          </g>
+          <circle class="arm-joint" cx="12.5" cy="27.5" r="2.5"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Fatih Öztürk</span>
+          <span class="brand__role" data-i18n="role">Mekatronik Mühendisi</span>
+        </span>
+      </a>
+      <nav class="nav__links" id="navLinks" data-i18n-attr="aria-label:rb.nav.menu" aria-label="Proje bölümleri">
+        <a href="#mimari" data-i18n="rb.nav.arch">Mimari</a>
+        <a href="#algi" data-i18n="rb.nav.vis">Görüş mantığı</a>
+        <a href="#robot" data-i18n="rb.nav.robot">Robot ve ortam</a>
+        <a href="#kol" data-i18n="rb.nav.arm">Robot kol</a>
+        <a href="#sonuclar" data-i18n="rb.nav.res">Sonuçlar</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--sm btn--primary nav__cv" href="assets/Fatih_Ozturk_CV_tr.pdf" data-cv target="_blank" rel="noopener">CV</a>
+        <button class="icon-btn lang-btn" id="langToggle" aria-label="Switch to English" title="English / Türkçe"><span id="langLabel">EN</span></button>
+        <button class="icon-btn" id="themeToggle" data-i18n-attr="aria-label:theme" aria-label="Tema değiştir">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn nav__burger" id="menuToggle" data-i18n-attr="aria-label:menu" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="ph">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="wrap">
+        <a class="ph__back" href="index.html#robotik"><span aria-hidden="true">←</span> <span data-i18n="rb.back">Robotik projeleri</span></a>
+        <div class="ph__head">
+          <div>
+            <p class="ph__kicker" data-i18n="rb.kicker">Robotik · ROS Noetic · Gazebo</p>
+            <h1 class="ph__title" data-i18n="rb.h1">Ball Chaser</h1>
+            <p class="ph__full">ROS Nodes, Services &amp; Vision-Based Ball Chasing</p>
+          </div>
+          <div class="ph__intro">
+            <p class="lead" data-i18n="rb.lead">Gazebo'da modellediğim diferansiyel sürüşlü robot, <strong>kamerasıyla beyaz topu buluyor</strong> ve kendiliğinden peşine düşüyor. URDF modelleme, <strong>özel ROS servisleri</strong> ve C++ ile yazılmış bir görme-hareket döngüsü.</p>
+            <div class="hero__cta">
+              <a href="#algi" class="btn btn--primary"><span data-i18n="rb.cta.try">Görüş mantığını dene</span></a>
+              <a href="https://github.com/fatiihoztrkk/project2" class="btn btn--ghost" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+                <span data-i18n="rb.cta.gh">Kaynak kod</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="ph__media ph__media--vid">
+          <video class="rvid" src="assets/ros/ball-chaser.mp4" poster="assets/ros/ball-chaser.webp" muted loop playsinline autoplay preload="metadata" data-i18n-attr="aria-label:rb.hero.alt" aria-label="Robot Gazebo ortamında beyaz topu takip ediyor; sağ altta robotun kamera görüntüsü"></video>
+          <span class="ph__tag"><span class="ph__tag-dot"></span><span data-i18n="rb.hero.tag">Gazebo · sağ altta robot kamerası · 2× hız</span></span>
+        </figure>
+
+        <dl class="ph__facts">
+          <div><dt data-i18n="rb.f.course">Ders</dt><dd data-i18n="rb.f.course.v">MKT4846 Otonom Araçlara Giriş</dd></div>
+          <div><dt data-i18n="rb.f.time">Dönem</dt><dd data-i18n="rb.f.time.v">Bahar 2026</dd></div>
+          <div><dt data-i18n="rb.f.uni">Kurum</dt><dd data-i18n="rb.f.uni.v">Yıldız Teknik Üniversitesi</dd></div>
+          <div><dt data-i18n="rb.f.env">Ortam</dt><dd>Ubuntu 20.04 · ROS Noetic · Gazebo 11</dd></div>
+          <div><dt data-i18n="rb.f.lang">Dil</dt><dd>C++ · catkin</dd></div>
+        </dl>
+
+        <div class="kpis">
+          <div class="kpi reveal"><span class="kpi__v"><b data-count="2">2</b></span><span class="kpi__l" data-i18n="rb.k1">ROS paketi · my_robot, ball_chaser</span></div>
+          <div class="kpi reveal"><span class="kpi__v"><b data-count="3">3</b></span><span class="kpi__l" data-i18n="rb.k2">Görüş bölgesi · sol, orta, sağ</span></div>
+          <div class="kpi reveal"><span class="kpi__v"><b data-count="200">200</b></span><span class="kpi__l" data-i18n="rb.k3">Beyaz piksel eşiği (RGB)</span></div>
+          <div class="kpi reveal"><span class="kpi__v"><b data-count="30">30</b> Hz</span><span class="kpi__l" data-i18n="rb.k4">800×800 kamera akışı</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ARCHITECTURE ================= -->
+    <section class="section" id="mimari">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="rb.nav.arch">Mimari</span>
+          <h2 data-i18n="rb.a.h">Algıla, karar ver, sür</h2>
+          <p class="section__lead" data-i18n="rb.a.lead">Sistem iki ROS paketinden oluşuyor. Kamera akışını işleyen düğüm, hareket isteğini bir servis üzerinden sürüş düğümüne iletiyor; sürüş düğümü de tekerleklere hız komutu yayınlıyor.</p>
+        </header>
+
+        <figure class="arch rgraph reveal">
+          <svg viewBox="0 0 760 290" role="img" data-i18n-attr="aria-label:rb.g.alt" aria-label="ROS hesaplama grafiği: gazebo, process_image ve drive_bot düğümleri kapalı bir döngü oluşturuyor">
+            <defs>
+              <marker id="rgA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="rg__head"/></marker>
+            </defs>
+            <!-- kenarlar -->
+            <path class="rg__e rg__e--flow" d="M196 70 H 548" marker-end="url(#rgA)"/>
+            <path class="rg__e rg__e--srv" d="M640 98 C 640 170, 560 214, 470 220" marker-end="url(#rgA)"/>
+            <path class="rg__e rg__e--flow" d="M290 220 C 190 214, 112 170, 112 98" marker-end="url(#rgA)"/>
+            <text x="372" y="56" class="rg__t" text-anchor="middle">/camera/rgb/image_raw</text>
+            <text x="372" y="92" class="rg__s" text-anchor="middle" data-i18n="rb.g.img">sensor_msgs/Image · 30 Hz</text>
+            <text x="676" y="178" class="rg__t rg__t--srv" text-anchor="start" data-i18n="rb.g.srv">servis</text>
+            <text x="560" y="262" class="rg__t rg__t--srv" text-anchor="middle">/ball_chaser/command_robot</text>
+            <text x="150" y="190" class="rg__t" text-anchor="end">/cmd_vel</text>
+            <text x="150" y="208" class="rg__s" text-anchor="end">geometry_msgs/Twist</text>
+            <!-- düğümler -->
+            <g class="rg__n rg__n--sim"><rect x="28" y="42" width="168" height="56" rx="14"/><text x="112" y="68" text-anchor="middle">/gazebo</text><text x="112" y="86" class="rg__s" text-anchor="middle" data-i18n="rb.g.sim">robot · kamera · lidar</text></g>
+            <g class="rg__n"><rect x="548" y="42" width="184" height="56" rx="14"/><text x="640" y="68" text-anchor="middle">/process_image</text><text x="640" y="86" class="rg__s" text-anchor="middle" data-i18n="rb.g.cli">istemci · görüş</text></g>
+            <g class="rg__n"><rect x="290" y="192" width="180" height="56" rx="14"/><text x="380" y="218" text-anchor="middle">/drive_bot</text><text x="380" y="236" class="rg__s" text-anchor="middle" data-i18n="rb.g.srvr">servis sunucusu</text></g>
+          </svg>
+          <figcaption data-i18n="rb.g.cap">ROS hesaplama grafiği (rqt_graph üzerinden sadeleştirildi)</figcaption>
+        </figure>
+
+        <div class="nodes">
+          <article class="node reveal">
+            <header><span class="node__pkg">ball_chaser</span><h3>process_image</h3><span class="node__role" data-i18n="rb.n.cli">İstemci</span></header>
+            <p data-i18n="rb.n.1">Kameranın ham görüntüsüne abone olur, beyaz topu arar ve topun görüntüdeki konumuna göre bir hız isteği oluşturur. İsteği <code>/ball_chaser/command_robot</code> servisine gönderir; top yoksa robotu durdurur.</p>
+          </article>
+          <article class="node reveal">
+            <header><span class="node__pkg">ball_chaser</span><h3>drive_bot</h3><span class="node__role" data-i18n="rb.n.srv">Servis sunucusu</span></header>
+            <p data-i18n="rb.n.2">Gelen doğrusal ve açısal hız isteğini <code>geometry_msgs/Twist</code> mesajına çevirip <code>/cmd_vel</code> konusuna yayınlar. Yanıt olarak ayarlanan hızları geri bildirir.</p>
+          </article>
+          <article class="node node--code reveal">
+            <header><span class="node__pkg">srv</span><h3>DriveToTarget.srv</h3><span class="node__role" data-i18n="rb.n.if">Arayüz</span></header>
+            <pre class="code"><code><span class="c-t">float64</span> linear_x
+<span class="c-t">float64</span> angular_z
+<span class="c-c">---</span>
+<span class="c-t">string</span>  msg_feedback</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VISION ================= -->
+    <section class="section section--alt" id="algi">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="rb.nav.vis">Görüş mantığı</span>
+          <h2 data-i18n="rb.v.h">Görüntüyü üçe böl, topa dön</h2>
+          <p class="section__lead" data-i18n="rb.v.lead">process_image düğümü görüntüyü satır satır tarar ve üç kanalı da eşiğin üzerinde olan ilk pikseli bulur. Bu pikselin sütunu, topun hangi bölgede olduğunu ve robotun ne yapacağını belirler.</p>
+        </header>
+
+        <div class="zd reveal" id="zd">
+          <div class="zd__cam" id="zdCam">
+            <div class="zd__scene" aria-hidden="true"><span class="zd__wall"></span><span class="zd__door"></span><span class="zd__floor"></span></div>
+            <div class="zd__zones" aria-hidden="true"><span data-z="0"></span><span data-z="1"></span><span data-z="2"></span></div>
+            <span class="zd__scan" id="zdScan" aria-hidden="true"></span>
+            <button type="button" class="zd__ball" id="zdBall" role="slider" aria-valuemin="0" aria-valuemax="799" aria-valuenow="400" data-i18n-attr="aria-label:rb.z.ball" aria-label="Top konumu; ok tuşlarıyla kaydır"></button>
+            <span class="zd__hint" id="zdHint" data-i18n="rb.z.hint">Topu sürükle</span>
+            <span class="zd__lbl" aria-hidden="true">/camera/rgb/image_raw · 800×800</span>
+          </div>
+          <div class="zd__panel">
+            <div class="zd__read">
+              <div><span data-i18n="rb.z.col">Sütun</span><b id="zdCol">400</b></div>
+              <div><span data-i18n="rb.z.zone">Bölge</span><b id="zdZone">Orta</b></div>
+            </div>
+            <div class="zd__cmd">
+              <span class="zd__arrow" id="zdArrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+              <div><b id="zdAct">İleri git</b><code id="zdTwist">linear_x = 0.5 · angular_z = 0.0</code></div>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" id="zdToggle">Topu kaldır</button>
+            <table class="ztab">
+              <thead><tr><th data-i18n="rb.t.zone">Bölge</th><th data-i18n="rb.t.col">Sütun (x)</th><th data-i18n="rb.t.cmd">Komut</th></tr></thead>
+              <tbody>
+                <tr data-z="0"><td data-i18n="rb.z.left">Sol</td><td>0 ≤ x &lt; W/3</td><td><code>angular_z = +0.5</code></td></tr>
+                <tr data-z="1"><td data-i18n="rb.z.mid">Orta</td><td>W/3 ≤ x &lt; 2W/3</td><td><code>linear_x = +0.5</code></td></tr>
+                <tr data-z="2"><td data-i18n="rb.z.right">Sağ</td><td>2W/3 ≤ x &lt; W</td><td><code>angular_z = −0.5</code></td></tr>
+                <tr data-z="-1"><td data-i18n="rb.z.none">Top yok</td><td>-</td><td><code>0 · 0</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="split split--code">
+          <div class="prose">
+            <h3 class="sub-h sub-h--tight" data-i18n="rb.v.code">Karar döngüsü</h3>
+            <p data-i18n="rb.v.code.p">Görüntü <code>step</code> uzunluğundaki satırlardan oluşan düz bir bayt dizisi. Döngü üçer bayt (R, G, B) ilerler; ilk beyaz pikselde durur ve sütunu <code>(i % step) / 3</code> ile hesaplar. Bölgeye göre tek bir servis çağrısı yapılır.</p>
+            <p data-i18n="rb.v.code.p2">Basit tutulan bu yaklaşım, öğrenme gerektirmeden kapalı çevrim davranış üretir: top ortalanana kadar robot döner, ortalandığında ileri gider.</p>
+          </div>
+          <pre class="code code--block reveal"><code><span class="c-k">for</span> (<span class="c-t">int</span> i = <span class="c-n">0</span>; i &lt; img.height * img.step; i += <span class="c-n">3</span>) {
+  <span class="c-k">if</span> (img.data[i]   &gt;= th &amp;&amp;
+      img.data[i+<span class="c-n">1</span>] &gt;= th &amp;&amp;
+      img.data[i+<span class="c-n">2</span>] &gt;= th) {
+    column = (i % img.step) / <span class="c-n">3</span>;
+    <span class="c-k">break</span>;
+  }
+}
+<span class="c-k">if</span> (column == -<span class="c-n">1</span>)                 drive_robot(<span class="c-n">0.0</span>,  <span class="c-n">0.0</span>);
+<span class="c-k">else if</span> (column &lt; img.width / <span class="c-n">3</span>)     drive_robot(<span class="c-n">0.0</span>,  <span class="c-n">0.5</span>);
+<span class="c-k">else if</span> (column &lt; img.width * <span class="c-n">2</span> / <span class="c-n">3</span>) drive_robot(<span class="c-n">0.5</span>,  <span class="c-n">0.0</span>);
+<span class="c-k">else</span>                                drive_robot(<span class="c-n">0.0</span>, -<span class="c-n">0.5</span>);</code></pre>
+        </div>
+
+        <h3 class="sub-h" data-i18n="rb.v.ch">Karşılaşılan sorun: gölgede gri görünen top</h3>
+        <div class="split split--issue">
+          <figure class="shot shot--cam reveal"><img src="assets/ros/ball-cam.webp" width="341" height="342" loading="lazy" alt="Robot kamerasında top, Gazebo'nun gölgelendirmesi yüzünden gri görünüyor." data-i18n-attr="alt:rb.v.fig" data-lb="vis" data-cap-key="rb.v.fig"><figcaption data-i18n="rb.v.fig">Robot kamerasında top, Gazebo'nun gölgelendirmesi yüzünden gri görünüyor.</figcaption></figure>
+          <div>
+            <dl class="specs">
+              <div><dt data-i18n="rb.v.s1">Sorun</dt><dd data-i18n="rb.v.s1v">Gazebo'daki ortam gölgelendirmesi beyaz topu kamerada <b>gri</b> gösteriyordu. İlk denemedeki <b>255</b> eşiği topu hiç algılamadı.</dd></div>
+              <div><dt data-i18n="rb.v.s2">Çözüm</dt><dd data-i18n="rb.v.s2v">Eşik deneme yoluyla <b>200</b>'e çekildi. Gölgeli bölgeler de yakalandı, değişen ışıkta algılama kararlı hale geldi.</dd></div>
+              <div><dt data-i18n="rb.v.s3">Sonuç</dt><dd data-i18n="rb.v.s3v">Robot top bölgeler arasında yer değiştirdikçe yönünü düzelterek topu ortam boyunca takip etti.</dd></div>
+            </dl>
+            <pre class="term reveal" aria-label="Terminal"><code><span class="t-i">[INFO]</span> BALL DETECTED! Column: 438
+<span class="t-i">[INFO]</span> DriveToTargetRequest received - linear_x:0.50, angular_z:0.00
+<span class="t-i">[INFO]</span> Velocities set to: linear_x=0.500000 , angular_z=0.000000
+<span class="t-i">[INFO]</span> BALL DETECTED! Column: 451
+<span class="t-i">[INFO]</span> DriveToTargetRequest received - linear_x:0.50, angular_z:0.00</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROBOT & WORLD ================= -->
+    <section class="section" id="robot">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="rb.nav.robot">Robot ve ortam</span>
+          <h2 data-i18n="rb.r.h">Sıfırdan bir robot ve dünyası</h2>
+          <p class="section__lead" data-i18n="rb.r.lead">Önce Gazebo'nun model editörüyle ilk robot ve ev ortamı kuruldu, ardından takip görevi için sensörlü robot URDF/xacro ile modellendi.</p>
+        </header>
+
+        <div class="split split--wide">
+          <div>
+            <h3 class="sub-h sub-h--tight">my_robot <span class="muted mono small">URDF · xacro</span></h3>
+            <dl class="specs">
+              <div><dt data-i18n="rb.r.s1">Gövde</dt><dd data-i18n="rb.r.s1v"><b>0,5 × 0,3 × 0,15 m</b> kutu şasi, 15 kg; önde ve arkada birer sarhoş teker.</dd></div>
+              <div><dt data-i18n="rb.r.s2">Sürüş</dt><dd data-i18n="rb.r.s2v">Yarıçapı <b>0,12 m</b> iki tekerlek, sürekli mafsallar; <b>diferansiyel sürüş</b> eklentisiyle <code>/cmd_vel</code> dinleniyor.</dd></div>
+              <div><dt data-i18n="rb.r.s3">Kamera</dt><dd data-i18n="rb.r.s3v"><b>800×800</b>, 30 Hz, 80° yatay görüş açısı; öne bakan RGB kamera.</dd></div>
+              <div><dt data-i18n="rb.r.s4">Lidar</dt><dd data-i18n="rb.r.s4v">Hokuyo: <b>720 örnek</b>, 180° tarama, 30 m menzil, 40 Hz.</dd></div>
+              <div><dt data-i18n="rb.r.s5">Başlatma</dt><dd data-i18n="rb.r.s5v"><code>world.launch</code> dünyayı, robotu, durum yayıncılarını ve RViz'i tek komutla açıyor.</dd></div>
+            </dl>
+          </div>
+          <figure class="shot reveal"><img src="assets/ros/ball-chaser-t.webp" srcset="assets/ros/ball-chaser-t.webp 900w, assets/ros/ball-chaser.webp 1280w" sizes="(max-width: 640px) 100vw, 50vw" width="900" height="506" loading="lazy" alt="Takip ortamı: koridorlar, engeller ve beyaz top arasında robot" data-i18n-attr="alt:rb.r.fig1" data-lb="robot" data-full="assets/ros/ball-chaser.webp" data-cap-key="rb.r.fig1"><figcaption data-i18n="rb.r.fig1">Takip ortamı: koridorlar, engeller ve beyaz top arasında robot</figcaption></figure>
+        </div>
+
+        <h3 class="sub-h" data-i18n="rb.r.p1">İlk adım: model editörü ve dünya eklentisi</h3>
+        <p class="sub-lead" data-i18n="rb.r.p1p">İki tekerlekli ilk robot Gazebo model editöründe kuruldu, kapı ve pencere boşluklu bir ev ortamına yerleştirildi. C++ ile yazılan dünya eklentisi derlenip dünyaya bağlandı.</p>
+        <div class="gallery gallery--ros">
+          <figure class="g reveal"><img src="assets/ros/robot-model.webp" width="749" height="419" loading="lazy" alt="Model editöründe kurulan iki tekerlekli robot" data-i18n-attr="alt:rb.r.g1" data-lb="robot" data-cap-key="rb.r.g1"><figcaption data-i18n="rb.r.g1">Model editöründe kurulan iki tekerlekli robot</figcaption></figure>
+          <figure class="g reveal"><img src="assets/ros/world-top-t.webp" srcset="assets/ros/world-top-t.webp 900w, assets/ros/world-top.webp 930w" sizes="(max-width: 640px) 100vw, 33vw" width="900" height="842" loading="lazy" alt="Kapı ve pencere boşluklu ev ortamının üstten görünümü" data-i18n-attr="alt:rb.r.g2" data-lb="robot" data-full="assets/ros/world-top.webp" data-cap-key="rb.r.g2"><figcaption data-i18n="rb.r.g2">Kapı ve pencere boşluklu ev ortamının üstten görünümü</figcaption></figure>
+          <div class="g g--term reveal">
+            <pre class="term term--fill"><code><span class="t-p">$</span> cd build &amp;&amp; cmake ../ &amp;&amp; make
+<span class="t-m">[100%] Built target hello</span>
+<span class="t-p">$</span> gazebo myworld
+<span class="t-ok">Hello World!</span>
+[Msg] Connected to gazebo master @ http://127.0.0.1:11345</code></pre>
+            <span class="g--term__cap" data-i18n="rb.r.g3">libhello.so dünya eklentisi Gazebo'ya bağlandı</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ARM ================= -->
+    <section class="section section--alt" id="kol">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="rb.nav.arm">Robot kol</span>
+          <h2 data-i18n="rb.m.h">Yayıncıdan servise, servisten algıya</h2>
+          <p class="section__lead" data-i18n="rb.m.lead">Ball Chaser'dan önce iki eklemli, kameralı bir kol üzerinde ROS'un üç temel iletişim biçimi adım adım kuruldu.</p>
+        </header>
+
+        <div class="steps3">
+          <article class="st reveal">
+            <figure class="st__media"><video class="rvid" src="assets/ros/simple-arm.mp4" poster="assets/ros/simple-arm-t.webp" muted loop playsinline preload="none" data-i18n-attr="aria-label:rb.m.v1" aria-label="Kol sinüs yörüngesiyle salınıyor"></video></figure>
+            <div class="st__body">
+              <span class="st__n">01 · Publisher</span>
+              <h3>simple_mover</h3>
+              <p data-i18n="rb.m.1">İki eklemin konum kontrolcülerine 10 Hz'de açı yayınlar. Yörünge, kolu −π/2 ile π/2 arasında yumuşakça salındırır.</p>
+              <code class="eqline">θ(t) = sin(2π · 0,1 · t) · π/2</code>
+            </div>
+          </article>
+          <article class="st reveal">
+            <figure class="st__media st__media--term">
+              <pre class="term term--fill"><code><span class="t-p">$</span> rosservice call /arm_mover/safe_move \
+    "joint_1: 5.0  joint_2: 5.0"
+<span class="t-w">[WARN] Joint 1 out of bounds! Clamping to nearest limit.</span>
+<span class="t-w">[WARN] Joint 2 out of bounds! Clamping to nearest limit.</span>
+<span class="t-i">[INFO]</span> Joint angles set - J1: 1.570000 J2: 1.570000</code></pre>
+            </figure>
+            <div class="st__body">
+              <span class="st__n">02 · Service</span>
+              <h3>arm_mover</h3>
+              <p data-i18n="rb.m.2"><code>/arm_mover/safe_move</code> servisi istenen açıları alır. Sınır dışındaki değerler <b>±1,57 rad</b>'a kırpılır, böylece kol mekanik sınırlarını aşmaz.</p>
+              <code class="eqline">GoToPosition.srv · joint_1, joint_2 → msg_feedback</code>
+            </div>
+          </article>
+          <article class="st reveal">
+            <figure class="st__media"><video class="rvid" src="assets/ros/look-away.mp4" poster="assets/ros/look-away-t.webp" muted loop playsinline preload="none" data-i18n-attr="aria-label:rb.m.v3" aria-label="Kameranın önüne küp konunca kol başka yöne dönüyor"></video></figure>
+            <div class="st__body">
+              <span class="st__n">03 · Subscriber + Client</span>
+              <h3>look_away</h3>
+              <p data-i18n="rb.m.3">Kolun kamerasını dinler. Görüntü tek renkli olmaktan çıktığında, yani önüne bir nesne geldiğinde, <code>safe_move</code> servisini çağırıp kolu güvenli konuma çevirir.</p>
+              <code class="eqline">/rgb_camera/image_raw → safe_move(1.57, 1.57)</code>
+            </div>
+          </article>
+        </div>
+
+        <figure class="shot shot--arm reveal"><img src="assets/ros/arm-camera-t.webp" srcset="assets/ros/arm-camera-t.webp 900w, assets/ros/arm-camera.webp 1567w" sizes="(max-width: 640px) 100vw, 70vw" width="900" height="491" loading="lazy" alt="Kolun kamera görüntüsü (solda) ve önüne konan küp: algı ile hareketin bağlandığı an" data-i18n-attr="alt:rb.m.fig" data-lb="arm" data-full="assets/ros/arm-camera.webp" data-cap-key="rb.m.fig"><figcaption data-i18n="rb.m.fig">Kolun kamera görüntüsü (solda) ve önüne konan küp: algı ile hareketin bağlandığı an</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ================= RESULTS ================= -->
+    <section class="section" id="sonuclar">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="rb.nav.res">Sonuçlar</span>
+          <h2 data-i18n="rb.o.h">Ne öğrendim, ne çalıştı</h2>
+        </header>
+        <div class="split split--res">
+          <ul class="outs">
+            <li class="reveal"><span class="outs__i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><div><b data-i18n="rb.o.1">Kapalı çevrim takip</b><span data-i18n="rb.o.1d">Robot topu ortam boyunca takip etti, top bölge değiştirdikçe yönünü düzeltti.</span></div></li>
+            <li class="reveal"><span class="outs__i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.3 11l9.4-4M7.3 13l9.4 4"/></svg></span><div><b data-i18n="rb.o.2">ROS iletişim temelleri</b><span data-i18n="rb.o.2d">Publisher, subscriber, özel servis ve istemci tek projede birlikte kullanıldı.</span></div></li>
+            <li class="reveal"><span class="outs__i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="10" rx="2"/><circle cx="8" cy="19" r="2"/><circle cx="16" cy="19" r="2"/><path d="M12 7V4"/></svg></span><div><b data-i18n="rb.o.3">Sensörlü robot modeli</b><span data-i18n="rb.o.3d">Kamera ve lidarlı diferansiyel sürüşlü robot URDF/xacro ile modellendi.</span></div></li>
+            <li class="reveal"><span class="outs__i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span><div><b data-i18n="rb.o.4">Güvenlik katmanı</b><span data-i18n="rb.o.4d">Servis seviyesinde açı kırpma ile hatalı komutların donanıma ulaşması engellendi.</span></div></li>
+          </ul>
+          <a class="ghcard reveal" href="https://github.com/fatiihoztrkk/project2" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+            <span class="ghcard__repo">fatiihoztrkk/project2</span>
+            <span class="ghcard__d" data-i18n="rb.o.gh">my_robot ve ball_chaser paketleri, kurulum ve çalıştırma adımlarıyla.</span>
+            <pre class="term"><code><span class="t-p">$</span> roslaunch my_robot world.launch
+<span class="t-p">$</span> roslaunch ball_chaser ball_chaser.launch</code></pre>
+            <span class="ghcard__go"><span data-i18n="rb.o.go">Depoyu aç</span> <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NEXT ================= -->
+    <section class="section next">
+      <div class="wrap">
+        <div class="next__card">
+          <div>
+            <p class="ph__kicker" data-i18n="rb.n.k">Diğer projeler</p>
+            <h2 data-i18n="rb.n.h">ARC-HIT: Robotik atış standardizasyon sistemi</h2>
+            <p class="muted" data-i18n="rb.n.p">Görüntü işleme ve kapalı çevrim kontrolün gerçek donanımda buluştuğu bitirme projem.</p>
+          </div>
+          <div class="next__cta">
+            <a class="btn btn--primary" href="arc-hit.html"><span data-i18n="rb.n.go">ARC-HIT’i incele</span> <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="index.html#robotik"><span aria-hidden="true">←</span> <span data-i18n="rb.back">Robotik projeleri</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year"></span> Fatih Öztürk · <span data-i18n="ft.city">İstanbul</span></span>
+      <span class="mono" data-i18n="ft.tag">Mekanik · Elektronik · Gömülü · Robotik · Yapay Zekâ</span>
+    </div>
+  </footer>
+
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" data-i18n-attr="aria-label:rb.lb" aria-label="Görsel görüntüleyici">
+    <button type="button" class="lb__close" id="lbClose" data-i18n-attr="aria-label:rb.close" aria-label="Kapat">×</button>
+    <button type="button" class="lb__nav lb__prev" id="lbPrev" data-i18n-attr="aria-label:rb.prev" aria-label="Önceki">‹</button>
+    <figure class="lb__fig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button type="button" class="lb__nav lb__next" id="lbNext" data-i18n-attr="aria-label:rb.next" aria-label="Sonraki">›</button>
+    <span class="lb__count" id="lbCount"></span>
+  </div>
+
+  <script src="ros.i18n.js?v=1"></script>
+  <script src="i18n.js?v=14"></script>
+  <script src="main.js?v=8"></script>
+  <script src="arc-hit.js?v=1"></script>
+  <script src="ros.js?v=1"></script>
+</body>
+</html>
