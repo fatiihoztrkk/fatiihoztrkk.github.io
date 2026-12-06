@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="lf.meta.title">Kamera-Lidar Füzyonu · Fatih Öztürk</title>
+  <meta name="description" data-i18n-attr="content:lf.meta.desc" content="Waymo Open Dataset üzerinde kamera ve lidar verisini birleştiren çoklu nesne takip hattı: 3B nesne tespiti, genişletilmiş Kalman filtresi, iz yönetimi, veri ilişkilendirme, sensör füzyonu ve güvenlik skoru.">
+  <meta name="author" content="Fatih Öztürk">
+  <meta property="og:title" content="Kamera-Lidar Füzyonu">
+  <meta property="og:description" content="Waymo Open Dataset üzerinde EKF tabanlı kamera-lidar füzyonu ile çoklu araç takibi">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.fatihozturk.net/camera-lidar-fusion.html">
+  <meta property="og:image" content="https://www.fatihozturk.net/assets/fusion/cam-050.webp">
+  <link rel="canonical" href="https://www.fatihozturk.net/camera-lidar-fusion.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="arc-hit.css?v=4">
+  <link rel="stylesheet" href="ros.css?v=2">
+  <link rel="stylesheet" href="fusion.css?v=1">
+  <script>
+    document.documentElement.classList.add('js');
+    document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang'), saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = (q === 'en' || q === 'tr') ? q : saved || ((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
+      window.__lang = lang;
+      if (lang === 'en') document.documentElement.classList.add('i18n-pending');
+    })();
+  </script>
+</head>
+<body class="ah rb lf">
+  <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a href="index.html" class="brand" data-i18n-attr="aria-label:lf.home" aria-label="Fatih Öztürk · ana sayfa">
+        <svg class="brand__mark" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+          <path class="arm-base" d="M5 31.5h14M8.5 31.5a4 4 0 0 1 8 0"/>
+          <g class="arm-j1">
+            <path class="arm-link" d="M12.5 27.5L19 13"/>
+            <g class="arm-j2">
+              <path class="arm-link" d="M19 13L29.5 17.5"/>
+              <path class="arm-grip" d="M29.5 17.5l2.6-2.4M29.5 17.5l2.2 3"/>
+              <circle class="arm-tip" cx="29.5" cy="17.5" r="1.9"/>
+            </g>
+            <circle class="arm-joint" cx="19" cy="13" r="2.5"/>
+          </g>
+          <circle class="arm-joint" cx="12.5" cy="27.5" r="2.5"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Fatih Öztürk</span>
+          <span class="brand__role" data-i18n="role">Mekatronik Mühendisi</span>
+        </span>
+      </a>
+      <nav class="nav__links" id="navLinks" data-i18n-attr="aria-label:lf.nav.menu" aria-label="Proje bölümleri">
+        <a href="#hat" data-i18n="lf.nav.pipe">İşlem hattı</a>
+        <a href="#ekf" data-i18n="lf.nav.ekf">Kalman filtresi</a>
+        <a href="#iz" data-i18n="lf.nav.track">İz yönetimi</a>
+        <a href="#fuzyon" data-i18n="lf.nav.fus">Füzyon</a>
+        <a href="#guvenlik" data-i18n="lf.nav.safe">Güvenlik skoru</a>
+        <a href="#sonuclar" data-i18n="lf.nav.res">Sonuçlar</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--sm btn--primary nav__cv" href="assets/Fatih_Ozturk_CV_tr.pdf" data-cv target="_blank" rel="noopener">CV</a>
+        <button class="icon-btn lang-btn" id="langToggle" aria-label="Switch to English" title="English / Türkçe"><span id="langLabel">EN</span></button>
+        <button class="icon-btn" id="themeToggle" data-i18n-attr="aria-label:theme" aria-label="Tema değiştir">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn nav__burger" id="menuToggle" data-i18n-attr="aria-label:menu" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="ph">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="wrap">
+        <a class="ph__back" href="index.html#projeler"><span aria-hidden="true">←</span> <span data-i18n="lf.back">Tüm projeler</span></a>
+        <div class="ph__head">
+          <div>
+            <p class="ph__kicker" data-i18n="lf.kicker">Otonom Araçlar · Sensör Füzyonu</p>
+            <h1 class="ph__title ph__title--long" data-i18n="lf.h1">Kamera-Lidar Füzyonu</h1>
+            <p class="ph__full">Camera-Lidar Sensor Fusion · Waymo Open Dataset</p>
+          </div>
+          <div class="ph__intro">
+            <p class="lead" data-i18n="lf.lead">Gerçek sürüş verisi üzerinde çalışan çoklu nesne takip hattı. Lidar ile <strong>3B araç tespiti</strong>, <strong>genişletilmiş Kalman filtresi</strong> ile durum kestirimi ve ön kameranın ölçümleriyle <strong>sensör füzyonu</strong>; üstüne her araç için bir güvenlik skoru.</p>
+            <div class="hero__cta">
+              <a href="#sonuclar" class="btn btn--primary"><span data-i18n="lf.cta.res">Sonuçları gör</span></a>
+              <a href="https://github.com/fatiihoztrkk/Camera-lidar-fusion" class="btn btn--ghost" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+                <span data-i18n="lf.cta.gh">Kaynak kod</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="fv" id="fv">
+          <div class="fv__stage">
+            <figure class="fv__cam">
+              <img class="is-on" data-f="010" src="assets/fusion/cam-010-t.webp" srcset="assets/fusion/cam-010-t.webp 900w, assets/fusion/cam-010.webp 1800w" sizes="(max-width: 960px) 100vw, 66vw" width="900" height="600" alt="Ön kamera, kare 10: tespit edilen araçlar 3B kutularla işaretli" data-i18n-attr="alt:lf.fv.c10" data-lb="fv" data-full="assets/fusion/cam-010.webp">
+              <img data-f="050" src="assets/fusion/cam-050-t.webp" srcset="assets/fusion/cam-050-t.webp 900w, assets/fusion/cam-050.webp 1800w" sizes="(max-width: 960px) 100vw, 66vw" width="900" height="600" loading="lazy" alt="Ön kamera, kare 50: tespit edilen araçlar 3B kutularla işaretli" data-i18n-attr="alt:lf.fv.c50" data-lb="fv" data-full="assets/fusion/cam-050.webp">
+              <img data-f="100" src="assets/fusion/cam-100-t.webp" srcset="assets/fusion/cam-100-t.webp 900w, assets/fusion/cam-100.webp 1800w" sizes="(max-width: 960px) 100vw, 66vw" width="900" height="600" loading="lazy" alt="Ön kamera, kare 100: tespit edilen araçlar 3B kutularla işaretli" data-i18n-attr="alt:lf.fv.c100" data-lb="fv" data-full="assets/fusion/cam-100.webp">
+              <figcaption data-i18n="lf.fv.cam">Ön kamera · 3B kutular</figcaption>
+            </figure>
+            <figure class="fv__bev">
+              <img class="is-on" data-f="010" src="assets/fusion/bev-010.webp" width="608" height="608" alt="Kuş bakışı lidar, kare 10: kırmızı kutular tespit, camgöbeği kenar aracın önü" data-i18n-attr="alt:lf.fv.b10" data-lb="fv">
+              <img data-f="050" src="assets/fusion/bev-050.webp" width="608" height="608" loading="lazy" alt="Kuş bakışı lidar, kare 50" data-i18n-attr="alt:lf.fv.b50" data-lb="fv">
+              <img data-f="100" src="assets/fusion/bev-100.webp" width="608" height="608" loading="lazy" alt="Kuş bakışı lidar, kare 100" data-i18n-attr="alt:lf.fv.b100" data-lb="fv">
+              <figcaption data-i18n="lf.fv.bev">Lidar · kuş bakışı (BEV)</figcaption>
+            </figure>
+          </div>
+          <div class="fv__bar">
+            <span class="fv__lbl" data-i18n="lf.fv.lbl">Aynı an, iki sensör</span>
+            <span class="seg fv__seg" role="group" data-i18n-attr="aria-label:lf.fv.pick" aria-label="Kare seç">
+              <button type="button" data-f="010" class="is-on"><span data-i18n="lf.fv.f">Kare</span> 10</button>
+              <button type="button" data-f="050"><span data-i18n="lf.fv.f">Kare</span> 50</button>
+              <button type="button" data-f="100"><span data-i18n="lf.fv.f">Kare</span> 100</button>
+            </span>
+          </div>
+        </div>
+
+        <dl class="ph__facts">
+          <div><dt data-i18n="lf.f.course">Ders</dt><dd data-i18n="lf.f.course.v">MKT4846 Otonom Araçlara Giriş</dd></div>
+          <div><dt data-i18n="lf.f.time">Tarih</dt><dd data-i18n="lf.f.time.v">Haziran 2026</dd></div>
+          <div><dt data-i18n="lf.f.data">Veri seti</dt><dd>Waymo Open Dataset</dd></div>
+          <div><dt data-i18n="lf.f.model">Tespit modeli</dt><dd>FPN-ResNet-18</dd></div>
+          <div><dt data-i18n="lf.f.lang">Araçlar</dt><dd>Python · PyTorch · OpenCV</dd></div>
+        </dl>
+
+        <div class="kpis">
+          <div class="kpi reveal"><span class="kpi__v" data-num><b>0,21</b> m</span><span class="kpi__l" data-i18n="lf.k1">EKF ortalama RMSE · hedef ≤ 0,35 m</span></div>
+          <div class="kpi reveal"><span class="kpi__v"><b data-count="3">3</b></span><span class="kpi__l" data-i18n="lf.k2">Aynı anda takip edilen araç</span></div>
+          <div class="kpi reveal"><span class="kpi__v" data-num><b>0,09</b> m</span><span class="kpi__l" data-i18n="lf.k3">Füzyonla en düşük iz hatası</span></div>
+          <div class="kpi reveal"><span class="kpi__v"><b data-count="20">20</b> s</span><span class="kpi__l" data-i18n="lf.k4">200 karelik sürüş sekansı</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PIPELINE ================= -->
+    <section class="section" id="hat">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="lf.nav.pipe">İşlem hattı</span>
+          <h2 data-i18n="lf.p.h">Ham sensör verisinden güvenlik kararına</h2>
+          <p class="section__lead" data-i18n="lf.p.lead">Waymo kayıtlarındaki lidar taramaları ve kamera görüntüleri altı adımlık bir hattan geçiyor. Her adım bir öncekinin çıktısını kullanıyor ve ayrı ayrı doğrulandı.</p>
+        </header>
+        <ol class="flow">
+          <li class="flow__step reveal"><span class="flow__n">01</span><h3 data-i18n="lf.s.1">3B nesne tespiti</h3><p data-i18n="lf.s.1p">Lidar nokta bulutu kuş bakışı görüntüye çevrilir; önceden eğitilmiş FPN-ResNet-18 araçların konumunu, boyutunu ve yönünü çıkarır.</p><span class="flow__hw">[x, y, z, h, w, l, yaw]</span></li>
+          <li class="flow__step reveal"><span class="flow__n">02</span><h3 data-i18n="lf.s.2">Genişletilmiş Kalman filtresi</h3><p data-i18n="lf.s.2p">Her araç sabit hızlı, 6 boyutlu bir durumla izlenir; her karede önce tahmin, sonra ölçümle güncelleme yapılır.</p><span class="flow__hw">predict() → update()</span></li>
+          <li class="flow__step reveal"><span class="flow__n">03</span><h3 data-i18n="lf.s.3">İz yönetimi</h3><p data-i18n="lf.s.3p">Yeni ölçümler iz başlatır; skor eşiğini geçen izler onaylanır, görülmeyen veya belirsizliği büyüyen izler silinir.</p><span class="flow__hw">init → tentative → confirmed</span></li>
+          <li class="flow__step reveal"><span class="flow__n">04</span><h3 data-i18n="lf.s.4">Veri ilişkilendirme</h3><p data-i18n="lf.s.4p">Hangi ölçümün hangi araca ait olduğu Mahalanobis mesafesi ve en yakın komşu yöntemiyle belirlenir.</p><span class="flow__hw">Mahalanobis · χ² · SNN</span></li>
+          <li class="flow__step reveal"><span class="flow__n">05</span><h3 data-i18n="lf.s.5">Kamera-lidar füzyonu</h3><p data-i18n="lf.s.5p">Ön kameranın piksel ölçümleri doğrusal olmayan bir kamera modeliyle aynı filtreye eklenir.</p><span class="flow__hw">h(x) · Jacobian H</span></li>
+          <li class="flow__step reveal"><span class="flow__n">06</span><h3 data-i18n="lf.s.6">Güvenlik skoru</h3><p data-i18n="lf.s.6p">Onaylı her iz için mesafe ve çarpışmaya kalan süre hesaplanır; araç güvenli, dikkat veya tehlike olarak sınıflanır.</p><span class="flow__hw">SAFE · CAUTION · DANGER</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= EKF ================= -->
+    <section class="section section--alt" id="ekf">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="lf.nav.ekf">Kalman filtresi</span>
+          <h2 data-i18n="lf.e.h">Gürültülü ölçümden kararlı bir iz</h2>
+        </header>
+        <div class="split split--code">
+          <div class="prose">
+            <p data-i18n="lf.e.1">Her araç <code>x = [x, y, z, vx, vy, vz]ᵀ</code> durum vektörüyle tanımlanıyor. Sabit hız modeli, 0,1 s'lik adımlarla konumu hıza göre ilerletiyor; süreç gürültüsü <code>Q</code> ise modelin bilmediği ivmelenmeleri temsil ediyor.</p>
+            <p data-i18n="lf.e.2">Güncelleme adımında ölçüm ile tahmin arasındaki fark (inovasyon) Kalman kazancıyla ağırlıklandırılıyor. Lidar ölçüm gürültüsü her eksende 0,1 m.</p>
+            <dl class="specs">
+              <div><dt data-i18n="lf.e.r">Sonuç</dt><dd data-i18n="lf.e.rv">Sekans 2, kare 150-200: tek onaylı iz, ortalama <b>0,21 m</b> RMSE. Hedef ≤ 0,35 m.</dd></div>
+            </dl>
+          </div>
+          <pre class="code code--block reveal"><code><span class="c-c"># durum geçişi (dt = 0.1 s)</span>
+F = [[<span class="c-n">1</span>,<span class="c-n">0</span>,<span class="c-n">0</span>,dt,<span class="c-n">0</span>, <span class="c-n">0</span> ],
+     [<span class="c-n">0</span>,<span class="c-n">1</span>,<span class="c-n">0</span>,<span class="c-n">0</span>, dt,<span class="c-n">0</span> ],
+     [<span class="c-n">0</span>,<span class="c-n">0</span>,<span class="c-n">1</span>,<span class="c-n">0</span>, <span class="c-n">0</span>, dt],
+     [<span class="c-n">0</span>,<span class="c-n">0</span>,<span class="c-n">0</span>,<span class="c-n">1</span>, <span class="c-n">0</span>, <span class="c-n">0</span> ],
+     [<span class="c-n">0</span>,<span class="c-n">0</span>,<span class="c-n">0</span>,<span class="c-n">0</span>, <span class="c-n">1</span>, <span class="c-n">0</span> ],
+     [<span class="c-n">0</span>,<span class="c-n">0</span>,<span class="c-n">0</span>,<span class="c-n">0</span>, <span class="c-n">0</span>, <span class="c-n">1</span> ]]
+
+<span class="c-c"># güncelleme</span>
+γ = z − h(x)            <span class="c-c"># inovasyon</span>
+S = H·P·Hᵀ + R
+K = P·Hᵀ·S⁻¹            <span class="c-c"># Kalman kazancı</span>
+x ← x + K·γ
+P ← (I − K·H)·P</code></pre>
+        </div>
+        <figure class="shot shot--plot reveal"><img src="assets/fusion/rmse-ekf.webp" width="733" height="438" loading="lazy" alt="Adım 2: tek izin zamana göre RMSE değeri, ortalama 0,21 m" data-i18n-attr="alt:lf.e.fig" data-lb="plots" data-cap-key="lf.e.fig"><figcaption data-i18n="lf.e.fig">Adım 2: tek izin zamana göre RMSE değeri, ortalama 0,21 m</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ================= TRACK MANAGEMENT ================= -->
+    <section class="section" id="iz">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="lf.nav.track">İz yönetimi</span>
+          <h2 data-i18n="lf.t.h">Bir izin doğumu, onayı ve silinmesi</h2>
+          <p class="section__lead" data-i18n="lf.t.lead">İzler skor tabanlı bir durum makinesiyle yönetiliyor. Sekans 2'de tek bir aracın izi baştan sona şöyle ilerledi:</p>
+        </header>
+
+        <div class="tl reveal" role="img" data-i18n-attr="aria-label:lf.tl.alt" aria-label="İz zaman çizelgesi: kare 67 başlatıldı, 71 onaylandı, 77 son tespit, 97 silindi">
+          <div class="tl__bar">
+            <span class="tl__seg tl__seg--tent" style="left:5.7%;width:11.4%"></span>
+            <span class="tl__seg tl__seg--conf" style="left:17.1%;width:17.1%"></span>
+            <span class="tl__seg tl__seg--pred" style="left:34.3%;width:57.1%"></span>
+          </div>
+          <ol class="tl__ev">
+            <li style="left:5.7%"><b>67</b><span data-i18n="lf.tl.1">Başlatıldı</span><small data-i18n="lf.tl.1d">x ≈ 49 m'de ilk lidar ölçümü</small></li>
+            <li style="left:17.1%"><b>71</b><span data-i18n="lf.tl.2">Onaylandı</span><small data-i18n="lf.tl.2d">skor ≥ 0,8</small></li>
+            <li style="left:34.3%"><b>77</b><span data-i18n="lf.tl.3">Son tespit</span><small data-i18n="lf.tl.3d">araç ego aracı geçti</small></li>
+            <li style="left:91.4%"><b>97</b><span data-i18n="lf.tl.4">Silindi</span><small data-i18n="lf.tl.4d">P[0,0] > 9</small></li>
+          </ol>
+          <div class="tl__axis"><span>65</span><span data-i18n="lf.tl.ax">kare</span><span>100</span></div>
+        </div>
+
+        <div class="split split--wide">
+          <dl class="specs">
+            <div><dt data-i18n="lf.t.r1">Başlatma</dt><dd data-i18n="lf.t.r1v">Eşleşmeyen her lidar ölçümü yeni bir iz açar; başlangıç kovaryansı sensör gürültüsünden hesaplanır.</dd></div>
+            <div><dt data-i18n="lf.t.r2">Skor</dt><dd data-i18n="lf.t.r2v">Eşleşen her karede <b>+1/6</b>. Görüş alanındayken eşleşme yoksa <b>−1/6</b>.</dd></div>
+            <div><dt data-i18n="lf.t.r3">Onay</dt><dd data-i18n="lf.t.r3v">Skor <b>≥ 0,8</b> olunca iz onaylanır.</dd></div>
+            <div><dt data-i18n="lf.t.r4">Silme</dt><dd data-i18n="lf.t.r4v">Onaylı iz için skor <b>≤ 0,6</b>; ya da konum belirsizliği <b>P &gt; 9 m²</b>.</dd></div>
+          </dl>
+          <aside class="callout reveal">
+            <span class="callout__k" data-i18n="lf.t.hard">En zor kısım</span>
+            <p data-i18n="lf.t.hardp">Araç ego aracın arkasına geçince (x &lt; 0) görüş alanından çıkıyor ve skor hiç düşmüyordu; iz sahnede kalmaya devam ediyordu. Çözüm, güncelleme almayan izin kovaryansı <code>max_P</code> eşiğini aşınca silinmesiydi. Bu, gözlenmeyen bir izin giderek belirsizleşmesi sezgisiyle de örtüşüyor: iz yaklaşık 20 tahmin adımı sonra silindi.</p>
+          </aside>
+        </div>
+        <figure class="shot shot--plot reveal"><img src="assets/fusion/rmse-track.webp" width="733" height="438" loading="lazy" alt="Adım 3: onaylı aşamada RMSE, ortalama 0,78 m" data-i18n-attr="alt:lf.t.fig" data-lb="plots" data-cap-key="lf.t.fig"><figcaption data-i18n="lf.t.fig">Adım 3: onaylı aşamada RMSE, ortalama 0,78 m. Lidar aracın yakın yüzeyini gördüğü için merkezden yaklaşık yarım araç genişliği sapma oluşuyor.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ================= FUSION ================= -->
+    <section class="section section--alt" id="fuzyon">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="lf.nav.fus">Füzyon</span>
+          <h2 data-i18n="lf.u.h">Ölçümü doğru araca bağla, kamerayla güçlendir</h2>
+          <p class="section__lead" data-i18n="lf.u.lead">Birden fazla araç olduğunda önce her ölçümün hangi ize ait olduğu bulunuyor; ardından ön kamera ikinci bir sensör olarak aynı filtreye ekleniyor.</p>
+        </header>
+
+        <div class="nodes nodes--2">
+          <article class="node reveal">
+            <header><span class="node__pkg">association.py</span><h3 data-i18n="lf.u.a">Veri ilişkilendirme</h3><span class="node__role">SNN</span></header>
+            <p data-i18n="lf.u.a1">Her iz-ölçüm çifti için Mahalanobis mesafesi hesaplanıyor. Ki-kare kapısı (%99,5) olası olmayan çiftleri eliyor; en küçük mesafeli çift seçilip satır ve sütunu silinerek eşleşme kalmayana kadar devam ediliyor. Bir iz yalnızca onu görebilen sensörün ölçümüyle güncelleniyor.</p>
+            <pre class="code"><code>MHD = γᵀ · S⁻¹ · γ</code></pre>
+          </article>
+          <article class="node reveal">
+            <header><span class="node__pkg">measurements.py</span><h3 data-i18n="lf.u.c">Kamera modeli</h3><span class="node__role" data-i18n="lf.u.nl">Doğrusal değil</span></header>
+            <p data-i18n="lf.u.c1">Araç koordinatındaki konum önce kamera koordinatına taşınıyor, sonra iğne deliği modeliyle piksele izdüşürülüyor. Kamera ölçüm gürültüsü 5 piksel; yalnızca ±0,35 rad görüş alanındaki izler kamerayla güncelleniyor.</p>
+            <pre class="code"><code>i = c<sub>i</sub> − f<sub>i</sub> · y<sub>cam</sub> / x<sub>cam</sub>
+j = c<sub>j</sub> − f<sub>j</sub> · z<sub>cam</sub> / x<sub>cam</sub></code></pre>
+          </article>
+        </div>
+
+        <h3 class="sub-h" data-i18n="lf.u.cmp">Sadece lidar ve füzyon karşılaştırması</h3>
+        <p class="sub-lead" data-i18n="lf.u.cmpp">Sekans 1, kare 0-200, aynı üç araç. Füzyonla üç izin ortalama hatası 0,153 m'den 0,127 m'ye indi (yaklaşık %17); en belirgin iyileşme üçüncü araçta.</p>
+        <div class="split split--chart">
+          <figure class="chart reveal">
+            <svg viewBox="0 0 600 290" role="img" data-i18n-attr="aria-label:lf.ch.alt" aria-label="Ortalama RMSE: araç A lidar 0,15 füzyon 0,17; araç B lidar 0,12 füzyon 0,09; araç C lidar 0,19 füzyon 0,12 metre">
+              <g class="ch__grid">
+                <line x1="60" x2="580" y1="230" y2="230"/><line x1="60" x2="580" y1="158" y2="158"/><line x1="60" x2="580" y1="86" y2="86"/>
+              </g>
+              <g class="ch__ax" data-num><text x="52" y="234" text-anchor="end">0</text><text x="52" y="162" text-anchor="end">0,10</text><text x="52" y="90" text-anchor="end">0,20</text></g>
+              <line class="ch__target" x1="60" x2="580" y1="50" y2="50"/>
+              <text class="ch__tl" x="578" y="44" text-anchor="end" data-i18n="lf.ch.tgt">hedef &lt; 0,25 m</text>
+              <g class="ch__bars">
+                <rect class="ch__l" x="105" y="122" width="50" height="108"/><rect class="ch__f" x="161" y="107.6" width="50" height="122.4"/>
+                <rect class="ch__l" x="269" y="143.6" width="50" height="86.4"/><rect class="ch__f" x="325" y="165.2" width="50" height="64.8"/>
+                <rect class="ch__l" x="433" y="93.2" width="50" height="136.8"/><rect class="ch__f" x="489" y="143.6" width="50" height="86.4"/>
+              </g>
+              <g class="ch__val" data-num>
+                <text x="130" y="116">0,15</text><text x="186" y="101">0,17</text>
+                <text x="294" y="137">0,12</text><text x="350" y="159">0,09</text>
+                <text x="458" y="87">0,19</text><text x="514" y="137">0,12</text>
+              </g>
+              <g class="ch__x">
+                <text x="158" y="254" data-i18n="lf.ch.a">Araç A</text><text x="322" y="254" data-i18n="lf.ch.b">Araç B</text><text x="486" y="254" data-i18n="lf.ch.c">Araç C</text>
+              </g>
+            </svg>
+            <figcaption class="ch__leg"><span><i class="ch__sw ch__sw--l"></i><span data-i18n="lf.ch.l">Sadece lidar (adım 4)</span></span><span><i class="ch__sw ch__sw--f"></i><span data-i18n="lf.ch.f">Kamera + lidar (adım 5)</span></span><span class="muted" data-i18n="lf.ch.u">Ortalama RMSE, metre</span></figcaption>
+          </figure>
+          <div class="prose">
+            <p data-i18n="lf.u.w1"><strong>Lidar</strong> geometriyi sağlıyor: 3B konum doğru, ancak uzakta seyrek ve açısal çözünürlüğü sınırlı.</p>
+            <p data-i18n="lf.u.w2"><strong>Kamera</strong> yoğun 2B bilgiyle yanal konumu iyileştiriyor. İki sensör birlikte kullanıldığında üç izin hepsi 0,25 m hedefinin altında kaldı.</p>
+            <p data-i18n="lf.u.w3">Araç A'da füzyon hatayı az da olsa artırdı (0,15 → 0,17 m); kamera izdüşümünün o araçtaki sapmasına bağlı olabilir.</p>
+          </div>
+        </div>
+
+        <div class="gallery gallery--plots">
+          <figure class="g reveal"><img src="assets/fusion/rmse-assoc.webp" width="745" height="438" loading="lazy" alt="Adım 4: sadece lidar ile üç izin RMSE değerleri" data-i18n-attr="alt:lf.u.g1" data-lb="plots" data-cap-key="lf.u.g1"><figcaption data-i18n="lf.u.g1">Adım 4: sadece lidar ile üç izin RMSE değerleri</figcaption></figure>
+          <figure class="g reveal"><img src="assets/fusion/rmse-fusion.webp" width="745" height="438" loading="lazy" alt="Adım 5: kamera-lidar füzyonu ile üç izin RMSE değerleri" data-i18n-attr="alt:lf.u.g2" data-lb="plots" data-cap-key="lf.u.g2"><figcaption data-i18n="lf.u.g2">Adım 5: kamera-lidar füzyonu ile üç izin RMSE değerleri</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SAFETY ================= -->
+    <section class="section" id="guvenlik">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="lf.nav.safe">Güvenlik skoru</span>
+          <h2 data-i18n="lf.g.h">Takipten karara: bu araç tehlikeli mi?</h2>
+          <p class="section__lead" data-i18n="lf.g.lead">Ödevin üzerine eklediğim bir genişletme. Onaylı her iz için mesafe ve çarpışmaya kalan süre (TTC) hesaplanıyor, araç üç seviyeden birine atanıyor. Aşağıda kuralı kendin deneyebilirsin.</p>
+        </header>
+
+        <div class="sc reveal" id="sc">
+          <div class="sc__in">
+            <label><span data-i18n="lf.g.d">Öndeki araca mesafe</span><b><output id="scDv">20</output> m</b>
+              <input type="range" id="scD" min="2" max="50" step="1" value="20"></label>
+            <label><span data-i18n="lf.g.v">Yaklaşma hızı</span><b><output id="scVv">4</output> m/s</b>
+              <input type="range" id="scV" min="0" max="15" step="0.5" value="4"></label>
+            <pre class="code"><code>TTC = x / (−vx)   <span class="c-c" data-i18n="lf.g.ttc"># araç yaklaşıyorsa</span>
+d   = √(x² + y²)</code></pre>
+          </div>
+          <div class="sc__out" id="scOut" data-level="caution">
+            <span class="sc__lvl" id="scLvl">CAUTION</span>
+            <div class="sc__nums"><div><span>TTC</span><b id="scT">5,0 s</b></div><div><span data-i18n="lf.g.dist">Mesafe</span><b id="scDd">20 m</b></div></div>
+            <ul class="sc__rules">
+              <li data-l="danger"><b>DANGER</b> TTC &lt; 3 s <span data-i18n="lf.g.or">veya</span> d &lt; 8 m</li>
+              <li data-l="caution"><b>CAUTION</b> TTC &lt; 6 s <span data-i18n="lf.g.or">veya</span> d &lt; 15 m</li>
+              <li data-l="safe"><b>SAFE</b> <span data-i18n="lf.g.else">diğer durumlar</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="shot shot--plot shot--wide reveal"><img src="assets/fusion/safety.webp" width="955" height="470" loading="lazy" alt="Sekans 1'de üç izin ego araca mesafesi; tüm izler 15 m dikkat eşiğinin üzerinde, yani güvenli bölgede" data-i18n-attr="alt:lf.g.fig" data-lb="plots" data-cap-key="lf.g.fig"><figcaption data-i18n="lf.g.fig">Sekans 1'de üç izin ego araca mesafesi; tüm izler 15 m dikkat eşiğinin üzerinde, yani güvenli bölgede</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ================= RESULTS ================= -->
+    <section class="section section--alt" id="sonuclar">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="lf.nav.res">Sonuçlar</span>
+          <h2 data-i18n="lf.o.h">Tüm hedefler karşılandı</h2>
+        </header>
+        <div class="split split--res">
+          <div>
+            <table class="rtab">
+              <thead><tr><th data-i18n="lf.o.step">Adım</th><th data-i18n="lf.o.tgt">Hedef</th><th data-i18n="lf.o.got">Elde edilen</th></tr></thead>
+              <tbody>
+                <tr><td data-i18n="lf.o.r1">Kalman filtresi</td><td>RMSE ≤ 0,35 m</td><td><b>0,21 m</b> <span class="ok">✓</span></td></tr>
+                <tr><td data-i18n="lf.o.r2">İz yönetimi</td><td data-i18n="lf.o.r2t">başlat → onayla → sil</td><td data-i18n="lf.o.r2g"><b>kare 97'de silindi</b> <span class="ok">✓</span></td></tr>
+                <tr><td data-i18n="lf.o.r3">İlişkilendirme</td><td data-i18n="lf.o.r3t">≥ 3 iz, RMSE ≤ 0,35 m</td><td data-i18n="lf.o.r3g"><b>3 iz, 0,12-0,19 m</b> <span class="ok">✓</span></td></tr>
+                <tr><td data-i18n="lf.o.r4">Füzyon</td><td>RMSE &lt; 0,25 m</td><td><b>0,09-0,17 m</b> <span class="ok">✓</span></td></tr>
+              </tbody>
+            </table>
+            <div class="two">
+              <div>
+                <h3 class="sub-h sub-h--tight sub-h--sm" data-i18n="lf.o.ch">Gerçek hayattaki zorluklar</h3>
+                <ul class="bullets">
+                  <li data-i18n="lf.o.c1">Kalibrasyon kayması: sensörler arası dönüşüm zamanla değişir.</li>
+                  <li data-i18n="lf.o.c2">Örtüşme: bazı izler diğer araçların arkasında kayboldu.</li>
+                  <li data-i18n="lf.o.c3">Zaman eşlemesi: lidar ve kamera zaman damgaları aynı kabul edildi.</li>
+                  <li data-i18n="lf.o.c4">Sabit hız modeli fren ve dönüşlerde zorlanıyor.</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="sub-h sub-h--tight sub-h--sm" data-i18n="lf.o.im">Geliştirme fikirleri</h3>
+                <ul class="bullets">
+                  <li data-i18n="lf.o.i1">Virajlar için CTRV hareket modeli</li>
+                  <li data-i18n="lf.o.i2">Belirsiz eşleşmeler için JPDA</li>
+                  <li data-i18n="lf.o.i3">Gözlenen ivmeye göre uyarlanan süreç gürültüsü</li>
+                  <li data-i18n="lf.o.i4">Waymo üzerinde ince ayarlı tespit ağı</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <a class="ghcard reveal" href="https://github.com/fatiihoztrkk/Camera-lidar-fusion" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+            <span class="ghcard__repo">fatiihoztrkk/Camera-lidar-fusion</span>
+            <span class="ghcard__d" data-i18n="lf.o.gh">Filtre, iz yönetimi, ilişkilendirme ve güvenlik skoru kodları; her adımın çalıştırma ayarları ve rapor.</span>
+            <pre class="term"><code><span class="t-p">$</span> conda activate fusion
+<span class="t-p">$</span> python loop_over_dataset.py</code></pre>
+            <span class="ghcard__go"><span data-i18n="lf.o.go">Depoyu aç</span> <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NEXT ================= -->
+    <section class="section next">
+      <div class="wrap">
+        <div class="next__card">
+          <div>
+            <p class="ph__kicker" data-i18n="lf.n.k">Aynı dersten</p>
+            <h2 data-i18n="lf.n.h">ROS Ball Chaser: Kamerayla top takip eden robot</h2>
+            <p class="muted" data-i18n="lf.n.p">Gazebo'da ROS düğümleri, servisler ve görüntüye dayalı kapalı çevrim kontrol.</p>
+          </div>
+          <div class="next__cta">
+            <a class="btn btn--primary" href="ros-ball-chaser.html"><span data-i18n="lf.n.go">Projeyi incele</span> <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="index.html#projeler"><span aria-hidden="true">←</span> <span data-i18n="lf.back">Tüm projeler</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year"></span> Fatih Öztürk · <span data-i18n="ft.city">İstanbul</span></span>
+      <span class="mono" data-i18n="ft.tag">Mekanik · Elektronik · Gömülü · Robotik · Yapay Zekâ</span>
+    </div>
+  </footer>
+
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" data-i18n-attr="aria-label:lf.lb" aria-label="Görsel görüntüleyici">
+    <button type="button" class="lb__close" id="lbClose" data-i18n-attr="aria-label:lf.close" aria-label="Kapat">×</button>
+    <button type="button" class="lb__nav lb__prev" id="lbPrev" data-i18n-attr="aria-label:lf.prev" aria-label="Önceki">‹</button>
+    <figure class="lb__fig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button type="button" class="lb__nav lb__next" id="lbNext" data-i18n-attr="aria-label:lf.next" aria-label="Sonraki">›</button>
+    <span class="lb__count" id="lbCount"></span>
+  </div>
+
+  <script src="fusion.i18n.js?v=1"></script>
+  <script src="i18n.js?v=16"></script>
+  <script src="main.js?v=8"></script>
+  <script src="arc-hit.js?v=1"></script>
+  <script src="fusion.js?v=1"></script>
+</body>
+</html>

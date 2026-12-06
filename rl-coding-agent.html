@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="ra.meta.title">LLM Kod Ajanı için RL ile Strateji Seçimi · Fatih Öztürk</title>
+  <meta name="description" data-i18n-attr="content:ra.meta.desc" content="Yerel bir LLM kod ajanının her görevde hangi üretim ayarını kullanacağını Thompson örneklemeli bağlamsal bandit ile seçen pekiştirmeli öğrenme karar mekanizması.">
+  <meta name="author" content="Fatih Öztürk">
+  <meta property="og:title" content="Yerel LLM Kod Ajanı için RL ile Strateji Seçimi">
+  <meta property="og:description" content="Thompson örneklemeli bağlamsal bandit ile yerel LLM kod ajanında üretim ayarı seçimi">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.fatihozturk.net/rl-coding-agent.html">
+  <link rel="canonical" href="https://www.fatihozturk.net/rl-coding-agent.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="arc-hit.css?v=4">
+  <link rel="stylesheet" href="ros.css?v=2">
+  <link rel="stylesheet" href="fusion.css?v=1">
+  <link rel="stylesheet" href="rl.css?v=1">
+  <script>
+    document.documentElement.classList.add('js');
+    document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang'), saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = (q === 'en' || q === 'tr') ? q : saved || ((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
+      window.__lang = lang;
+      if (lang === 'en') document.documentElement.classList.add('i18n-pending');
+    })();
+  </script>
+</head>
+<body class="ah rb ra">
+  <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a href="index.html" class="brand" data-i18n-attr="aria-label:ra.home" aria-label="Fatih Öztürk · ana sayfa">
+        <svg class="brand__mark" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+          <path class="arm-base" d="M5 31.5h14M8.5 31.5a4 4 0 0 1 8 0"/>
+          <g class="arm-j1">
+            <path class="arm-link" d="M12.5 27.5L19 13"/>
+            <g class="arm-j2">
+              <path class="arm-link" d="M19 13L29.5 17.5"/>
+              <path class="arm-grip" d="M29.5 17.5l2.6-2.4M29.5 17.5l2.2 3"/>
+              <circle class="arm-tip" cx="29.5" cy="17.5" r="1.9"/>
+            </g>
+            <circle class="arm-joint" cx="19" cy="13" r="2.5"/>
+          </g>
+          <circle class="arm-joint" cx="12.5" cy="27.5" r="2.5"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Fatih Öztürk</span>
+          <span class="brand__role" data-i18n="role">Mekatronik Mühendisi</span>
+        </span>
+      </a>
+      <nav class="nav__links" id="navLinks" data-i18n-attr="aria-label:ra.nav.menu" aria-label="Proje bölümleri">
+        <a href="#problem" data-i18n="ra.nav.prob">Problem</a>
+        <a href="#dongu" data-i18n="ra.nav.loop">Karar döngüsü</a>
+        <a href="#kollar" data-i18n="ra.nav.arms">Kollar</a>
+        <a href="#odul" data-i18n="ra.nav.rew">Ödül</a>
+        <a href="#sonuclar" data-i18n="ra.nav.res">Sonuçlar</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--sm btn--primary nav__cv" href="assets/Fatih_Ozturk_CV_tr.pdf" data-cv target="_blank" rel="noopener">CV</a>
+        <button class="icon-btn lang-btn" id="langToggle" aria-label="Switch to English" title="English / Türkçe"><span id="langLabel">EN</span></button>
+        <button class="icon-btn" id="themeToggle" data-i18n-attr="aria-label:theme" aria-label="Tema değiştir">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn nav__burger" id="menuToggle" data-i18n-attr="aria-label:menu" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="ph">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="wrap">
+        <a class="ph__back" href="index.html#projeler"><span aria-hidden="true">←</span> <span data-i18n="ra.back">Tüm projeler</span></a>
+        <div class="ph__head">
+          <div>
+            <p class="ph__kicker" data-i18n="ra.kicker">Pekiştirmeli Öğrenme · LLM Ajanları</p>
+            <h1 class="ph__title ph__title--long" data-i18n="ra.h1">Kod Ajanı için RL ile Strateji Seçimi</h1>
+            <p class="ph__full">RL-Based Decision Mechanism for a Local LLM Coding Agent</p>
+          </div>
+          <div class="ph__intro">
+            <p class="lead" data-i18n="ra.lead">Küçük bir yerel dil modeli (qwen3:4b) doğal dildeki görevden çalışan Python kodu üretiyor. Hangi üretim ayarının işe yarayacağını <strong>Thompson örneklemeli bağlamsal bir bandit</strong> öğreniyor: her denemenin sonucu ödüle çevriliyor ve bir sonraki seçim buna göre yapılıyor.</p>
+            <div class="hero__cta">
+              <a href="#demo" class="btn btn--primary"><span data-i18n="ra.cta.demo">Simülasyonu dene</span></a>
+              <a href="https://github.com/fatiihoztrkk/mkt4822-rl-term-project" class="btn btn--ghost" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+                <span data-i18n="ra.cta.gh">Kaynak kod</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thompson örnekleme simülasyonu -->
+        <div class="ts" id="demo">
+          <div class="ts__plot">
+            <svg viewBox="0 0 640 300" id="tsSvg" role="img" data-i18n-attr="aria-label:ra.ts.alt" aria-label="Her kolun başarı olasılığı için Beta dağılımı eğrileri">
+              <g class="ts__grid"><line x1="40" x2="620" y1="260" y2="260"/><line x1="40" x2="40" y1="20" y2="260"/></g>
+              <g class="ts__ticks" data-num><text x="40" y="280">0</text><text x="185" y="280">0,25</text><text x="330" y="280">0,5</text><text x="475" y="280">0,75</text><text x="620" y="280">1</text></g>
+              <text class="ts__axl" x="330" y="298" data-i18n="ra.ts.x">başarı olasılığı</text>
+              <g id="tsCurves"></g>
+              <g id="tsSamples"></g>
+            </svg>
+          </div>
+          <div class="ts__side">
+            <ul class="ts__arms" id="tsArms"></ul>
+            <div class="ts__btns">
+              <button type="button" class="btn btn--primary btn--sm" id="tsStep"><span data-i18n="ra.ts.step">1 görev çalıştır</span></button>
+              <button type="button" class="btn btn--ghost btn--sm" id="tsRun"><span data-i18n="ra.ts.run">20 görev</span></button>
+              <button type="button" class="btn btn--ghost btn--sm" id="tsReset"><span data-i18n="ra.ts.reset">Sıfırla</span></button>
+            </div>
+            <p class="ts__log" id="tsLog" aria-live="polite"></p>
+            <p class="ts__note" data-i18n="ra.ts.note">Gösterim amaçlı simülasyon: kolların ön dağılımları projedekiyle aynı, gerçek başarı oranları ise temsili. Her turda her kol için bir örnek çekilir, en yükseği seçilir ve sonuca göre dağılımı güncellenir.</p>
+          </div>
+        </div>
+
+        <dl class="ph__facts">
+          <div><dt data-i18n="ra.f.course">Ders</dt><dd data-i18n="ra.f.course.v">MKT4822 Pekiştirmeli Öğrenme</dd></div>
+          <div><dt data-i18n="ra.f.time">Tarih</dt><dd data-i18n="ra.f.time.v">Haziran 2026</dd></div>
+          <div><dt data-i18n="ra.f.type">Tür</dt><dd data-i18n="ra.f.type.v">Grup dönem projesi</dd></div>
+          <div><dt data-i18n="ra.f.model">Model</dt><dd>qwen3:4b · Ollama</dd></div>
+          <div><dt data-i18n="ra.f.lang">Araçlar</dt><dd>Python · SQLite · WSL</dd></div>
+        </dl>
+
+        <div class="kpis">
+          <div class="kpi reveal"><span class="kpi__v" data-pct><b>%100</b></span><span class="kpi__l" data-i18n="ra.k1">Başarı oranı · RL kapalıyken %83</span></div>
+          <div class="kpi reveal"><span class="kpi__v" data-num><b>1,67</b></span><span class="kpi__l" data-i18n="ra.k2">Ortalama deneme · önceden 2,33</span></div>
+          <div class="kpi reveal"><span class="kpi__v" data-pct><b>%60</b></span><span class="kpi__l" data-i18n="ra.k3">Daha kısa çalışma süresi · 214 s → 86 s</span></div>
+          <div class="kpi reveal"><span class="kpi__v"><b data-count="10">10</b></span><span class="kpi__l" data-i18n="ra.k4">Üretim ayarı (kol)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROBLEM ================= -->
+    <section class="section" id="problem">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="ra.nav.prob">Problem</span>
+          <h2 data-i18n="ra.p.h">Küçük model, doğru ayarla güçlenir</h2>
+        </header>
+        <div class="split">
+          <div class="prose">
+            <p data-i18n="ra.p.1">Ajan, verilen görevi (ör. "actor-critic algoritması yaz") doğal dilde alıyor ve <code>algorithm.py</code> dosyasını üretiyor. Kod yalnızca sözdizimi, içe aktarma, çalışma zamanı ve davranış testlerinin hepsini geçerse yazılıyor; geçemezse onarım deneniyor.</p>
+            <p data-i18n="ra.p.2">4 milyar parametreli yerel bir modelde aynı görev, sıcaklık, örnekleme ve "düşünme" modu gibi ayarlara göre çok farklı sonuç veriyor. Hangi ayarın hangi görevde işe yaradığını önceden bilmek mümkün değil; <strong>keşif ile sömürü</strong> arasında denge kurmak gerekiyor.</p>
+            <p data-i18n="ra.p.3">Projede LLM'e, doğrulama hattına ve ajan döngüsüne dokunulmadı. Yalnızca ajanın strateji seçen <strong>pekiştirmeli öğrenme katmanı</strong> geliştirildi.</p>
+          </div>
+          <aside class="callout callout--info reveal">
+            <span class="callout__k" data-i18n="ra.p.scope">Kapsam</span>
+            <p data-i18n="ra.p.scopep">Temel kod tabanı (mecha-agent-cli) MKT4822 dersi kapsamında öğretim üyesi tarafından sağlandı. Ödev kuralı gereği yalnızca altı öğrenme dosyası değiştirildi:</p>
+            <ul class="files">
+              <li>bandit.py</li><li>arm_registry.py</li><li>context.py</li><li>reward.py</li><li>q_learning.py</li><li>__init__.py</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOOP ================= -->
+    <section class="section section--alt" id="dongu">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="ra.nav.loop">Karar döngüsü</span>
+          <h2 data-i18n="ra.l.h">Her görev bir bandit turu</h2>
+          <p class="section__lead" data-i18n="ra.l.lead">Bandit ajanın içinde bir karar noktası olarak çalışıyor. Seçim, ödül ve güncelleme her görevde tekrarlanıyor; dağılımlar SQLite'ta saklandığı için öğrenme çalıştırmalar arasında korunuyor.</p>
+        </header>
+        <ol class="flow">
+          <li class="flow__step reveal"><span class="flow__n">01</span><h3 data-i18n="ra.s.1">Bağlamı çıkar</h3><p data-i18n="ra.s.1p">Görev bir aileye ayrılır (actor-critic, Q-learning, sıralama...). Model adı, yeni/düzenleme modu ve onarım aşamasında son hata türü bağlam anahtarına eklenir.</p><span class="flow__hw">context.py</span></li>
+          <li class="flow__step reveal"><span class="flow__n">02</span><h3 data-i18n="ra.s.2">Kolu seç</h3><p data-i18n="ra.s.2p">Bu bağlamdaki her kolun Beta dağılımından bir örnek çekilir; en yüksek örneği veren kol seçilir.</p><span class="flow__hw">ThompsonBandit.select()</span></li>
+          <li class="flow__step reveal"><span class="flow__n">03</span><h3 data-i18n="ra.s.3">Kodu üret</h3><p data-i18n="ra.s.3p">Seçilen kolun ayarlarıyla (sıcaklık, top-p/top-k, düşünme modu, bağlam uzunluğu) model tek bir kod birimi üretir.</p><span class="flow__hw">qwen3:4b</span></li>
+          <li class="flow__step reveal"><span class="flow__n">04</span><h3 data-i18n="ra.s.4">Doğrula</h3><p data-i18n="ra.s.4p">Kod geçici bir çalışma alanında sözdizimi, içe aktarma, çalışma zamanı ve davranış testlerinden geçirilir.</p><span class="flow__hw">syntax · import · runtime · behavior</span></li>
+          <li class="flow__step reveal"><span class="flow__n">05</span><h3 data-i18n="ra.s.5">Ödülü hesapla</h3><p data-i18n="ra.s.5p">Başarı, deneme sayısı, süre ve geçilen kontrol sayısından [-1, 1] aralığında bir ödül çıkarılır.</p><span class="flow__hw">reward.py</span></li>
+          <li class="flow__step reveal"><span class="flow__n">06</span><h3 data-i18n="ra.s.6">Dağılımı güncelle</h3><p data-i18n="ra.s.6p">Ödül sözde başarıya çevrilip kolun α ve β değerlerine eklenir; eski gözlemler bir azalma katsayısıyla zayıflatılır.</p><span class="flow__hw">α, β ← decay · prior + r̃</span></li>
+        </ol>
+
+        <h3 class="sub-h" data-i18n="ra.l.ctx">Bağlama duyarlı seçim</h3>
+        <div class="split split--code">
+          <div class="prose">
+            <p data-i18n="ra.l.ctx1">Aynı kol her durumda en iyisi değil. Benchmark kayıtlarında çok düşük sıcaklıklı <code>direct.cold</code> kolu ilk denemede en başarılısıydı, ancak onarım aşamasında hiç başarılı olamadı.</p>
+            <p data-i18n="ra.l.ctx2">Bu yüzden bağlam anahtarı onarım aşamasında son hata türünü de içeriyor. Çalışma zamanı veya içe aktarma hatasından sonra onarımda iyi olan kolların ön dağılımı güçlendiriliyor (α + 0,6), kötü olanlarınki zayıflatılıyor (β + 0,8).</p>
+          </div>
+          <pre class="code code--block reveal"><code><span class="c-c"># context key</span>
+<span class="c-t">rl_actor_critic</span>|qwen3:4b|new
+<span class="c-c"># extended during repair</span>
+…|a<span class="c-n">2</span>|pf:<span class="c-k">runtime</span>|p:…|d:…
+
+<span class="c-c"># prior adjustment in repair context</span>
+<span class="c-k">if</span> <span class="c-t">"|pf:runtime|"</span> <span class="c-k">in</span> key:
+    boost   → α += <span class="c-n">0.6</span>   <span class="c-c"># warm, baseline, cool</span>
+    penalty → β += <span class="c-n">0.8</span>   <span class="c-c"># cold, hot, no_think</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ARMS ================= -->
+    <section class="section" id="kollar">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="ra.nav.arms">Kollar</span>
+          <h2 data-i18n="ra.a.h">On farklı üretim ayarı</h2>
+          <p class="section__lead" data-i18n="ra.a.lead">Her kol modelin üretim ayarlarına bir müdahale. Ön dağılımlar önceki benchmark gözlemlerinden belirlendi: iyi gözlenen kollar daha iyimser başlıyor, keşif amaçlı olanlar daha temkinli.</p>
+        </header>
+        <div class="armtab-wrap reveal">
+          <table class="armtab">
+            <thead><tr><th data-i18n="ra.a.c1">Kol</th><th data-i18n="ra.a.c2">Ayarlar</th><th data-i18n="ra.a.c3">Ön dağılım</th><th data-i18n="ra.a.c4">Ön beklenti</th></tr></thead>
+            <tbody>
+              <tr><td>direct.cold</td><td>think · T 0.1 · top-p 0.70</td><td>Beta(2.2, 1.0)</td><td><span class="pm" style="--m:.69"></span>0.69</td></tr>
+              <tr><td>direct.warm</td><td>think · T 0.4 · top-p 0.90</td><td>Beta(2.0, 1.0)</td><td><span class="pm" style="--m:.67"></span>0.67</td></tr>
+              <tr><td>direct.baseline</td><td>think · T 0.3 · top-p 0.85</td><td>Beta(1.9, 1.0)</td><td><span class="pm" style="--m:.66"></span>0.66</td></tr>
+              <tr><td>direct.cool</td><td>think · T 0.2 · top-p 0.85</td><td>Beta(1.9, 1.0)</td><td><span class="pm" style="--m:.66"></span>0.66</td></tr>
+              <tr><td>direct.high_repeat</td><td>think · T 0.3 · repeat 1.15</td><td>Beta(1.6, 1.0)</td><td><span class="pm" style="--m:.62"></span>0.62</td></tr>
+              <tr><td>direct.tight_topk</td><td>think · T 0.3 · top-k 20</td><td>Beta(1.5, 1.1)</td><td><span class="pm" style="--m:.58"></span>0.58</td></tr>
+              <tr><td>direct.broad_topk</td><td>think · T 0.4 · top-k 80</td><td>Beta(1.5, 1.1)</td><td><span class="pm" style="--m:.58"></span>0.58</td></tr>
+              <tr><td>direct.no_think</td><td data-i18n="ra.a.nt">düşünmesiz · 8k bağlam · T 0.3</td><td>Beta(1.0, 1.5)</td><td><span class="pm" style="--m:.40"></span>0.40</td></tr>
+              <tr><td>direct.hot</td><td>think · T 0.7 · top-p 0.95</td><td>Beta(1.0, 2.0)</td><td><span class="pm" style="--m:.33"></span>0.33</td></tr>
+              <tr><td>direct.fixed_seed</td><td>think · T 0.4 · seed 42</td><td>Beta(1.0, 2.2)</td><td><span class="pm" style="--m:.31"></span>0.31</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small" data-i18n="ra.a.note">"think" kolları 16k bağlam ve sınırsız çıktı uzunluğuyla, önce akıl yürütüp sonra kod yazan modda çalışıyor.</p>
+
+        <h3 class="sub-h" data-i18n="ra.a.modes">Desteklenen seçim yöntemleri</h3>
+        <div class="modes">
+          <div class="mode mode--on reveal"><b>Thompson</b><span data-i18n="ra.m.1">Varsayılan. Beta dağılımından örnekleyerek seçim; belirsizlik doğal olarak keşfe dönüşüyor.</span></div>
+          <div class="mode reveal"><b>UCB1</b><span data-i18n="ra.m.2">Ortalama ödüle, az denenmiş kollar için bir güven payı ekliyor.</span></div>
+          <div class="mode reveal"><b>ε-greedy</b><span data-i18n="ra.m.3">Çoğunlukla en iyi ortalamayı, ε olasılıkla rastgele bir kolu seçiyor.</span></div>
+          <div class="mode reveal"><b>Softmax</b><span data-i18n="ra.m.4">Ortalamalardan Boltzmann olasılıkları hesaplayıp ona göre örnekliyor.</span></div>
+          <div class="mode reveal"><b>Q-learning</b><span data-i18n="ra.m.5">Tablo tabanlı, ε-greedy seçimli Q değerleri (α = 0,25, γ = 0,9, ε = 0,1).</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REWARD ================= -->
+    <section class="section section--alt" id="odul">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="ra.nav.rew">Ödül</span>
+          <h2 data-i18n="ra.r.h">Başarıyı ve verimliliği birlikte ödüllendir</h2>
+        </header>
+        <div class="split split--code">
+          <div class="prose">
+            <p data-i18n="ra.r.1">Yalnızca "geçti / geçmedi" bilgisi, aynı sonuca 1 denemede ulaşan ayarla 5 denemede ulaşanı ayırt edemez. Ödül bu yüzden şekillendirildi:</p>
+            <ul class="bullets">
+              <li data-i18n="ra.r.b1">Başarılı doğrulama: <b>+1</b></li>
+              <li data-i18n="ra.r.b2">İlk denemeden sonraki her deneme için ceza</li>
+              <li data-i18n="ra.r.b3">Çalışma süresine bağlı gecikme cezası</li>
+              <li data-i18n="ra.r.b4">Başarısız olsa bile geçilen her kontrol için küçük ilerleme bonusu</li>
+              <li data-i18n="ra.r.b5">Kod çıkarılamadıysa veya davranış testi kaldıysa ek ceza</li>
+            </ul>
+            <p data-i18n="ra.r.2">Sonuç [-1, 1] aralığına kırpılıyor ve Beta güncellemesi için kübik bir S eğrisiyle [0, 1] aralığındaki sözde başarıya çevriliyor. Eğri güçlü sinyalleri doğrusal eşlemeden daha fazla vurguluyor.</p>
+          </div>
+          <figure class="chart reveal">
+            <svg viewBox="0 0 400 300" role="img" data-i18n-attr="aria-label:ra.r.alt" aria-label="Ödülden sözde başarıya kübik S eğrisi ve karşılaştırma için doğrusal eşleme">
+              <g class="ch__grid"><line x1="50" x2="380" y1="250" y2="250"/><line x1="50" x2="380" y1="150" y2="150"/><line x1="50" x2="380" y1="50" y2="50"/><line x1="215" x2="215" y1="40" y2="250"/></g>
+              <g class="ch__ax" data-num><text x="44" y="254" text-anchor="end">0</text><text x="44" y="154" text-anchor="end">0,5</text><text x="44" y="54" text-anchor="end">1</text><text x="50" y="272" text-anchor="middle">−1</text><text x="215" y="272" text-anchor="middle">0</text><text x="380" y="272" text-anchor="middle">1</text></g>
+              <text class="ts__axl" x="215" y="294" data-i18n="ra.r.xl">ödül r</text>
+              <path class="sc__lin" d="M50 250 L380 50"/>
+              <path class="sc__curve" id="sCurve" d=""/>
+              <text class="sc__t" x="62" y="72" data-i18n="ra.r.cl">(3r − r³) / 2</text>
+              <text class="sc__t sc__t--m" x="290" y="128" data-i18n="ra.r.ll">doğrusal</text>
+            </svg>
+            <figcaption class="ch__leg"><span class="muted" data-i18n="ra.r.cap">x: şekillendirilmiş ödül · y: Beta güncellemesindeki sözde başarı</span></figcaption>
+          </figure>
+        </div>
+        <pre class="code code--block code--wide reveal"><code><span class="c-k">def</span> <span class="c-t">reward_to_beta_update</span>(r):
+    r = clamp(r, -<span class="c-n">1</span>, <span class="c-n">1</span>)
+    s = (<span class="c-n">3</span>*r - r**<span class="c-n">3</span>) / <span class="c-n">2</span>          <span class="c-c"># cubic s-curve: -1→-1, 0→0, 1→1</span>
+    <span class="c-k">return</span> (s + <span class="c-n">1</span>) / <span class="c-n">2</span>              <span class="c-c"># pseudo-success in [0, 1]</span>
+
+α ← <span class="c-n">1</span> + (α − <span class="c-n">1</span>) · decay + r̃          <span class="c-c"># older evidence fades</span>
+β ← <span class="c-n">1</span> + (β − <span class="c-n">1</span>) · decay + (<span class="c-n">1</span> − r̃)</code></pre>
+      </div>
+    </section>
+
+    <!-- ================= RESULTS ================= -->
+    <section class="section" id="sonuclar">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="ra.nav.res">Sonuçlar</span>
+          <h2 data-i18n="ra.o.h">Öğrenme kapalı ve açık karşılaştırması</h2>
+          <p class="section__lead" data-i18n="ra.o.lead">Ödevdeki iki zor görev (actor-critic ve Q-learning) her mod için üçer kez, en fazla 6 denemeyle çalıştırıldı. Değerler kendi bilgisayarımızdaki benchmark kayıtlarından; resmi değerlendirme öğretim üyesinin ortamında yapıldı.</p>
+        </header>
+
+        <div class="cmpbars reveal" id="cmpbars" data-pct>
+          <div class="cb"><span class="cb__l" data-i18n="ra.o.m1">Başarı oranı</span><div class="cb__rows"><div class="cb__r"><i style="--w:83.3%"></i><b>%83</b></div><div class="cb__r cb__r--rl"><i style="--w:100%"></i><b>%100</b></div></div></div>
+          <div class="cb"><span class="cb__l" data-i18n="ra.o.m2">Çalışma zamanı testini geçme</span><div class="cb__rows"><div class="cb__r"><i style="--w:83.3%"></i><b>%83</b></div><div class="cb__r cb__r--rl"><i style="--w:100%"></i><b>%100</b></div></div></div>
+          <div class="cb"><span class="cb__l" data-i18n="ra.o.m3">Ortalama deneme (az iyi)</span><div class="cb__rows" data-num><div class="cb__r"><i style="--w:77.8%"></i><b>2,33</b></div><div class="cb__r cb__r--rl"><i style="--w:55.6%"></i><b>1,67</b></div></div></div>
+          <div class="cb"><span class="cb__l" data-i18n="ra.o.m4">Ortalama süre (az iyi)</span><div class="cb__rows"><div class="cb__r"><i style="--w:100%"></i><b>214 s</b></div><div class="cb__r cb__r--rl"><i style="--w:40.1%"></i><b>86 s</b></div></div></div>
+          <div class="cb__leg"><span><i class="ch__sw ch__sw--l"></i><span data-i18n="ra.o.l0">Öğrenme kapalı</span></span><span><i class="ch__sw ch__sw--f"></i><span data-i18n="ra.o.l1">Thompson bandit</span></span><span class="muted" data-i18n="ra.o.n">6 çalıştırma / mod</span></div>
+        </div>
+
+        <div class="split split--res">
+          <div>
+            <h3 class="sub-h sub-h--tight" data-i18n="ra.o.fam">Görev ailesine göre</h3>
+            <table class="rtab" data-pct>
+              <thead><tr><th data-i18n="ra.o.t1">Görev</th><th data-i18n="ra.o.t2">Başarı</th><th data-i18n="ra.o.t3">Deneme</th><th data-i18n="ra.o.t4">Süre</th></tr></thead>
+              <tbody>
+                <tr><td>Actor-critic</td><td>%67 → <b>%100</b></td><td data-num>2,67 → <b>1,33</b></td><td>320 s → <b>68 s</b></td></tr>
+                <tr><td>Q-learning</td><td>%100 → <b>%100</b></td><td data-num>2,00 → <b>2,00</b></td><td>109 s → <b>104 s</b></td></tr>
+              </tbody>
+            </table>
+            <p class="muted small" data-i18n="ra.o.fn">En büyük kazanç zor görevde: öğrenme kapalıyken üç actor-critic çalıştırmasından biri çalışma zamanı hatasıyla kaldı, bandit ile üçü de geçti.</p>
+
+            <h3 class="sub-h sub-h--sm" data-i18n="ra.o.proof">Kanıt çalıştırması: ajanın ürettiği actor-critic</h3>
+            <pre class="term"><code>Backend: ollama | Learning: thompson | Status: <span class="t-ok">success</span>
+Episode 1: 10 steps, Total Reward: -10.00   <span class="t-m">← random policy</span>
+Episode 2:  2 steps, Total Reward:   0.00   <span class="t-m">← policy learned</span>
+Episode 3:  2 steps, Total Reward:   0.00
+<span class="t-i">Validation:</span> syntax=0 import=0 runtime=0 behavior=0 · total_score=<span class="t-ok">1.00</span></code></pre>
+            <p class="muted small" data-i18n="ra.o.pn">Görev yalnızca doğal dille verildi; istemde hazır kod kullanılmadı. Kod tamamen ajan tarafından üretildi ve tüm doğrulamalardan geçti.</p>
+          </div>
+          <a class="ghcard reveal" href="https://github.com/fatiihoztrkk/mkt4822-rl-term-project" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+            <span class="ghcard__repo">fatiihoztrkk/mkt4822-rl-term-project</span>
+            <span class="ghcard__d" data-i18n="ra.o.gh">Öğrenme dosyaları, benchmark kayıtları ve kanıt çalıştırmasının çıktıları.</span>
+            <pre class="term"><code><span class="t-p">$</span> python scripts/hard_runtime_benchmark.py \
+    --backend ollama --mode both \
+    --max-attempts 6 --repeat 3</code></pre>
+            <span class="ghcard__go"><span data-i18n="ra.o.go">Depoyu aç</span> <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NEXT ================= -->
+    <section class="section next">
+      <div class="wrap">
+        <div class="next__card">
+          <div>
+            <p class="ph__kicker" data-i18n="ra.n.k">Sıradaki proje</p>
+            <h2 data-i18n="ra.n.h">Kamera-Lidar Füzyonu ile Çoklu Araç Takibi</h2>
+            <p class="muted" data-i18n="ra.n.p">Waymo sürüş verisinde Kalman filtresi ve sensör füzyonuyla çoklu araç takibi.</p>
+          </div>
+          <div class="next__cta">
+            <a class="btn btn--primary" href="camera-lidar-fusion.html"><span data-i18n="ra.n.go">Projeyi incele</span> <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="index.html#projeler"><span aria-hidden="true">←</span> <span data-i18n="ra.back">Tüm projeler</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year"></span> Fatih Öztürk · <span data-i18n="ft.city">İstanbul</span></span>
+      <span class="mono" data-i18n="ft.tag">Mekanik · Elektronik · Gömülü · Robotik · Yapay Zekâ</span>
+    </div>
+  </footer>
+
+  <script src="rl.i18n.js?v=1"></script>
+  <script src="i18n.js?v=16"></script>
+  <script src="main.js?v=8"></script>
+  <script src="rl.js?v=1"></script>
+</body>
+</html>

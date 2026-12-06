@@ -1,0 +1,103 @@
+/* Kamera-Lidar Füzyonu sayfası: arc-hit.css ve ros.css üzerine ek stiller */
+
+/* Kare görüntüleyici */
+.fv { border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); padding: 12px; }
+.fv__stage { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; }
+.fv__stage figure { position: relative; margin: 0; border-radius: 14px; overflow: hidden; background: #000; display: grid; }
+.fv__stage img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; cursor: zoom-in; }
+.fv__stage img.is-on { opacity: 1; z-index: 1; }
+.fv__cam img { aspect-ratio: 3 / 2; }
+.fv__bev img { aspect-ratio: auto; object-fit: contain; }
+.fv__stage figcaption { position: absolute; z-index: 2; top: 12px; left: 12px; font: 500 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #fff; background: rgba(10, 14, 22, .62); backdrop-filter: blur(6px); padding: 5px 9px; border-radius: 7px; pointer-events: none; }
+.fv__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 4px 2px; flex-wrap: wrap; }
+.fv__lbl { font: 500 .78rem var(--mono); color: var(--muted); }
+
+/* Zaman çizelgesi */
+.tl { position: relative; margin: 8px 0 64px; padding: 28px 24px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.tl__bar { position: relative; height: 10px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); }
+.tl__seg { position: absolute; top: -1px; bottom: -1px; border-radius: 6px; }
+.tl__seg--tent { background: #f5b942; }
+.tl__seg--conf { background: var(--ok); }
+.tl__seg--pred { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--ok) 55%, transparent) 0 6px, transparent 6px 10px); }
+.tl__ev { list-style: none; margin: 0; padding: 0; position: relative; height: 92px; }
+.tl__ev li { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 14px; width: 130px; }
+.tl__ev li::before { content: ""; position: absolute; top: -9px; width: 2px; height: 18px; background: var(--text); }
+.tl__ev b { font: 700 1.05rem var(--mono); }
+.tl__ev span { font-weight: 600; font-size: .86rem; }
+.tl__ev small { color: var(--muted); font-size: .75rem; line-height: 1.3; }
+.tl__ev li:last-child { transform: translateX(-80%); }
+.tl__axis { display: flex; justify-content: space-between; font: 500 .7rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+.callout { padding: 22px 24px; border-radius: var(--radius); background: color-mix(in srgb, #f5b942 12%, var(--surface)); border: 1px solid color-mix(in srgb, #f5b942 45%, var(--line)); }
+.callout__k { font: 600 .72rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: #b7791f; }
+.callout p { margin: 8px 0 0; color: var(--text); font-size: .95rem; }
+.callout code { font: 500 .85em var(--mono); background: rgba(0, 0, 0, .06); padding: 1px 6px; border-radius: 5px; }
+
+.shot--plot { max-width: 760px; margin: 48px auto 0; }
+.shot--plot img { background: #fff; }
+.shot--wide { max-width: 900px; }
+
+/* Füzyon */
+.nodes--2 { grid-template-columns: 1fr 1fr; }
+.split--chart { grid-template-columns: 1.2fr 1fr; align-items: center; }
+.chart { margin: 0; padding: 18px 18px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.chart svg { width: 100%; height: auto; display: block; }
+.ch__grid line { stroke: var(--line); }
+.ch__ax text, .ch__x text { font: 500 12px var(--mono); fill: var(--muted); }
+.ch__x text { text-anchor: middle; font-weight: 600; fill: var(--text); }
+.ch__target { stroke: var(--ok); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.ch__tl { font: 600 11px var(--mono); fill: var(--ok); }
+.ch__l { fill: color-mix(in srgb, var(--muted) 45%, transparent); }
+.ch__f { fill: var(--accent); }
+.ch__bars rect { rx: 5px; }
+.ch__val text { font: 600 12px var(--mono); fill: var(--text); text-anchor: middle; }
+.ch__leg { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 8px; font-size: .84rem; }
+.ch__leg > span { display: inline-flex; align-items: center; gap: 8px; }
+.ch__sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.ch__sw--l { background: color-mix(in srgb, var(--muted) 45%, transparent); }
+.ch__sw--f { background: var(--accent); }
+.gallery--plots { grid-template-columns: 1fr 1fr; margin-top: 48px; }
+.gallery--plots .g img { aspect-ratio: auto; background: #fff; object-fit: contain; }
+
+/* Güvenlik skoru */
+.sc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
+.sc__in { display: grid; gap: 22px; align-content: start; }
+.sc__in label { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-weight: 600; font-size: .95rem; }
+.sc__in label b { font: 600 .95rem var(--mono); }
+.sc__in input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+.sc__out { --c: var(--ok); display: grid; gap: 16px; align-content: start; padding: 22px; border-radius: 16px; background: color-mix(in srgb, var(--c) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line)); transition: background-color .25s, border-color .25s; }
+.sc__out[data-level="caution"] { --c: #f59e0b; }
+.sc__out[data-level="danger"] { --c: #e5484d; }
+.sc__lvl { justify-self: start; font: 800 1.6rem var(--mono); letter-spacing: .04em; color: #fff; background: var(--c); padding: 6px 14px; border-radius: 10px; transition: background-color .25s; }
+.sc__nums { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sc__nums span { display: block; font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.sc__nums b { font: 700 1.35rem var(--mono); font-variant-numeric: tabular-nums; }
+.sc__rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .86rem; color: var(--muted); }
+.sc__rules li { padding: 6px 10px; border-radius: 8px; }
+.sc__rules li b { font-family: var(--mono); margin-right: 6px; }
+.sc__rules li.is-on { background: var(--surface); color: var(--text); box-shadow: inset 3px 0 0 var(--c); }
+
+/* Sonuçlar */
+.rtab { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.rtab th { text-align: left; font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 0 12px 10px 0; border-bottom: 1px solid var(--line); }
+.rtab td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+.rtab td:first-child { color: var(--text); font-weight: 600; }
+.rtab td b { color: var(--text); }
+.rtab .ok { color: var(--ok); font-weight: 700; margin-left: 4px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+.sub-h--sm { font-size: 1.05rem; margin-bottom: 10px; }
+
+@media (max-width: 960px) {
+  .fv__stage { grid-template-columns: 1fr; }
+  .fv__bev img { max-height: 420px; }
+  .nodes--2, .split--chart, .sc, .two { grid-template-columns: 1fr; }
+  .gallery--plots { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .fv { padding: 8px; border-radius: 16px; }
+  .tl { padding: 22px 14px 14px; overflow-x: auto; }
+  .tl__bar, .tl__ev { min-width: 520px; }
+  .tl__axis { min-width: 520px; }
+  .sc { padding: 14px; }
+  .rtab { font-size: .84rem; }
+}

@@ -242,6 +242,11 @@ p { margin: 0 0 1rem; }
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 20px 20px; }
 .card__art svg { width: 100%; height: auto; display: block; }
+.card__media { position: relative; display: block; aspect-ratio: 2 / 1; background: #1b1f26; border-bottom: 1px solid var(--line); overflow: hidden; }
+.card__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+.card:hover .card__media img { transform: scale(1.03); }
+.project__rlart { width: 100%; height: 100%; display: block; transition: transform .5s; }
+.card:hover .project__rlart { transform: scale(1.03); }
 .card__body { padding: 28px; display: flex; flex-direction: column; flex: 1; }
 .card__body .chips { margin-top: auto; padding-top: 14px; }
 .card .more { margin-top: 4px; }
