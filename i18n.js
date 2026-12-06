@@ -138,7 +138,7 @@ const EN = {
   'pr.a.al2': 'An image-processing pipeline extracting the target centre and post-shot impact point as an angular error vector, plus automated shot-group statistics.',
   'pr.a.o': 'Outcomes',
   'pr.a.o2': 'Funded by TÜBİTAK 2209-B (Project No: 1139B412503297). A paper on the angular positioning mechanism was presented at MEKON 2026; a full paper on the system is being written.',
-  'pr.a.adv': 'Advisor: Assoc. Prof. Hüseyin Üvet · Yıldız Technical University',
+  'pr.a.adv': 'Advisor: Prof. Hüseyin Üvet · Yıldız Technical University',
   'c.arch': 'System architecture',
   'c.cl': 'Closed-loop control',
   'c.ip': 'Image processing',
