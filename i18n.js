@@ -19,7 +19,7 @@ const EN = {
   'theme': 'Toggle theme',
   'menu': 'Open menu',
 
-  'hero.eyebrow': 'YTU Mechatronics · M.Sc. in progress',
+  'hero.eyebrow': 'Yildiz Technical University Mechatronics · M.Sc. in progress',
   'hero.title': 'Mechatronics engineer who takes systems from architecture to <span class="accent">working hardware</span>.',
   'hero.lead': 'I bring mechanical design, custom electronics, embedded software and AI together in one system. I designed, built and validated a TÜBİTAK-funded robotic test platform — every layer, from mechanics to software.',
   'hero.cta': 'View projects',
@@ -126,8 +126,8 @@ const EN = {
   'pr.a.s2': 'Measured',
   'pr.a.s2b': '150-shot average',
   'pr.a.s3': 'Outcome',
-  'pr.a.s3a': 'Patent',
-  'pr.a.s3b': 'Under evaluation',
+  'pr.a.s3a': 'Publication',
+  'pr.a.s3b': 'MEKON 2026 · paper in progress',
   'pr.more': 'Engineering details',
   'pr.page': 'Explore the project page',
   'pr.a.e': 'Electronics',
@@ -137,7 +137,7 @@ const EN = {
   'pr.a.al': 'Algorithm',
   'pr.a.al2': 'An image-processing pipeline extracting the target centre and post-shot impact point as an angular error vector, plus automated shot-group statistics.',
   'pr.a.o': 'Outcomes',
-  'pr.a.o2': 'Funded by TÜBİTAK 2209-B (Project No: 1139B412503297). Intellectual-property application filed through the YTU Technology Transfer Office; after a positive patent search, now under patent evaluation. A paper on the angular positioning mechanism was presented at MEKON 2026.',
+  'pr.a.o2': 'Funded by TÜBİTAK 2209-B (Project No: 1139B412503297). A paper on the angular positioning mechanism was presented at MEKON 2026; a full paper on the system is being written.',
   'pr.a.adv': 'Advisor: Assoc. Prof. Hüseyin Üvet · Yıldız Technical University',
   'c.arch': 'System architecture',
   'c.cl': 'Closed-loop control',
@@ -169,7 +169,7 @@ const EN = {
   'co.h': 'Let’s build the next system together.',
   'co.p': 'Get in touch about roles, R&amp;D projects and academic collaborations in mechatronic systems, robotics, embedded systems and computer vision.',
   'ft.city': 'Istanbul',
-  'ft.tag': 'Mechanical · Electronics · Embedded · AI',
+  'ft.tag': 'Mechanical · Electronics · Embedded · Robotics · AI',
 };
 
 const CV = { tr: 'assets/Fatih_Ozturk_CV_tr.pdf', en: 'assets/Fatih_Ozturk_CV_en.pdf' };

@@ -7,7 +7,7 @@
   <meta name="description" data-i18n-attr="content:ah.meta.desc" content="ARC-HIT: oku her seferinde aynı açı ve kuvvetle atarak kusurlu okları tespit eden, yapay zekâ destekli robotik atış standardizasyon sistemi. Mekanik, elektronik, kinematik ve arayüz.">
   <meta name="author" content="Fatih Öztürk">
   <meta property="og:title" content="ARC-HIT — Robotik Atış Standardizasyon Sistemi">
-  <meta property="og:description" content="Yapay zekâ destekli robotik atış standardizasyon sistemi · TÜBİTAK 2209-B · YTÜ Mekatronik">
+  <meta property="og:description" content="Yapay zekâ destekli robotik atış standardizasyon sistemi · TÜBİTAK 2209-B · Yıldız Teknik Üniversitesi Mekatronik">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.fatihozturk.net/arc-hit.html">
   <meta property="og:image" content="https://www.fatihozturk.net/assets/arc-hit/hero-corridor.webp">
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=8">
-  <link rel="stylesheet" href="arc-hit.css?v=2">
+  <link rel="stylesheet" href="arc-hit.css?v=3">
   <script>
     document.documentElement.classList.add('js');
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
@@ -87,7 +87,7 @@
         <a class="ph__back" href="index.html#projeler"><span aria-hidden="true">←</span> <span data-i18n="ah.back">Tüm projeler</span></a>
         <div class="ph__head">
           <div>
-            <p class="ph__kicker" data-i18n="ah.kicker">Bitirme Projesi · Vitrin Proje</p>
+            <p class="ph__kicker" data-i18n="ah.kicker">Bitirme Projesi</p>
             <h1 class="ph__title">ARC-HIT</h1>
             <p class="ph__full">Artificial Robotic Control &amp; High-Precision Insight Technology</p>
           </div>
@@ -103,20 +103,21 @@
                 <span data-i18n="ah.cta.paper">MEKON 2026 bildirisi</span>
               </a>
             </div>
+            <p class="ph__note"><span class="ph__note-dot" aria-hidden="true"></span><span data-i18n="ah.note">Sistemin tamamını anlatan <strong>ARC-HIT makalesi</strong> yazım aşamasında.</span></p>
           </div>
         </div>
 
         <figure class="ph__media">
           <img src="assets/arc-hit/hero-corridor.webp" width="1800" height="1350" alt="ARC-HIT prototipi, ASIL Laboratuvarı koridorunda 18 m ötedeki hedefe dönük" data-i18n-attr="alt:ah.hero.alt" fetchpriority="high"
                data-lb="hero" data-full="assets/arc-hit/hero-corridor.webp" data-cap-key="ah.hero.alt">
-          <figcaption class="ph__tag"><span class="ph__tag-dot"></span><span data-i18n="ah.hero.tag">18 m test hattı · ASIL Lab, YTÜ</span></figcaption>
+          <figcaption class="ph__tag"><span class="ph__tag-dot"></span><span data-i18n="ah.hero.tag">18 m test hattı · ASIL Lab, Yıldız Teknik Üniversitesi</span></figcaption>
         </figure>
 
         <dl class="ph__facts">
           <div><dt data-i18n="ah.f.role">Rolüm</dt><dd data-i18n="ah.f.role.v">Ekip lideri · Sistem mimarı</dd></div>
           <div><dt data-i18n="ah.f.time">Süre</dt><dd data-i18n="ah.f.time.v">Eyl 2025 — Haz 2026</dd></div>
           <div><dt data-i18n="ah.f.fund">Destek</dt><dd>TÜBİTAK 2209-B</dd></div>
-          <div><dt data-i18n="ah.f.lab">Laboratuvar</dt><dd>ASIL · YTÜ</dd></div>
+          <div><dt data-i18n="ah.f.lab">Laboratuvar</dt><dd data-i18n="ah.f.lab.v">ASIL · Yıldız Teknik Üniversitesi</dd></div>
           <div><dt data-i18n="ah.f.adv">Danışman</dt><dd data-i18n="ah.f.adv.v">Doç. Dr. Hüseyin Üvet</dd></div>
         </dl>
 
@@ -143,7 +144,7 @@
             <p data-i18n="ah.p.3"><strong>ARC-HIT bu belirsizliği ortadan kaldırmak için geliştirildi.</strong> İnsan faktörünü denklemden çıkardığımızda, hedefteki her sapma artık okun kendisi hakkında bir veri olur.</p>
           </div>
           <figure class="shot shot--target reveal">
-            <img src="assets/arc-hit/test-target-t.webp" width="556" height="741" loading="lazy" alt="İki farklı okun hedefteki grupları" data-i18n-attr="alt:ah.p.fig"
+            <img src="assets/arc-hit/test-target-t.webp" srcset="assets/arc-hit/test-target-t.webp 760w, assets/arc-hit/test-target.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="556" height="741" loading="lazy" alt="İki farklı okun hedefteki grupları" data-i18n-attr="alt:ah.p.fig"
                  data-lb="problem" data-full="assets/arc-hit/test-target.webp" data-cap-key="ah.p.fig">
             <figcaption data-i18n="ah.p.fig">Aynı koşullarda atılan iki farklı okun hedefteki grupları: grupların ayrışması okun karakterini ortaya koyar.</figcaption>
           </figure>
@@ -189,7 +190,7 @@
 
         <div class="split split--wide">
           <figure class="shot reveal">
-            <img src="assets/arc-hit/sketch-t.webp" width="760" height="570" loading="lazy" alt="Beyaz tahtadaki ilk konsept çizimi" data-i18n-attr="alt:ah.me.sketch"
+            <img src="assets/arc-hit/sketch-t.webp" srcset="assets/arc-hit/sketch-t.webp 760w, assets/arc-hit/sketch.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="570" loading="lazy" alt="Beyaz tahtadaki ilk konsept çizimi" data-i18n-attr="alt:ah.me.sketch"
                  data-lb="mech" data-full="assets/arc-hit/sketch.webp" data-cap-key="ah.me.sketch">
             <figcaption data-i18n="ah.me.sketch">Her şey bir beyaz tahtada başladı: ilk konsept çizimi ve ana ölçüler.</figcaption>
           </figure>
@@ -212,9 +213,9 @@
         <div class="pairs">
           <figure class="pair reveal" data-mode="render">
             <div class="pair__stage">
-              <img class="pair__render" src="assets/arc-hit/render-front-t.webp" width="760" height="760" loading="lazy" alt="Tüm sistemin CAD render görüntüsü" data-i18n-attr="alt:ah.pair.1"
+              <img class="pair__render" src="assets/arc-hit/render-front-t.webp" srcset="assets/arc-hit/render-front-t.webp 760w, assets/arc-hit/render-front.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="760" loading="lazy" alt="Tüm sistemin CAD render görüntüsü" data-i18n-attr="alt:ah.pair.1"
                    data-lb="mech" data-full="assets/arc-hit/render-front.webp" data-cap-key="ah.pair.1">
-              <img class="pair__photo" src="assets/arc-hit/proto-cutout-t.webp" width="561" height="760" loading="lazy" alt="Tamamlanmış prototip" data-i18n-attr="alt:ah.pair.1b"
+              <img class="pair__photo" src="assets/arc-hit/proto-cutout-t.webp" srcset="assets/arc-hit/proto-cutout-t.webp 760w, assets/arc-hit/proto-cutout.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="561" height="760" loading="lazy" alt="Tamamlanmış prototip" data-i18n-attr="alt:ah.pair.1b"
                    data-lb="mech" data-full="assets/arc-hit/proto-cutout.webp" data-cap-key="ah.pair.1b">
             </div>
             <figcaption>
@@ -224,9 +225,9 @@
           </figure>
           <figure class="pair reveal" data-mode="render">
             <div class="pair__stage">
-              <img class="pair__render" src="assets/arc-hit/render-chassis-t.webp" width="760" height="608" loading="lazy" alt="Lineer eksenli şasinin render görüntüsü" data-i18n-attr="alt:ah.pair.2"
+              <img class="pair__render" src="assets/arc-hit/render-chassis-t.webp" srcset="assets/arc-hit/render-chassis-t.webp 760w, assets/arc-hit/render-chassis.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="608" loading="lazy" alt="Lineer eksenli şasinin render görüntüsü" data-i18n-attr="alt:ah.pair.2"
                    data-lb="mech" data-full="assets/arc-hit/render-chassis.webp" data-cap-key="ah.pair.2">
-              <img class="pair__photo" src="assets/arc-hit/build-04-axes-t.webp" width="760" height="570" loading="lazy" alt="Lineer eksenlerin şasiye montajı" data-i18n-attr="alt:ah.pair.2b"
+              <img class="pair__photo" src="assets/arc-hit/build-04-axes-t.webp" srcset="assets/arc-hit/build-04-axes-t.webp 760w, assets/arc-hit/build-04-axes.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="570" loading="lazy" alt="Lineer eksenlerin şasiye montajı" data-i18n-attr="alt:ah.pair.2b"
                    data-lb="mech" data-full="assets/arc-hit/build-04-axes.webp" data-cap-key="ah.pair.2b">
             </div>
             <figcaption>
@@ -236,9 +237,9 @@
           </figure>
           <figure class="pair reveal" data-mode="render">
             <div class="pair__stage">
-              <img class="pair__render" src="assets/arc-hit/render-head-t.webp" width="760" height="760" loading="lazy" alt="Yay bağlantısı ve pivot kafasının render görüntüsü" data-i18n-attr="alt:ah.pair.3"
+              <img class="pair__render" src="assets/arc-hit/render-head-t.webp" srcset="assets/arc-hit/render-head-t.webp 760w, assets/arc-hit/render-head.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="760" loading="lazy" alt="Yay bağlantısı ve pivot kafasının render görüntüsü" data-i18n-attr="alt:ah.pair.3"
                    data-lb="mech" data-full="assets/arc-hit/render-head.webp" data-cap-key="ah.pair.3">
-              <img class="pair__photo" src="assets/arc-hit/proto-pivot-t.webp" width="570" height="760" loading="lazy" alt="Yay pivot kafasının prototip hali" data-i18n-attr="alt:ah.pair.3b"
+              <img class="pair__photo" src="assets/arc-hit/proto-pivot-t.webp" srcset="assets/arc-hit/proto-pivot-t.webp 760w, assets/arc-hit/proto-pivot.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="570" height="760" loading="lazy" alt="Yay pivot kafasının prototip hali" data-i18n-attr="alt:ah.pair.3b"
                    data-lb="mech" data-full="assets/arc-hit/proto-pivot.webp" data-cap-key="ah.pair.3b">
             </div>
             <figcaption>
@@ -248,9 +249,9 @@
           </figure>
           <figure class="pair reveal" data-mode="render">
             <div class="pair__stage">
-              <img class="pair__render" src="assets/arc-hit/render-base-t.webp" width="760" height="760" loading="lazy" alt="Gövde ve elektronik tepsisinin render görüntüsü" data-i18n-attr="alt:ah.pair.4"
+              <img class="pair__render" src="assets/arc-hit/render-base-t.webp" srcset="assets/arc-hit/render-base-t.webp 760w, assets/arc-hit/render-base.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="760" loading="lazy" alt="Gövde ve elektronik tepsisinin render görüntüsü" data-i18n-attr="alt:ah.pair.4"
                    data-lb="mech" data-full="assets/arc-hit/render-base.webp" data-cap-key="ah.pair.4">
-              <img class="pair__photo" src="assets/arc-hit/build-07-columns-t.webp" width="570" height="760" loading="lazy" alt="Gövde, kolonlar ve sinyal kulesinin montajı" data-i18n-attr="alt:ah.pair.4b"
+              <img class="pair__photo" src="assets/arc-hit/build-07-columns-t.webp" srcset="assets/arc-hit/build-07-columns-t.webp 760w, assets/arc-hit/build-07-columns.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="570" height="760" loading="lazy" alt="Gövde, kolonlar ve sinyal kulesinin montajı" data-i18n-attr="alt:ah.pair.4b"
                    data-lb="mech" data-full="assets/arc-hit/build-07-columns.webp" data-cap-key="ah.pair.4b">
             </div>
             <figcaption>
@@ -263,12 +264,12 @@
         <!-- Render galerisi -->
         <h3 class="sub-h" data-i18n="ah.me.renders">CAD render galerisi</h3>
         <div class="gallery gallery--renders">
-          <figure class="g g--wide reveal"><img src="assets/arc-hit/render-iso-t.webp" width="760" height="760" loading="lazy" alt="İzometrik görünüm" data-i18n-attr="alt:ah.r.1" data-lb="renders" data-full="assets/arc-hit/render-iso.webp" data-cap-key="ah.r.1"><figcaption data-i18n="ah.r.1">İzometrik görünüm</figcaption></figure>
-          <figure class="g reveal"><img src="assets/arc-hit/render-back-t.webp" width="760" height="760" loading="lazy" alt="Arka görünüm" data-i18n-attr="alt:ah.r.2" data-lb="renders" data-full="assets/arc-hit/render-back.webp" data-cap-key="ah.r.2"><figcaption data-i18n="ah.r.2">Arka görünüm ve kaldıraç kolu</figcaption></figure>
-          <figure class="g reveal"><img src="assets/arc-hit/render-angle-t.webp" width="760" height="760" loading="lazy" alt="Yükseltilmiş nişan konumu" data-i18n-attr="alt:ah.r.3" data-lb="renders" data-full="assets/arc-hit/render-angle.webp" data-cap-key="ah.r.3"><figcaption data-i18n="ah.r.3">Yükseltilmiş nişan konumu</figcaption></figure>
-          <figure class="g reveal"><img src="assets/arc-hit/render-side-t.webp" width="760" height="608" loading="lazy" alt="Yan görünüm" data-i18n-attr="alt:ah.r.4" data-lb="renders" data-full="assets/arc-hit/render-side.webp" data-cap-key="ah.r.4"><figcaption data-i18n="ah.r.4">Yan görünüm — atış hattı</figcaption></figure>
-          <figure class="g reveal"><img src="assets/arc-hit/render-axis-t.webp" width="760" height="428" loading="lazy" alt="Üst eksen ve kamera kutusu" data-i18n-attr="alt:ah.r.5" data-lb="renders" data-full="assets/arc-hit/render-axis.webp" data-cap-key="ah.r.5"><figcaption data-i18n="ah.r.5">Üst eksen, bırakıcı ve kamera kutusu</figcaption></figure>
-          <figure class="g reveal"><img src="assets/arc-hit/render-top-t.webp" width="760" height="428" loading="lazy" alt="Üstten görünüm" data-i18n-attr="alt:ah.r.6" data-lb="renders" data-full="assets/arc-hit/render-top.webp" data-cap-key="ah.r.6"><figcaption data-i18n="ah.r.6">Üstten görünüm — iki lineer modül</figcaption></figure>
+          <figure class="g g--wide reveal"><img src="assets/arc-hit/render-iso-t.webp" srcset="assets/arc-hit/render-iso-t.webp 760w, assets/arc-hit/render-iso.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="760" loading="lazy" alt="İzometrik görünüm" data-i18n-attr="alt:ah.r.1" data-lb="renders" data-full="assets/arc-hit/render-iso.webp" data-cap-key="ah.r.1"><figcaption data-i18n="ah.r.1">İzometrik görünüm</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/render-back-t.webp" srcset="assets/arc-hit/render-back-t.webp 760w, assets/arc-hit/render-back.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="760" loading="lazy" alt="Arka görünüm" data-i18n-attr="alt:ah.r.2" data-lb="renders" data-full="assets/arc-hit/render-back.webp" data-cap-key="ah.r.2"><figcaption data-i18n="ah.r.2">Arka görünüm ve kaldıraç kolu</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/render-angle-t.webp" srcset="assets/arc-hit/render-angle-t.webp 760w, assets/arc-hit/render-angle.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="760" loading="lazy" alt="Yükseltilmiş nişan konumu" data-i18n-attr="alt:ah.r.3" data-lb="renders" data-full="assets/arc-hit/render-angle.webp" data-cap-key="ah.r.3"><figcaption data-i18n="ah.r.3">Yükseltilmiş nişan konumu</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/render-side-t.webp" srcset="assets/arc-hit/render-side-t.webp 760w, assets/arc-hit/render-side.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="608" loading="lazy" alt="Yan görünüm" data-i18n-attr="alt:ah.r.4" data-lb="renders" data-full="assets/arc-hit/render-side.webp" data-cap-key="ah.r.4"><figcaption data-i18n="ah.r.4">Yan görünüm — atış hattı</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/render-axis-t.webp" srcset="assets/arc-hit/render-axis-t.webp 760w, assets/arc-hit/render-axis.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="428" loading="lazy" alt="Üst eksen ve kamera kutusu" data-i18n-attr="alt:ah.r.5" data-lb="renders" data-full="assets/arc-hit/render-axis.webp" data-cap-key="ah.r.5"><figcaption data-i18n="ah.r.5">Üst eksen, bırakıcı ve kamera kutusu</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/render-top-t.webp" srcset="assets/arc-hit/render-top-t.webp 760w, assets/arc-hit/render-top.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="428" loading="lazy" alt="Üstten görünüm" data-i18n-attr="alt:ah.r.6" data-lb="renders" data-full="assets/arc-hit/render-top.webp" data-cap-key="ah.r.6"><figcaption data-i18n="ah.r.6">Üstten görünüm — iki lineer modül</figcaption></figure>
         </div>
 
         <!-- Montaj süreci -->
@@ -283,16 +284,16 @@
           </div>
         </div>
         <ol class="strip" id="buildStrip">
-          <li><figure><img src="assets/arc-hit/build-01-frame-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-01-frame.webp" data-cap-key="ah.b.1"><figcaption><span class="strip__n">01</span><span data-i18n="ah.b.1">Şasi, CAD modeli ekrandayken sigma profillerle kuruluyor</span></figcaption></figure></li>
-          <li><figure><img src="assets/arc-hit/build-02-joint-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-02-joint.webp" data-cap-key="ah.b.2"><figcaption><span class="strip__n">02</span><span data-i18n="ah.b.2">Köşe bağlantıları: rijitliğin kaynağı</span></figcaption></figure></li>
-          <li><figure><img src="assets/arc-hit/build-03-screw-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-03-screw.webp" data-cap-key="ah.b.3"><figcaption><span class="strip__n">03</span><span data-i18n="ah.b.3">NEMA 23 ve bilyalı vidalı mil tahrik modülü</span></figcaption></figure></li>
-          <li><figure><img src="assets/arc-hit/build-04-axes-t.webp" width="760" height="570" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-04-axes.webp" data-cap-key="ah.b.4"><figcaption><span class="strip__n">04</span><span data-i18n="ah.b.4">Lineer eksenler şasiye yerleşiyor</span></figcaption></figure></li>
-          <li><figure><img src="assets/arc-hit/build-05-carriage-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-05-carriage.webp" data-cap-key="ah.b.5"><figcaption><span class="strip__n">05</span><span data-i18n="ah.b.5">Taşıyıcı tabla ve mil hizalaması</span></figcaption></figure></li>
-          <li><figure><img src="assets/arc-hit/build-06-tray-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-06-tray.webp" data-cap-key="ah.b.6"><figcaption><span class="strip__n">06</span><span data-i18n="ah.b.6">Elektronik tepsisi gövdenin altına entegre ediliyor</span></figcaption></figure></li>
-          <li><figure><img src="assets/arc-hit/build-07-columns-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-07-columns.webp" data-cap-key="ah.b.7"><figcaption><span class="strip__n">07</span><span data-i18n="ah.b.7">Kolonlar, pivot ve durum ışığı kulesi</span></figcaption></figure></li>
-          <li><figure><img src="assets/arc-hit/build-08-bow-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-08-bow.webp" data-cap-key="ah.b.8"><figcaption><span class="strip__n">08</span><span data-i18n="ah.b.8">Yay sisteme ilk kez bağlanıyor</span></figcaption></figure></li>
-          <li><figure><img src="assets/arc-hit/build-09-release-t.webp" width="760" height="570" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-09-release.webp" data-cap-key="ah.b.9"><figcaption><span class="strip__n">09</span><span data-i18n="ah.b.9">Çekme arabası ve servo tetik mekanizması</span></figcaption></figure></li>
-          <li><figure><img src="assets/arc-hit/build-10-trigger-t.webp" width="760" height="615" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-10-trigger.webp" data-cap-key="ah.b.10"><figcaption><span class="strip__n">10</span><span data-i18n="ah.b.10">Mekanik bırakıcı ve yük hücresi</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-01-frame-t.webp" srcset="assets/arc-hit/build-01-frame-t.webp 760w, assets/arc-hit/build-01-frame.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-01-frame.webp" data-cap-key="ah.b.1"><figcaption><span class="strip__n">01</span><span data-i18n="ah.b.1">Şasi, CAD modeli ekrandayken sigma profillerle kuruluyor</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-02-joint-t.webp" srcset="assets/arc-hit/build-02-joint-t.webp 760w, assets/arc-hit/build-02-joint.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-02-joint.webp" data-cap-key="ah.b.2"><figcaption><span class="strip__n">02</span><span data-i18n="ah.b.2">Köşe bağlantıları: rijitliğin kaynağı</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-03-screw-t.webp" srcset="assets/arc-hit/build-03-screw-t.webp 760w, assets/arc-hit/build-03-screw.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-03-screw.webp" data-cap-key="ah.b.3"><figcaption><span class="strip__n">03</span><span data-i18n="ah.b.3">NEMA 23 ve bilyalı vidalı mil tahrik modülü</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-04-axes-t.webp" srcset="assets/arc-hit/build-04-axes-t.webp 760w, assets/arc-hit/build-04-axes.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="570" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-04-axes.webp" data-cap-key="ah.b.4"><figcaption><span class="strip__n">04</span><span data-i18n="ah.b.4">Lineer eksenler şasiye yerleşiyor</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-05-carriage-t.webp" srcset="assets/arc-hit/build-05-carriage-t.webp 760w, assets/arc-hit/build-05-carriage.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-05-carriage.webp" data-cap-key="ah.b.5"><figcaption><span class="strip__n">05</span><span data-i18n="ah.b.5">Taşıyıcı tabla ve mil hizalaması</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-06-tray-t.webp" srcset="assets/arc-hit/build-06-tray-t.webp 760w, assets/arc-hit/build-06-tray.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-06-tray.webp" data-cap-key="ah.b.6"><figcaption><span class="strip__n">06</span><span data-i18n="ah.b.6">Elektronik tepsisi gövdenin altına entegre ediliyor</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-07-columns-t.webp" srcset="assets/arc-hit/build-07-columns-t.webp 760w, assets/arc-hit/build-07-columns.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-07-columns.webp" data-cap-key="ah.b.7"><figcaption><span class="strip__n">07</span><span data-i18n="ah.b.7">Kolonlar, pivot ve durum ışığı kulesi</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-08-bow-t.webp" srcset="assets/arc-hit/build-08-bow-t.webp 760w, assets/arc-hit/build-08-bow.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="570" height="760" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-08-bow.webp" data-cap-key="ah.b.8"><figcaption><span class="strip__n">08</span><span data-i18n="ah.b.8">Yay sisteme ilk kez bağlanıyor</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-09-release-t.webp" srcset="assets/arc-hit/build-09-release-t.webp 760w, assets/arc-hit/build-09-release.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="570" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-09-release.webp" data-cap-key="ah.b.9"><figcaption><span class="strip__n">09</span><span data-i18n="ah.b.9">Çekme arabası ve servo tetik mekanizması</span></figcaption></figure></li>
+          <li><figure><img src="assets/arc-hit/build-10-trigger-t.webp" srcset="assets/arc-hit/build-10-trigger-t.webp 760w, assets/arc-hit/build-10-trigger.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="615" loading="lazy" alt="" data-lb="build" data-full="assets/arc-hit/build-10-trigger.webp" data-cap-key="ah.b.10"><figcaption><span class="strip__n">10</span><span data-i18n="ah.b.10">Mekanik bırakıcı ve yük hücresi</span></figcaption></figure></li>
         </ol>
       </div>
     </section>
@@ -352,8 +353,8 @@
           <!-- PCB -->
           <div class="pcb reveal" data-mode="top">
             <div class="pcb__stage">
-              <img class="pcb__top" src="assets/arc-hit/pcb-3d-top-t.webp" width="760" height="410" loading="lazy" alt="Kontrol kartının 3B görünümü — üst yüz" data-i18n-attr="alt:ah.e.pcb1" data-lb="pcb" data-full="assets/arc-hit/pcb-3d-top.webp" data-cap-key="ah.e.pcb1">
-              <img class="pcb__bot" src="assets/arc-hit/pcb-3d-bottom-t.webp" width="760" height="410" loading="lazy" alt="Kontrol kartının 3B görünümü — alt yüz" data-i18n-attr="alt:ah.e.pcb2" data-lb="pcb" data-full="assets/arc-hit/pcb-3d-bottom.webp" data-cap-key="ah.e.pcb2">
+              <img class="pcb__top" src="assets/arc-hit/pcb-3d-top-t.webp" srcset="assets/arc-hit/pcb-3d-top-t.webp 760w, assets/arc-hit/pcb-3d-top.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="410" loading="lazy" alt="Kontrol kartının 3B görünümü — üst yüz" data-i18n-attr="alt:ah.e.pcb1" data-lb="pcb" data-full="assets/arc-hit/pcb-3d-top.webp" data-cap-key="ah.e.pcb1">
+              <img class="pcb__bot" src="assets/arc-hit/pcb-3d-bottom-t.webp" srcset="assets/arc-hit/pcb-3d-bottom-t.webp 760w, assets/arc-hit/pcb-3d-bottom.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="410" loading="lazy" alt="Kontrol kartının 3B görünümü — alt yüz" data-i18n-attr="alt:ah.e.pcb2" data-lb="pcb" data-full="assets/arc-hit/pcb-3d-bottom.webp" data-cap-key="ah.e.pcb2">
             </div>
             <div class="pcb__bar">
               <span class="pcb__title" data-i18n="ah.e.pcbt">Kontrol kartı · 3B</span>
@@ -404,11 +405,11 @@
         <!-- Prototipten karta -->
         <h3 class="sub-h" data-i18n="ah.e.evo">Delikli plaketten sisteme</h3>
         <div class="gallery gallery--elec">
-          <figure class="g reveal"><img src="assets/arc-hit/elec-proto-top-t.webp" width="760" height="570" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-proto-top.webp" data-cap-key="ah.e.g1"><figcaption data-i18n="ah.e.g1">İlk prototip: Nucleo kartı ve delikli plakette konnektörler</figcaption></figure>
-          <figure class="g reveal"><img src="assets/arc-hit/elec-proto-wiring-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-proto-wiring.webp" data-cap-key="ah.e.g2"><figcaption data-i18n="ah.e.g2">Prototip kartın arka yüzü: elle yapılan kablolama</figcaption></figure>
-          <figure class="g reveal"><img src="assets/arc-hit/elec-tray-render-t.webp" width="760" height="428" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-tray-render.webp" data-cap-key="ah.e.g3"><figcaption data-i18n="ah.e.g3">Elektronik tepsisinin CAD yerleşimi</figcaption></figure>
-          <figure class="g reveal"><img src="assets/arc-hit/elec-tray-t.webp" width="760" height="570" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-tray.webp" data-cap-key="ah.e.g4"><figcaption data-i18n="ah.e.g4">Montajlanmış tepsi: güç kaynağı, sürücüler, röleler ve kontrol kartı</figcaption></figure>
-          <figure class="g reveal"><img src="assets/arc-hit/elec-bench-t.webp" width="760" height="570" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-bench.webp" data-cap-key="ah.e.g5"><figcaption data-i18n="ah.e.g5">Tezgâh testi: motorlar, sürücüler ve sinyal kulesi birlikte</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/elec-proto-top-t.webp" srcset="assets/arc-hit/elec-proto-top-t.webp 760w, assets/arc-hit/elec-proto-top.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="570" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-proto-top.webp" data-cap-key="ah.e.g1"><figcaption data-i18n="ah.e.g1">İlk prototip: Nucleo kartı ve delikli plakette konnektörler</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/elec-proto-wiring-t.webp" srcset="assets/arc-hit/elec-proto-wiring-t.webp 760w, assets/arc-hit/elec-proto-wiring.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="570" height="760" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-proto-wiring.webp" data-cap-key="ah.e.g2"><figcaption data-i18n="ah.e.g2">Prototip kartın arka yüzü: elle yapılan kablolama</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/elec-tray-render-t.webp" srcset="assets/arc-hit/elec-tray-render-t.webp 760w, assets/arc-hit/elec-tray-render.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="428" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-tray-render.webp" data-cap-key="ah.e.g3"><figcaption data-i18n="ah.e.g3">Elektronik tepsisinin CAD yerleşimi</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/elec-tray-t.webp" srcset="assets/arc-hit/elec-tray-t.webp 760w, assets/arc-hit/elec-tray.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="570" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-tray.webp" data-cap-key="ah.e.g4"><figcaption data-i18n="ah.e.g4">Montajlanmış tepsi: güç kaynağı, sürücüler, röleler ve kontrol kartı</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/elec-bench-t.webp" srcset="assets/arc-hit/elec-bench-t.webp 760w, assets/arc-hit/elec-bench.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="570" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-bench.webp" data-cap-key="ah.e.g5"><figcaption data-i18n="ah.e.g5">Tezgâh testi: motorlar, sürücüler ve sinyal kulesi birlikte</figcaption></figure>
         </div>
       </div>
     </section>
@@ -537,13 +538,13 @@
         </div>
 
         <div class="gallery gallery--proto">
-          <figure class="g g--tall reveal"><img src="assets/arc-hit/proto-asil-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-asil.webp" data-cap-key="ah.pr.1"><figcaption data-i18n="ah.pr.1">ARC-HIT ve kontrol ekranı, ASIL Laboratuvarı</figcaption></figure>
-          <figure class="g reveal"><img src="assets/arc-hit/proto-hall-t.webp" width="760" height="640" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-hall.webp" data-cap-key="ah.pr.2"><figcaption data-i18n="ah.pr.2">18 m test hattında atışa hazır</figcaption></figure>
-          <figure class="g reveal"><img src="assets/arc-hit/proto-arrow-t.webp" width="760" height="417" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-arrow.webp" data-cap-key="ah.pr.3"><figcaption data-i18n="ah.pr.3">Ok yuvada, yay tam çekimde</figcaption></figure>
-          <figure class="g g--tall reveal"><img src="assets/arc-hit/proto-camera-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-camera.webp" data-cap-key="ah.pr.4"><figcaption data-i18n="ah.pr.4">Kamera ve pivot kafası yakın plan</figcaption></figure>
-          <figure class="g reveal"><img src="assets/arc-hit/proto-screen-t.webp" width="583" height="760" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-screen.webp" data-cap-key="ah.pr.5"><figcaption data-i18n="ah.pr.5">Arayüzde canlı hedef görüntüsü</figcaption></figure>
-          <figure class="g reveal"><img src="assets/arc-hit/proto-aim-t.webp" width="516" height="760" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-aim.webp" data-cap-key="ah.pr.6"><figcaption data-i18n="ah.pr.6">Atıcının gözünden: hedef hattı</figcaption></figure>
-          <figure class="g g--tall reveal"><img src="assets/arc-hit/proto-lab-t.webp" width="570" height="760" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-lab.webp" data-cap-key="ah.pr.7"><figcaption data-i18n="ah.pr.7">Laboratuvarda son testler</figcaption></figure>
+          <figure class="g g--tall reveal"><img src="assets/arc-hit/proto-asil-t.webp" srcset="assets/arc-hit/proto-asil-t.webp 760w, assets/arc-hit/proto-asil.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="570" height="760" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-asil.webp" data-cap-key="ah.pr.1"><figcaption data-i18n="ah.pr.1">ARC-HIT ve kontrol ekranı, ASIL Laboratuvarı</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/proto-hall-t.webp" srcset="assets/arc-hit/proto-hall-t.webp 760w, assets/arc-hit/proto-hall.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="640" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-hall.webp" data-cap-key="ah.pr.2"><figcaption data-i18n="ah.pr.2">18 m test hattında atışa hazır</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/proto-arrow-t.webp" srcset="assets/arc-hit/proto-arrow-t.webp 760w, assets/arc-hit/proto-arrow.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="417" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-arrow.webp" data-cap-key="ah.pr.3"><figcaption data-i18n="ah.pr.3">Ok yuvada, yay tam çekimde</figcaption></figure>
+          <figure class="g g--tall reveal"><img src="assets/arc-hit/proto-camera-t.webp" srcset="assets/arc-hit/proto-camera-t.webp 760w, assets/arc-hit/proto-camera.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="570" height="760" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-camera.webp" data-cap-key="ah.pr.4"><figcaption data-i18n="ah.pr.4">Kamera ve pivot kafası yakın plan</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/proto-screen-t.webp" srcset="assets/arc-hit/proto-screen-t.webp 760w, assets/arc-hit/proto-screen.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="583" height="760" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-screen.webp" data-cap-key="ah.pr.5"><figcaption data-i18n="ah.pr.5">Arayüzde canlı hedef görüntüsü</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/proto-aim-t.webp" srcset="assets/arc-hit/proto-aim-t.webp 760w, assets/arc-hit/proto-aim.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="516" height="760" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-aim.webp" data-cap-key="ah.pr.6"><figcaption data-i18n="ah.pr.6">Atıcının gözünden: hedef hattı</figcaption></figure>
+          <figure class="g g--tall reveal"><img src="assets/arc-hit/proto-lab-t.webp" srcset="assets/arc-hit/proto-lab-t.webp 760w, assets/arc-hit/proto-lab.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="570" height="760" loading="lazy" alt="" data-lb="proto" data-full="assets/arc-hit/proto-lab.webp" data-cap-key="ah.pr.7"><figcaption data-i18n="ah.pr.7">Laboratuvarda son testler</figcaption></figure>
         </div>
       </div>
     </section>
@@ -572,13 +573,12 @@
             <h3 class="sub-h sub-h--tight" data-i18n="ah.s.out">Proje çıktıları</h3>
             <ul class="outs">
               <li class="reveal"><span class="outs__i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 22l5-3 5 3-1.5-9.5"/></svg></span><div><b data-i18n="ah.s.o1">TÜBİTAK 2209-B desteği</b><span data-i18n="ah.s.o1d">Proje No: 1139B412503297</span></div></li>
-              <li class="reveal"><span class="outs__i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b data-i18n="ah.s.o2">Patent değerlendirmesi</b><span data-i18n="ah.s.o2d">YTÜ Teknoloji Transfer Ofisi üzerinden başvuru; olumlu patent araştırması sonrası değerlendirmede.</span></div></li>
               <li class="reveal"><span class="outs__i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div><b><a href="assets/Ozturk_MEKON_2026.pdf" target="_blank" rel="noopener" data-i18n="ah.s.o3">MEKON 2026 bildirisi ↗</a></b><span>Design of a High-Precision Angular Positioning Mechanism</span></div></li>
-              <li class="reveal"><span class="outs__i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><div><b data-i18n="ah.s.o4">ARC-HIT makalesi</b><span data-i18n="ah.s.o4d">Yazım aşamasında</span></div></li>
+              <li class="reveal"><span class="outs__i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><div><b data-i18n="ah.s.o4">ARC-HIT makalesi</b><span data-i18n="ah.s.o4d">Sistemin tamamını anlatan makale yazım aşamasında.</span></div></li>
             </ul>
           </div>
           <figure class="shot shot--target2 reveal">
-            <img src="assets/arc-hit/test-target-2-t.webp" width="570" height="760" loading="lazy" alt="Test oturumunda hedefte işaretlenmiş atış grupları" data-i18n-attr="alt:ah.s.fig" data-lb="res" data-full="assets/arc-hit/test-target-2.webp" data-cap-key="ah.s.fig">
+            <img src="assets/arc-hit/test-target-2-t.webp" srcset="assets/arc-hit/test-target-2-t.webp 760w, assets/arc-hit/test-target-2.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="570" height="760" loading="lazy" alt="Test oturumunda hedefte işaretlenmiş atış grupları" data-i18n-attr="alt:ah.s.fig" data-lb="res" data-full="assets/arc-hit/test-target-2.webp" data-cap-key="ah.s.fig">
             <figcaption data-i18n="ah.s.fig">Bir test oturumundan hedef: atışlar numaralandırılarak işaretlendi ve grup istatistikleri çıkarıldı.</figcaption>
           </figure>
         </div>
@@ -606,7 +606,7 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <span>© <span id="year"></span> Fatih Öztürk · <span data-i18n="ft.city">İstanbul</span></span>
-      <span class="mono" data-i18n="ft.tag">Mekanik · Elektronik · Gömülü · Yapay Zekâ</span>
+      <span class="mono" data-i18n="ft.tag">Mekanik · Elektronik · Gömülü · Robotik · Yapay Zekâ</span>
     </div>
   </footer>
 
@@ -619,8 +619,8 @@
     <span class="lb__count" id="lbCount"></span>
   </div>
 
-  <script src="arc-hit.i18n.js?v=1"></script>
-  <script src="i18n.js?v=8"></script>
+  <script src="arc-hit.i18n.js?v=2"></script>
+  <script src="i18n.js?v=9"></script>
   <script src="main.js?v=7"></script>
   <script src="arc-hit.js?v=1"></script>
 </body>
