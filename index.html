@@ -401,17 +401,20 @@
             </div>
             <div class="card__body">
               <div class="project__meta"><span class="tag" data-i18n="pr.b.t">Bilgisayarlı görü</span><span class="project__date" data-i18n="pr.b.d">Ara 2024 - Haz 2025</span></div>
-              <h3 data-i18n="pr.b.h">Yapay Zekâ Tabanlı Sporcu Duruş Analiz Sistemi</h3>
+              <h3><a class="project__link" href="posture.html" data-i18n="pr.b.h">Yapay Zekâ Tabanlı Sporcu Duruş Analiz Sistemi</a></h3>
               <p data-i18n="pr.b.p">Okçulukta öznel kalan teknik değerlendirmeyi ölçülebilir hale getiren sistem. Üç senkron kameradan gelen görüntüyü çakıştırarak atış anındaki eklem açılarını çıkarıyor; sonuçları Unity'de 3B avatar üzerinde gösteriyor.</p>
               <details class="more">
                 <summary data-i18n="pr.details">Detaylar</summary>
                 <ul class="bullets">
                   <li data-i18n="pr.b.1">Üç kameralı MediaPipe tabanlı görüntü işleme hattı; tek kameranın göremediği derinlik bilgisi, ölçüm bırakma anına hizalı.</li>
-                  <li data-i18n="pr.b.2">2 m kamera aralığı ve 2,50 m yüksekliğe ulaşan teleskopik kamera platformu SolidWorks'te tasarlandı ve üretildi.</li>
+                  <li data-i18n="pr.b.2">2 m kamera aralığı ve 2,55 m yüksekliğe ulaşan katlanabilir kamera platformu SolidWorks'te tasarlandı ve üretildi.</li>
                   <li data-i18n="pr.b.3">Açıları 3B avatar üzerine aktaran Unity arayüzü; antrenör atışları görsel olarak karşılaştırabiliyor.</li>
                 </ul>
               </details>
-              <ul class="chips"><li>MediaPipe</li><li>Python</li><li>Unity</li><li>SolidWorks</li></ul>
+              <a class="btn btn--primary btn--sm project__cta" href="posture.html"><span data-i18n="pr.page">Proje sayfasını incele</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <ul class="chips"><li>Caliscope</li><li>MediaPipe</li><li>Python</li><li>Unity</li><li>SolidWorks</li></ul>
             </div>
           </article>
 
@@ -532,7 +535,7 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=12"></script>
+  <script src="i18n.js?v=13"></script>
   <script src="main.js?v=7"></script>
 </body>
 </html>

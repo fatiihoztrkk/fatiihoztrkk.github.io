@@ -3,6 +3,7 @@
    ================================================================ */
 
 .ah .nav__links { gap: 20px; font-size: .88rem; }
+:where(.ah main) img { height: auto; }
 
 /* ---------- Hero ---------- */
 .ph { position: relative; overflow: hidden; padding: 40px 0 72px; border-bottom: 1px solid var(--line); }

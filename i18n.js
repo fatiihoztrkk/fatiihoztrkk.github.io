@@ -149,7 +149,7 @@ const EN = {
   'pr.b.p': 'A system that makes archery technique, normally judged by eye, measurable. It fuses video from three synchronised cameras to extract joint angles at the moment of release and shows the results on a 3D avatar in Unity.',
   'pr.details': 'Details',
   'pr.b.1': 'MediaPipe-based three-camera pipeline that recovers the depth a single camera cannot see, aligned to the moment of release.',
-  'pr.b.2': 'Telescopic camera platform with 2 m spacing and up to 2.50 m height, designed in SolidWorks and manufactured.',
+  'pr.b.2': 'Foldable camera platform with 2 m spacing and 2.55 m height, designed in SolidWorks and manufactured.',
   'pr.b.3': 'Unity interface mapping the measured angles onto a 3D avatar so coaches can compare shots visually.',
   'pr.c.art': 'CNN → stroke',
   'pr.c.t': 'Deep learning',
