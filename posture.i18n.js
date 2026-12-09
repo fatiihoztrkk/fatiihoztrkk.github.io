@@ -34,7 +34,7 @@ window.EN_PAGE = {
   "ps.f.time": "Timeline",
   "ps.f.time.v": "Dec 2024 - Jun 2025",
   "ps.f.lab": "Laboratory",
-  "ps.f.lab.v": "ASIL · Yildiz Technical University",
+  "ps.f.lab.v": "<a class=\"lab\" href=\"https://asillab.com\" target=\"_blank\" rel=\"noopener\" title=\"Advanced Systems &amp; Invention Laboratories\">ASIL</a> · Yildiz Technical University",
   "ps.f.sw": "Software",
   "ps.f.cam": "Cameras",
   "ps.f.cad": "Design",

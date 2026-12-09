@@ -44,7 +44,7 @@ const EN = {
   'dia.cap': 'ARC-HIT · closed-loop architecture',
 
   'st.1': 'Research experience',
-  'st.1b': 'Years · ASIL Lab',
+  'st.1b': 'Years · <a class="lab" href="https://asillab.com" target="_blank" rel="noopener" title="Advanced Systems &amp; Invention Laboratories">ASIL</a>',
   'st.2': 'Team led',
   'st.2b': 'Undergraduate researchers',
   'st.3': 'Papers & preprints',
@@ -54,7 +54,7 @@ const EN = {
   'ab.num': 'About',
   'ab.h': 'Not in a single layer,<br>across the whole system.',
   'ab.p1': 'A machine only works when its mechanical, electronic and software layers are right at the same time. That is why, rather than specialising in a single field, I prefer to design the system as a whole and get the interfaces between those layers right.',
-  'ab.p2': 'Over three years at the ASIL Lab I grew from undergraduate researcher to leading a 20-person team. In aerospace and medical-device internships I built embedded systems as part of real products, and in TÜBİTAK-funded research I worked with optical measurement systems and microfluidic chips.',
+  'ab.p2': 'Over three years at <a class="lab" href="https://asillab.com" target="_blank" rel="noopener">Advanced Systems &amp; Invention Laboratories</a> (ASIL) I grew from undergraduate researcher to leading a 20-person team. In aerospace and medical-device internships I built embedded systems as part of real products, and in TÜBİTAK-funded research I worked with optical measurement systems and microfluidic chips.',
   'edu.t': 'Education',
   'edu.ms.d': 'Sep 2026 - Present',
   'edu.ms': 'M.Sc. Mechatronics Engineering',
