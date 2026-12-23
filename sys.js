@@ -4,7 +4,7 @@
   if (!sys) return;
   const buttons = [...sys.querySelectorAll('[data-go]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const STEP = n => ({ 3: 6000, 4: 5600 })[n] || 4000, WIPE = 1050, EASE = 'cubic-bezier(.62, 0, .28, 1)';   // theme.css ile aynı
+  const STEP = n => ({ 2: 5400, 3: 6400, 4: 8000 })[n] || 4000, WIPE = 1050, EASE = 'cubic-bezier(.62, 0, .28, 1)';   // theme.css ile aynı
   const edge = sys.querySelector('.sys__edge');
   let timer = 0, on = false;
 
@@ -17,31 +17,37 @@
     edge.animate({ opacity: [0, 1, 1, 0], offset: [0, .12, .88, 1] }, { duration: WIPE });
   }
   /* ---------- 3. katman: kol açısı için kapalı çevrim simülasyonu ----------
-     Kol, mafsal etrafında döner; destek çubuğunun boyu sabittir, ayağı ray üzerinde kayar. */
+     Gerçek mekanizma: motor alttaki taşıyıcıyı ray üzerinde sürer, boyu sabit destek çubuğu yatar, kol üst mafsalda döner.
+     Açı, taşıyıcı konumundan kosinüs teoremiyle bulunur (α = φ − γ). */
   const arm = (function () {
     const $ = id => document.getElementById(id);
     const input = $('sysAngle'), cam = $('armCam');
-    const O = [250, 296], P0 = [505, 480], F0 = [402, 685], D = [.82, .572], MAX = 12;
-    const L = Math.hypot(P0[0] - F0[0], P0[1] - F0[1]);
-    const SPAN = 4.5, X0 = 64, X1 = 724, Y = a => 1000 - a * 9.4;
-    let set = 0, a = 0, v = 0, raf = 0, last = 0, T = 0, log = [], timers = [];
+    const O = [541, 468], P0 = [839, 468], F0 = [839, 798], MAX = 10, DEG = 180 / Math.PI;
+    const LB = P0[0] - O[0], LS = F0[1] - P0[1];
+    const SPAN = 4.5, X0 = 420, X1 = 738, Y = a => 1040 - a * 10.6;
+    let set = 0, goal = 0, x = 0, v = 0, a = 0, raf = 0, last = 0, T = 0, log = [], timers = [];
 
+    const slide = deg => {                                 // açı → taşıyıcı yolu
+      const r = deg / DEG, h = LS - LB * Math.sin(r);
+      return P0[0] - (O[0] + LB * Math.cos(r) - Math.sqrt(LS * LS - h * h));
+    };
+    const angleAt = s => {                                 // taşıyıcı yolu → açı
+      const y = LB - s, d = Math.hypot(y, LS);
+      return (Math.atan2(LS, y) - Math.acos((LB * LB + d * d - LS * LS) / (2 * LB * d))) * DEG;
+    };
     function draw() {
-      const r = a * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
-      const dx = P0[0] - O[0], dy = P0[1] - O[1];
-      const P = [O[0] + dx * c - dy * s, O[1] + dx * s + dy * c];
-      const along = (P[0] - F0[0]) * D[0] + (P[1] - F0[1]) * D[1];
-      const h = (P[0] - F0[0]) * D[1] - (P[1] - F0[1]) * D[0];
-      const k = along + Math.sqrt(Math.max(L * L - h * h, 0));
-      const F = [F0[0] + D[0] * k, F0[1] + D[1] * k];
-      const turn = Math.atan2(F[1] - P[1], F[0] - P[0]) - Math.atan2(F0[1] - P0[1], F0[0] - P0[0]);
+      a = angleAt(x);
+      const r = a / DEG, P = [O[0] + LB * Math.cos(r), O[1] + LB * Math.sin(r)], fx = F0[0] - x;
+      const turn = Math.atan2(F0[1] - P[1], fx - P[0]) * DEG - 90;
       $('aHead').setAttribute('transform', `rotate(${a} ${O})`);
-      $('aGhost').setAttribute('transform', `rotate(${set} ${O})`);
-      $('aStrut').setAttribute('transform', `translate(${P}) rotate(${turn * 180 / Math.PI}) translate(${-P0[0]} ${-P0[1]})`);
-      $('aTop').setAttribute('transform', `translate(${P})`);
-      $('aFoot').setAttribute('transform', `translate(${F})`);
-      const x = t => Math.max(X0, X1 - (T - t) / SPAN * (X1 - X0)).toFixed(1);
-      const line = i => 'M' + log.map(p => x(p[0]) + ' ' + Y(p[i]).toFixed(1)).join('L');
+      $('aStrut').setAttribute('transform', `translate(${P}) rotate(${turn}) translate(${-P0[0]} ${-P0[1]})`);
+      $('aFoot').setAttribute('transform', `translate(${-x} 0)`);
+      $('aGrip').setAttribute('cx', fx); $('aGrip').setAttribute('cy', F0[1]);
+      const way = `M${F0[0]} 882V904M${F0[0]} 893H${fx}M${fx + 13} 882L${fx} 893L${fx + 13} 904`;
+      $('gTv').setAttribute('d', way); $('gTvO').setAttribute('d', way);
+      $('gTv').parentNode.style.opacity = Math.min(1, x / 25);
+      const px = t => X1 - (T - t) / SPAN * (X1 - X0);
+      const line = i => 'M' + log.map(p => Math.max(X0, px(p[0])).toFixed(1) + ' ' + Y(p[i]).toFixed(1)).join('L');
       $('gSet').setAttribute('d', line(1)); $('gAct').setAttribute('d', line(2));
       $('gDot').setAttribute('cx', X1); $('gDot').setAttribute('cy', Y(a));
       const f = n => { const q = Math.abs(n).toFixed(1); return (document.documentElement.lang === 'en' ? q : q.replace('.', ',')) + '°'; };
@@ -50,98 +56,157 @@
     }
     function step(t) {
       const dt = Math.min((t - last) / 1000, .05); last = t;
-      for (let i = 0; i < 5; i++) {                       // ikinci derece sistem, sönüm oranı ~0,4
-        const d = dt / 5; v += (64 * (set - a) - 6 * v) * d; a += v * d;
+      for (let i = 0; i < 5; i++) {                        // hız ve ivme sınırlı taşıyıcı, hafif aşım
+        const d = dt / 5, want = Math.max(-270, Math.min(270, 5.2 * (goal - x)));
+        v += Math.max(-1500, Math.min(1500, 13 * (want - v))) * d;
+        x += v * d; if (x < 0) { x = 0; v = 0; }
       }
-      T += dt; log.push([T, set, a]);
+      const rest = Math.abs(goal - x) < .15 && Math.abs(v) < .6;
+      if (rest) { x = goal; v = 0; }
+      T += dt; draw(); log.push([T, set, a]);
       while (log.length > 2 && log[1][0] < T - SPAN) log.shift();
-      draw();
-      const live = sys.dataset.s === '3' && log[0][0] < T - .01 && log.some(p => Math.abs(p[2] - a) > .02 || p[1] !== set);
-      const rest = Math.abs(set - a) < .01 && Math.abs(v) < .01;
+      const live = sys.dataset.s === '3' && log.some(p => Math.abs(p[2] - a) > .02 || p[1] !== set);
       raf = live || !rest ? requestAnimationFrame(step) : 0;
-      if (!raf) { a = set; v = 0; draw(); }
     }
     function to(n) {
-      n = Math.max(0, Math.min(MAX, n));
-      if (reduce) { set = a = n; T += SPAN; log = [[T - SPAN, n, n], [T, n, n]]; draw(); return; }
-      set = n;
-      if (!raf) { T += .001; last = performance.now(); raf = requestAnimationFrame(step); }
+      set = Math.round(Math.max(0, Math.min(MAX, n)) * 2) / 2; goal = slide(set);
+      if (reduce) { x = goal; T += SPAN; a = set; log = [[T - SPAN, set, set], [T, set, set]]; draw(); return; }
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
     }
     const clear = () => { timers.forEach(clearTimeout); timers = []; };
     const user = n => { clear(); stop(); to(n); };
     input.addEventListener('input', () => user(+input.value));
 
-    // Fareyle kolu tutup çevirme (dokunmatikte sürgü kullanılır, sayfa kaydırması bozulmaz)
+    // Fareyle: alttaki taşıyıcı ray boyunca çekilir ya da kol tutulup çevrilir (dokunmatikte sürgü kullanılır)
     let drag = null;
-    const angle = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(cam.getScreenCTM().inverse()); return Math.atan2(p.y - O[1], p.x - O[0]) * 180 / Math.PI; };
+    const at = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(cam.getScreenCTM().inverse());
+    const turnOf = p => Math.atan2(p.y - O[1], p.x - O[0]) * DEG;
     sys.addEventListener('pointerdown', e => {
       if (sys.dataset.s !== '3' || e.pointerType === 'touch' || e.button || e.target.closest('.sys__list')) return;
-      drag = { from: angle(e), set }; sys.setPointerCapture(e.pointerId); sys.classList.add('is-drag'); clear(); stop();
+      const p = at(e), foot = p.y > 640;
+      drag = { foot, from: foot ? p.x : turnOf(p), set, s: slide(set) };
+      sys.setPointerCapture(e.pointerId); sys.classList.add('is-drag'); clear(); stop();
     });
-    sys.addEventListener('pointermove', e => { if (drag) user(drag.set + angle(e) - drag.from); });
+    sys.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const p = at(e);
+      user(drag.foot ? angleAt(Math.max(0, Math.min(slide(MAX), drag.s + drag.from - p.x))) : drag.set + turnOf(p) - drag.from);
+    });
     ['pointerup', 'pointercancel'].forEach(k => sys.addEventListener(k, () => { drag = null; sys.classList.remove('is-drag'); }));
     new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     log = [[-SPAN, 0, 0], [0, 0, 0]]; draw();
     return {
-      demo() { clear(); if (reduce) { to(8); return; } to(0); timers = [setTimeout(to, 1100, 10), setTimeout(to, 3400, 4)]; },
-      home() { clear(); if (set || a) to(0); }
+      demo() { clear(); if (reduce) { to(8); return; } to(0); timers = [setTimeout(to, 1100, 10), setTimeout(to, 3700, 3)]; },
+      home() { clear(); if (set || x) to(0); }
     };
   })();
 
-  /* ---------- 4. katman: hedefteki okları bulma ----------
-     Hedef yüzü 40 cm: yarıçap 250 birim = 200 mm. Sapma, grup merkezinin hedef merkezine uzaklığıdır. */
+  /* ---------- 4. katman: okları bulma ve atışı düzeltme ----------
+     Oklar kameranın önünden hedefe perspektifle uçar. Hedef yüzü 40 cm: yarıçap 250 birim = 200 mm. */
   const vision = (function () {
     const $ = id => document.getElementById(id);
-    const feed = $('feed'), CX = 320, CY = 340, MM = .8, N = 5;
-    let hits = [];
-    const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
-    const arrow = (h, cls) => `<g transform="translate(${h.x} ${h.y})"><g class="${cls}"><path class="ae" d="M0 0L46 30"/><path class="as" d="M0 0L46 30"/><path class="av" d="M46 30L38 12L22 2L28 18ZM46 30L27 31L13 22L28 18Z"/></g></g>`;
-    const box = (h, at) => `<g class="hit" style="--at:${at}s"><rect class="bx4" x="${h.x - 13}" y="${h.y - 13}" width="70" height="56" rx="5"/><circle class="tp" cx="${h.x}" cy="${h.y}" r="7"/></g>`;
-    function text(at) {
-      const en = document.documentElement.lang === 'en', n = hits.length;
-      const mx = hits.reduce((s, h) => s + h.x, 0) / n - CX, my = CY - hits.reduce((s, h) => s + h.y, 0) / n;
+    const feed = $('feed'), C = [320, 340], MM = .8, FLY = 520, KEEP = 5;
+    const DIST = 6, NEAR = .75, LEN = .8;                  // hedef uzaklığı, çıkış derinliği, ok boyu (m)
+    let shots = [], timers = [], raf = 0, fixed = false;
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+
+    // Hedef düzlemi ölçüsündeki (wx, wy) noktasının z derinliğindeki görüntüsü
+    const see = (wx, wy, z) => { const f = DIST / z; return [C[0] + wx * f, C[1] + wy * f, f]; };
+    function shape(s, now) {
+      const t = reduce ? 9 : (now - s.t0) / FLY;
+      if (t < 0) return '';
+      const u = Math.min(t, 1), z = NEAR + (DIST - NEAR) * u, hx = s.x - C[0], hy = s.y - C[1];
+      const pos = q => [38 + (hx - 38) * q, 46 + (hy - 46) * q - 90 * q * (1 - q)];   // alttan çıkar, hafif yay çizer
+      const w = pos(u), tip = see(w[0], w[1], z);
+      const age = Math.max(0, (now - s.t0 - FLY) / 1000);
+      const buzz = t > 1 && age < .9 && !reduce ? 13 * Math.exp(-6.5 * age) * Math.sin(age * 62) : 0;   // saplanınca titrer
+      const zn = Math.max(.32, z - LEN), nk = see(w[0] + 40 - buzz * .5, w[1] + 33 + buzz, zn);
+      const dx = nk[0] - tip[0], dy = nk[1] - tip[1], roll = s.roll + (1 - u) * 7;
+      const p = (q, ang, rad) => { const f = tip[2] + (nk[2] - tip[2]) * q; return [tip[0] + dx * q + Math.cos(ang) * rad * f, tip[1] + dy * q + Math.sin(ang) * rad * f].map(n => n.toFixed(1)).join(' '); };
+      let h = '';
+      if (t < 1) {
+        const b = pos(Math.max(0, u - .1)), bz = NEAR + (DIST - NEAR) * Math.max(0, u - .1), tl = see(b[0], b[1], bz);
+        h += `<path class="tl" stroke-width="${7 * tip[2]}" d="M${tip[0]} ${tip[1]}L${tl[0]} ${tl[1]}"/>`;
+      } else {
+        h += `<path class="sh" stroke-width="6" d="M${tip[0]} ${tip[1]}l${-dx * .75} ${dy * .8 + 6}"/>`;
+        if (age < .4 && !reduce) h += `<circle class="rg" cx="${tip[0]}" cy="${tip[1]}" r="${8 + 70 * Math.sqrt(age / .4)}" stroke-width="${5 * (1 - age / .4)}" opacity="${1 - age / .4}"/>`;
+      }
+      const line = `d="M${p(0, 0, 0)}L${p(1, 0, 0)}"`;
+      h += `<path class="ae" stroke-width="${9 * tip[2]}" ${line}/><path class="as" stroke-width="${5 * tip[2]}" ${line}/>`;
+      [0, 1, 2].map(k => roll + k * 2.0944).sort((m, n) => Math.sin(m) - Math.sin(n)).forEach(g => {
+        const main = Math.abs(((g - roll) % 6.2832 + 6.2832) % 6.2832) < .01;
+        h += `<path class="v${main ? ' v2' : ''}" d="M${p(.52, g, 0)}L${p(.7, g, 12)}L${p(1, g, 14)}L${p(.94, g, 0)}Z"/>`;
+      });
+      return h + `<circle class="nk" cx="${nk[0]}" cy="${nk[1]}" r="${3.6 * nk[2]}"/>`;
+    }
+    function frame() {
+      const now = performance.now();
+      $('vArrows').innerHTML = shots.map(s => shape(s, now)).join('');
+      const last = Math.max(...shots.map(s => s.t0 + FLY).filter(t => t <= now), 0), g = (now - last) / 1000;
+      const jolt = last && g < .5 && !reduce ? 5 * Math.exp(-9 * g) * Math.cos(g * 55) : 0;
+      $('vFace').setAttribute('transform', `translate(${(jolt * .4).toFixed(2)} ${jolt.toFixed(2)})`);
+      raf = !reduce && shots.some(s => now - s.t0 < FLY + 1000) ? requestAnimationFrame(frame) : 0;
+    }
+    function fire(x, y) {
+      shots = shots.concat({ x, y, t0: performance.now(), roll: Math.random() * 6 }).slice(-KEEP);
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+    const box = (s, at) => {
+      const n = see(s.x - C[0] + 40, s.y - C[1] + 33, DIST - LEN), x = Math.min(s.x, n[0]) - 17, y = Math.min(s.y, n[1]) - 17;
+      return `<g class="hit" style="--at:${at}s"><rect class="bx4" x="${x}" y="${y}" width="${Math.abs(n[0] - s.x) + 34}" height="${Math.abs(n[1] - s.y) + 34}" rx="5"/><circle class="tp" cx="${s.x}" cy="${s.y}" r="7"/></g>`;
+    };
+    const boxes = atOf => { $('vBoxes').innerHTML = shots.map(s => box(s, atOf(s))).join(''); };
+    function report(at) {
+      const en = document.documentElement.lang === 'en', n = shots.length, g = fixed ? shots.slice(-1) : shots;
+      const mx = g.reduce((q, s) => q + s.x, 0) / g.length - C[0], my = C[1] - g.reduce((q, s) => q + s.y, 0) / g.length;
       const f = v => (Math.round(v * MM) < 0 ? '−' : '+') + Math.abs(Math.round(v * MM));
       const put = (id, t, d) => { $(id).innerHTML = `<tspan class="late" style="--at:${d}s">${t}</tspan>`; };
-      put('vCount', en ? `${n} arrows found` : `${n} ok bulundu`, at);
-      put('vMiss', en ? 'miss from centre' : 'merkezden sapma', at + .25);
-      put('vMiss2', `x ${f(mx)} · y ${f(my)} mm`, at + .25);
-      const gx = CX + mx, gy = CY - my;
-      $('vErr').innerHTML = `<g class="late" style="--at:${at + .25}s"><path class="eo" d="M${CX} ${CY}L${gx} ${gy}"/><path class="er" d="M${CX} ${CY}L${gx} ${gy}"/><circle class="gc" cx="${gx}" cy="${gy}" r="9"/></g>`;
+      put('vCount', en ? `${n} arrow${n > 1 ? 's' : ''} found` : `${n} ok bulundu`, at);
+      put('vMiss', fixed ? (en ? 'after correction' : 'düzeltme sonrası') : (en ? 'miss from centre' : 'merkezden sapma'), at + .2);
+      put('vMiss2', `x ${f(mx)} · y ${f(my)} mm`, at + .2);
+      const p = `M${C}L${C[0] + mx} ${C[1] - my}`;
+      $('vErr').innerHTML = fixed ? '' : `<g class="late" style="--at:${at + .2}s"><path class="eo" d="${p}"/><path class="er" d="${p}"/><circle class="gc" cx="${C[0] + mx}" cy="${C[1] - my}" r="9"/></g>`;
     }
+    const blank = () => { $('vBoxes').innerHTML = $('vErr').innerHTML = $('vCount').innerHTML = $('vMiss').innerHTML = $('vMiss2').innerHTML = ''; feed.classList.remove('is-scan'); };
+
+    // Gösteri: üç atış → tarama → sapma → düzeltilmiş atış
     function scan() {
-      const ox = (Math.random() < .5 ? -1 : 1) * (30 + Math.random() * 40), oy = (Math.random() - .5) * 100;
-      hits = [];
-      for (let k = 0; hits.length < N && k < 400; k++) {          // oklar üst üste binmesin
-        const h = { x: Math.round(CX + ox + gauss() * 72), y: Math.round(CY + oy + gauss() * 72) };
-        if (Math.hypot(h.x - CX, h.y - CY) < 205 && hits.every(q => Math.hypot(q.x - h.x, q.y - h.y) > 84)) hits.push(h);
-      }
-      const t0 = 1.5;
-      $('vArrows').innerHTML = hits.map(h => arrow(h, '')).join('');
-      $('vBoxes').innerHTML = hits.map(h => box(h, (t0 + (h.y - 60) / 560 * 1.2).toFixed(2))).join('');
-      feed.style.setProperty('--sd', t0 + 's'); feed.classList.add('is-scan');
-      text(t0 + 1.3);
+      clear(); shots = []; fixed = false; blank(); $('vArrows').innerHTML = '';
+      const side = Math.random() < .5 ? -1 : 1, gx = C[0] + side * (92 + Math.random() * 25), gy = C[1] - 20 + Math.random() * 70, r0 = Math.random() * 6.28;
+      const group = [0, 1, 2].map(k => [gx + Math.cos(r0 + k * 2.09) * 52, gy + Math.sin(r0 + k * 2.09) * 52].map(Math.round));
+      const look = () => { boxes(s => ((s.y - 60) / 560 * 1.1).toFixed(2)); feed.style.setProperty('--sd', '0s'); feed.classList.add('is-scan'); report(1.15); };
+      if (reduce) { group.forEach(h => fire(...h)); look(); return; }
+      group.forEach((h, k) => later(() => fire(...h), 1450 + k * 480));
+      later(look, 3300);
+      later(() => fire(C[0] + 6, C[1] - 5), 5500);
+      later(() => { fixed = true; boxes(s => s === shots[shots.length - 1] ? 0 : -1); report(.1); }, 5500 + FLY + 260);
     }
     feed.addEventListener('click', e => {
       const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(feed.getScreenCTM().inverse());
-      if (Math.hypot(p.x - CX, p.y - CY) > 250) return;
-      stop();
-      feed.classList.remove('is-scan');
-      const h = { x: Math.round(p.x), y: Math.round(p.y) };
-      hits = hits.concat(h).slice(-N);
-      $('vArrows').innerHTML = hits.map(q => arrow(q, q === h ? 'shot' : '')).join('');
-      $('vBoxes').innerHTML = hits.map(q => box(q, q === h ? .35 : -1)).join('');
-      text(.6);
+      if (Math.hypot(p.x - C[0], p.y - C[1]) > 245) return;
+      stop(); clear(); fixed = false; blank();
+      fire(Math.round(p.x), Math.round(p.y));
+      later(() => { boxes(s => s === shots[shots.length - 1] ? 0 : -1); report(.15); }, reduce ? 0 : FLY + 260);
     });
-    new MutationObserver(() => { if (hits.length) text(-1); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    return { scan };
+    new MutationObserver(() => { if ($('vCount').innerHTML) report(-1); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    return { scan, clear };
   })();
 
+  // 2. katman: kontrol kartına tıklayınca kart yakından görünür
+  const zoomBtn = document.getElementById('sysZoom');
+  function zoom(on) { sys.classList.toggle('is-zoom', on); zoomBtn.setAttribute('aria-pressed', on); }
+  const flip = () => { stop(); zoom(!sys.classList.contains('is-zoom')); };
+  zoomBtn.addEventListener('click', flip);
+  sys.querySelectorAll('.ask, .bz').forEach(q => q.addEventListener('click', flip));
+
   function go(n) {
+    zoom(false);
     const prev = +sys.dataset.s;
     if (n !== prev) sweep(n > prev);
     sys.dataset.s = n;
     if (n === 3 && prev !== 3) arm.demo(); else if (n !== 3) arm.home();
-    if (n === 4 && prev !== 4) vision.scan();
+    if (n === 4 && prev !== 4) vision.scan(); else if (n !== 4) vision.clear();
     buttons.forEach(b => {
       const open = +b.dataset.go === n;
       b.setAttribute('aria-expanded', open);

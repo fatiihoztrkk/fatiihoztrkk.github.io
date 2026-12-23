@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=13">
-  <link rel="stylesheet" href="arc-hit.css?v=4">
-  <link rel="stylesheet" href="theme.css?v=9">
+  <link rel="stylesheet" href="arc-hit.css?v=5">
+  <link rel="stylesheet" href="theme.css?v=10">
   <script>
     document.documentElement.classList.add('js');
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
@@ -350,18 +350,118 @@
           <figcaption data-i18n="ah.e.arch">Sistem mimarisi: algı katmanı Raspberry Pi 5’te, gerçek zamanlı kontrol STM32’de.</figcaption>
         </figure>
 
-        <div class="split split--elec">
-          <!-- PCB -->
-          <div class="pcb reveal" data-mode="top">
-            <div class="pcb__stage">
-              <img class="pcb__top" src="assets/arc-hit/pcb-3d-top-t.webp" srcset="assets/arc-hit/pcb-3d-top-t.webp 760w, assets/arc-hit/pcb-3d-top.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="410" loading="lazy" alt="Kontrol kartının 3B görünümü, üst yüz" data-i18n-attr="alt:ah.e.pcb1" data-lb="pcb" data-full="assets/arc-hit/pcb-3d-top.webp" data-cap-key="ah.e.pcb1">
-              <img class="pcb__bot" src="assets/arc-hit/pcb-3d-bottom-t.webp" srcset="assets/arc-hit/pcb-3d-bottom-t.webp 760w, assets/arc-hit/pcb-3d-bottom.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="410" loading="lazy" alt="Kontrol kartının 3B görünümü, alt yüz" data-i18n-attr="alt:ah.e.pcb2" data-lb="pcb" data-full="assets/arc-hit/pcb-3d-bottom.webp" data-cap-key="ah.e.pcb2">
+        <!-- Elektronik gezgini: tepsi → kart → parça (board.js) -->
+        <div class="xb" id="kart" data-scene="tray" data-view="cad">
+          <div class="xb__bar">
+            <div><h3 data-i18n="xb.h">Elektroniğin içine gir</h3><p data-i18n="xb.hint">Bir baloncuğa tıkla, o parçanın ne yaptığını gör.</p></div>
+            <span class="seg xb__seg" role="group"><button type="button" data-view="cad" class="is-on" aria-pressed="true" data-i18n="xb.cad">3B model</button><button type="button" data-view="photo" aria-pressed="false" data-i18n="xb.photo">Gerçek tepsi</button></span>
+            <button type="button" class="xb__back" id="xbBack"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4L6 10l6 6"/></svg><span data-i18n="xb.back">Tepsiye dön</span></button>
+          </div>
+          <div class="xb__stage">
+            <div class="xb__w" data-world="tray" data-w="1800" data-h="1350">
+              <img class="xb__cad" src="assets/arc-hit/elec-tray-render.webp" width="1800" height="1013" loading="lazy" alt="Elektronik tepsisinin 3B modeli" data-i18n-attr="alt:ah.e.g3">
+              <img class="xb__photo" src="assets/arc-hit/elec-tray.webp" width="1800" height="1350" loading="lazy" alt="Montajlanmış elektronik tepsisi" data-i18n-attr="alt:ah.e.g4">
+              <svg class="xb__fx" width="1800" height="1350" viewBox="0 0 1800 1350" aria-hidden="true"><path class="xb__dim"/><g class="xb__hl"></g></svg>
+              <button type="button" class="xb__s" data-id="psu" data-cad="669,336,1220,629" data-photo="615,340,1300,695"><i>1</i><span data-i18n="xb.psu">Güç kaynağı</span></button><button type="button" class="xb__s" data-id="drv" data-cad="444,600,648,807;1232,600,1450,807" data-photo="300,650,600,995;1305,650,1612,990"><i>2</i><span data-i18n="xb.drv">Motor sürücüleri</span></button><button type="button" class="xb__s" data-id="dc" data-cad="497,352,626,520" data-photo="415,362,574,594"><i>3</i><span data-i18n="xb.dc">Gerilim dönüştürücüler</span></button><button type="button" class="xb__s" data-id="rly" data-cad="1242,345,1430,471" data-photo="1303,358,1532,518"><i>4</i><span data-i18n="xb.rly">Röle modülü</span></button><button type="button" class="xb__s xb__s--in" data-id="brd" data-cad="720,631,1138,807" data-photo="682,705,1207,1100"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M16 8V4h-4M4 12v4h4M16 12v4h-4"/></svg></i><span data-i18n="xb.brd">Kontrol kartı: içine gir</span></button>
             </div>
-            <div class="pcb__bar">
-              <span class="pcb__title" data-i18n="ah.e.pcbt">Kontrol kartı · 3B</span>
-              <span class="seg" role="group"><button type="button" data-show="top" class="is-on" data-i18n="ah.e.top">Üst yüz</button><button type="button" data-show="bot" data-i18n="ah.e.bot">Alt yüz</button></span>
+            <div class="xb__w" data-world="board" data-w="808" data-h="848" inert>
+              <img src="assets/arc-hit/pcb-xl.webp" width="808" height="848" loading="lazy" alt="Kontrol kartının 3B görünümü, üst yüz" data-i18n-attr="alt:ah.e.pcb1">
+              <svg class="xb__fx" width="808" height="848" viewBox="0 0 808 848" aria-hidden="true"><path class="xb__dim"/><g class="xb__fl"></g><g class="xb__hl"></g></svg>
+              <button type="button" class="xb__s" data-id="mcu" data-r="372,314,495,438" data-flow=""><i>1</i><span data-i18n="xb.mcu">Mikrodenetleyici</span></button><button type="button" class="xb__s" data-id="in" data-r="200,12,306,112" data-flow="&gt;v33 &gt;v5s &gt;v5p"><i>2</i><span data-i18n="xb.in">24 V girişi</span></button><button type="button" class="xb__s" data-id="v33" data-r="18,12,208,380" data-flow="&gt;mcu"><i>3</i><span data-i18n="xb.v33">3,3 V mantık hattı</span></button><button type="button" class="xb__s" data-id="v5s" data-r="18,388,206,762" data-flow="&gt;srv"><i>4</i><span data-i18n="xb.v5s">5 V servo hattı</span></button><button type="button" class="xb__s" data-id="v5p" data-r="188,644,674,844" data-flow="&gt;pi"><i>5</i><span data-i18n="xb.v5p">5 V Raspberry Pi hattı</span></button><button type="button" class="xb__s" data-id="pi" data-r="370,538,476,614" data-flow="&gt;mcu"><i>6</i><span data-i18n="xb.pi">Raspberry Pi bağlantısı</span></button><button type="button" class="xb__s" data-id="lc" data-r="186,186,374,304" data-flow="&gt;mcu"><i>7</i><span data-i18n="xb.lc">Kuvvet ölçümü</span></button><button type="button" class="xb__s" data-id="imu" data-r="502,138,568,202" data-flow="&gt;mcu"><i>8</i><span data-i18n="xb.imu">Yönelim sensörü</span></button><button type="button" class="xb__s" data-id="mot" data-r="614,200,652,362;530,328,564,480;664,358,706,508;592,506,630,660" data-flow="&lt;mcu"><i>9</i><span data-i18n="xb.mot">Motor çıkışları</span></button><button type="button" class="xb__s" data-id="lim" data-r="340,4,678,102;682,202,804,526" data-flow="&gt;mcu"><i>10</i><span data-i18n="xb.lim">Limit anahtarları</span></button><button type="button" class="xb__s" data-id="srv" data-r="682,564,782,642" data-flow="&lt;mcu"><i>11</i><span data-i18n="xb.srv">Tetik servosu</span></button><button type="button" class="xb__s" data-id="clk" data-r="216,350,342,462;236,528,306,612" data-flow="&gt;mcu"><i>12</i><span data-i18n="xb.clk">Saat ve reset</span></button><button type="button" class="xb__s" data-id="dbg" data-r="696,76,768,196" data-flow="&gt;mcu"><i>13</i><span data-i18n="xb.dbg">Programlama girişi</span></button>
+            </div>
+            <p class="xb__note" data-i18n="xb.note">Fotoğrafta kartın delikli plakette denenen ilk sürümü var.</p>
+            <div class="xb__b" id="xbBubble" role="region" aria-live="polite" hidden>
+              <button type="button" class="xb__x" id="xbClose" aria-label="Kapat" data-i18n-attr="aria-label:xb.close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+              <article class="xb__a" data-for="psu" hidden>
+                <h4 data-i18n="xb.psu">Güç kaynağı</h4>
+                <p data-i18n="xb.psu.d">Şebekeyi <b>24 V DC</b>’ye çevirir ve bütün sistemi tek noktadan besler. Motor sürücüleri bu hattı doğrudan kullanır, kontrol kartı ise kendi içinde 3,3 V ve 5 V’a indirir.</p>
+                <ul><li>Mean Well LRS-350-24</li><li>220 V AC → 24 V DC</li></ul><button type="button" class="xb__sch" data-sch="2" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <article class="xb__a" data-for="drv" hidden>
+                <h4 data-i18n="xb.drv">Motor sürücüleri</h4>
+                <p data-i18n="xb.drv.d">Kontrol kartından gelen küçük darbeleri step motorların ihtiyaç duyduğu akıma çevirir. Her tur <b>1600 adıma</b> bölünür; 5 mm hatveli vidada bu, darbe başına 3,125 µm hareket demektir.</p>
+                <ul><li>4× TB6600</li><li data-i18n="xb.drv.c1">1/8 mikro adım</li><li data-i18n="xb.drv.c2">Optokuplör</li></ul><button type="button" class="xb__sch" data-sch="3" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <article class="xb__a" data-for="dc" hidden>
+                <h4 data-i18n="xb.dc">Gerilim dönüştürücüler</h4>
+                <p data-i18n="xb.dc.d">Güç kaynağının 24 V’unu daha düşük gerilimlere indiren ayarlı modüller. Mavi trimpotlarla çıkış hassas biçimde ayarlanır. Hassas elektronik, motorların gürültülü hattından ayrı beslenir.</p>
+                <ul><li data-i18n="xb.dc.c0">2 modül</li><li>Buck DC-DC</li></ul><button type="button" class="xb__sch" data-sch="2" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <article class="xb__a" data-for="rly" hidden>
+                <h4 data-i18n="xb.rly">Röle modülü</h4>
+                <p data-i18n="xb.rly.d">Küçük bir mantık sinyaliyle daha yüksek gerilimli yükleri açıp kapatır. Kontrol tarafı ile yük tarafı birbirinden ayrı kalır.</p>
+                <ul><li data-i18n="xb.rly.c0">4 kanal</li></ul>
+              </article>
+              <article class="xb__a" data-for="mcu" hidden>
+                <h4 data-i18n="xb.mcu">Mikrodenetleyici</h4>
+                <p data-i18n="xb.mcu.d">Kartın beyni. Dört motorun darbelerini donanım zamanlayıcılarıyla üretir, sensörleri okur ve güvenlik kararlarını Raspberry Pi’yi beklemeden kendisi verir. Görüntü işleme ne kadar yoğun olursa olsun hareket aksamaz.</p>
+                <ul><li>STM32F446RE</li><li>Cortex-M4 + FPU</li><li>64 pin</li></ul><button type="button" class="xb__sch" data-sch="1" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <article class="xb__a" data-for="in" hidden>
+                <h4 data-i18n="xb.in">24 V girişi</h4>
+                <p data-i18n="xb.in.d">Güç kaynağından gelen 24 V karta buradan girer ve hemen üç ayrı regülatöre dağılır. Böylece bir hattaki ani yük diğerini etkilemez.</p>
+                <ul><li>J_Power_In1</li><li data-i18n="xb.in.c1">3 ayrı hat</li></ul><button type="button" class="xb__sch" data-sch="2" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <article class="xb__a" data-for="v33" hidden>
+                <h4 data-i18n="xb.v33">3,3 V mantık hattı</h4>
+                <p data-i18n="xb.v33.d">Mikrodenetleyici ve sensörler için “temiz” güç. Yük hücresinden gelen sinyal milivolt seviyesinde olduğu için bu hatta motor ya da servo yoktur.</p>
+                <ul><li>LM2596S-3.3</li><li>33 µH</li><li>220 µF</li></ul><button type="button" class="xb__sch" data-sch="2" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <article class="xb__a" data-for="v5s" hidden>
+                <h4 data-i18n="xb.v5s">5 V servo hattı</h4>
+                <p data-i18n="xb.v5s.d">Yalnızca tetik servosunu besler. Servo çalışırken hatta gürültü basar; kendi regülatörü olduğu için bu gürültü mikrodenetleyiciye ulaşmaz.</p>
+                <ul><li>LM2596S-5.0</li><li>33 µH</li><li>470 µF</li></ul><button type="button" class="xb__sch" data-sch="2" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <article class="xb__a" data-for="v5p" hidden>
+                <h4 data-i18n="xb.v5p">5 V Raspberry Pi hattı</h4>
+                <p data-i18n="xb.v5p.d">Raspberry Pi 5 yük altında ani akımlar çeker, bu yüzden en güçlü regülatör ve en büyük kondansatör burada. Çıkışı 30 kΩ ve 10 kΩ’luk iki direnç 5 V’a ayarlar.</p>
+                <ul><li>XL4015</li><li>47 µH</li><li>1000 µF</li></ul><button type="button" class="xb__sch" data-sch="2" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <article class="xb__a" data-for="pi" hidden>
+                <h4 data-i18n="xb.pi">Raspberry Pi bağlantısı</h4>
+                <p data-i18n="xb.pi.d">Kamera ile hareketin buluştuğu nokta. Raspberry Pi hedefin merkezden kaçıklığını hesaplar ve buradan gönderir, mikrodenetleyici bunu motor hareketine çevirir. Aynı konnektör Pi’ye 5 V da taşır.</p>
+                <ul><li>UART</li><li>PA9 · PA10</li></ul><button type="button" class="xb__sch" data-sch="1" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <article class="xb__a" data-for="lc" hidden>
+                <h4 data-i18n="xb.lc">Kuvvet ölçümü</h4>
+                <p data-i18n="xb.lc.d">Yayı çeken hattaki yük hücresi buraya bağlanır. HX711 milivoltluk sinyali 128 kat yükseltip 24 bit sayıya çevirir. Kuvvet <b>34 lbf</b> sınırını aşarsa sistem durur.</p>
+                <ul><li>HX711</li><li>24 bit</li><li>PB4 · PB5</li></ul><button type="button" class="xb__sch" data-sch="4" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <article class="xb__a" data-for="imu" hidden>
+                <h4 data-i18n="xb.imu">Yönelim sensörü</h4>
+                <p data-i18n="xb.imu.d">İvmeölçer, jiroskop ve manyetometreyi tek kılıfta birleştirir. Atış açısını adım sayısından bağımsız olarak doğrulamayı sağlar.</p>
+                <ul><li>BNO055</li><li>I²C</li><li data-i18n="xb.imu.c2">9 eksen</li></ul><button type="button" class="xb__sch" data-sch="4" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <article class="xb__a" data-for="mot" hidden>
+                <h4 data-i18n="xb.mot">Motor çıkışları</h4>
+                <p data-i18n="xb.mot.d">Dört TB6600 sürücüsüne giden hatlar. Her motor için üç sinyal var: <b>PUL</b> bir adım attırır, <b>DIR</b> yönü seçer, <b>ENA</b> motoru serbest bırakır.</p>
+                <ul><li data-i18n="xb.mot.c0">4 motor</li><li>PUL · DIR · ENA</li></ul><button type="button" class="xb__sch" data-sch="3" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <article class="xb__a" data-for="lim" hidden>
+                <h4 data-i18n="xb.lim">Limit anahtarları</h4>
+                <p data-i18n="xb.lim.d">Step motor açılışta nerede olduğunu bilmez. Eksenler bu anahtarlara değene kadar ilerleyip başlangıç noktasını bulur. Her girişteki 10 kΩ ve 100 nF, anahtarın titreşimini süzer.</p>
+                <ul><li data-i18n="xb.lim.c0">8 giriş</li><li>RC ≈ 1 ms</li></ul><button type="button" class="xb__sch" data-sch="3" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <article class="xb__a" data-for="srv" hidden>
+                <h4 data-i18n="xb.srv">Tetik servosu</h4>
+                <p data-i18n="xb.srv.d">Oku bırakan servo buraya takılır. Yay tam gerildiğinde tek bir PWM sinyali tetiği düşürür, insan parmağının yarattığı fark ortadan kalkar.</p>
+                <ul><li>PWM · PB0</li><li>5 V</li></ul><button type="button" class="xb__sch" data-sch="3" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <article class="xb__a" data-for="clk" hidden>
+                <h4 data-i18n="xb.clk">Saat ve reset</h4>
+                <p data-i18n="xb.clk.d">Metal kutudaki kristal saniyede 8 milyon kez titreşir ve bütün zamanlamanın temelini kurar. Alttaki düğme işlemciyi baştan başlatır.</p>
+                <ul><li>8 MHz</li><li>22 pF</li><li>SW1</li></ul><button type="button" class="xb__sch" data-sch="1" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <article class="xb__a" data-for="dbg" hidden>
+                <h4 data-i18n="xb.dbg">Programlama girişi</h4>
+                <p data-i18n="xb.dbg.d">Yazılım karta bu dört pinden yüklenir. Aynı hat üzerinden kod satır satır durdurulup değişkenler canlı izlenebilir.</p>
+                <ul><li>ST-Link</li><li>SWD</li></ul><button type="button" class="xb__sch" data-sch="1" data-i18n="xb.sch">Devre şemasında gör</button>
+              </article>
+              <div class="xb__nav"><button type="button" id="xbPrev" aria-label="Önceki parça" data-i18n-attr="aria-label:xb.prev"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4L6 10l6 6"/></svg></button><span id="xbNum"></span><button type="button" id="xbNext" aria-label="Sonraki parça" data-i18n-attr="aria-label:xb.next"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div>
             </div>
           </div>
+        </div>
+
           <dl class="specs specs--elec">
             <div><dt>MCU</dt><dd data-i18n="ah.e.s1"><b>STM32F446RE</b>: 4 step motor, servo, sensörler ve Raspberry Pi ile UART haberleşmesi.</dd></div>
             <div><dt data-i18n="ah.e.s2t">Sürücüler</dt><dd data-i18n="ah.e.s2"><b>4× TB6600</b>, optokuplör izolasyonlu; Modül 1 senkron çift eksen (M1+M2), Modül 2 ve 3 tek eksen.</dd></div>
@@ -369,7 +469,6 @@
             <div><dt data-i18n="ah.e.s4t">Sensörler</dt><dd data-i18n="ah.e.s4"><b>BNO055</b> IMU ile atış açısı, <b>HX711</b> + yük hücresi ile gerçek zamanlı çekme kuvveti.</dd></div>
             <div><dt data-i18n="ah.e.s5t">Tasarım</dt><dd data-i18n="ah.e.s5">KiCad’de hiyerarşik şema ve 2 katmanlı PCB; önce delikli plakette doğrulandı.</dd></div>
           </dl>
-        </div>
 
         <!-- Şema görüntüleyici -->
         <h3 class="sub-h" data-i18n="ah.e.sch">Devre şemaları</h3>
@@ -410,6 +509,7 @@
           <figure class="g reveal"><img src="assets/arc-hit/elec-proto-wiring-t.webp" srcset="assets/arc-hit/elec-proto-wiring-t.webp 760w, assets/arc-hit/elec-proto-wiring.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="570" height="760" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-proto-wiring.webp" data-cap-key="ah.e.g2"><figcaption data-i18n="ah.e.g2">Prototip kartın arka yüzü: elle yapılan kablolama</figcaption></figure>
           <figure class="g reveal"><img src="assets/arc-hit/elec-tray-render-t.webp" srcset="assets/arc-hit/elec-tray-render-t.webp 760w, assets/arc-hit/elec-tray-render.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="428" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-tray-render.webp" data-cap-key="ah.e.g3"><figcaption data-i18n="ah.e.g3">Elektronik tepsisinin CAD yerleşimi</figcaption></figure>
           <figure class="g reveal"><img src="assets/arc-hit/elec-tray-t.webp" srcset="assets/arc-hit/elec-tray-t.webp 760w, assets/arc-hit/elec-tray.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="570" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-tray.webp" data-cap-key="ah.e.g4"><figcaption data-i18n="ah.e.g4">Montajlanmış tepsi: güç kaynağı, sürücüler, röleler ve kontrol kartı</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/pcb-3d-bottom-t.webp" srcset="assets/arc-hit/pcb-3d-bottom-t.webp 760w, assets/arc-hit/pcb-3d-bottom.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="410" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/pcb-3d-bottom.webp" data-cap-key="ah.e.pcb2"><figcaption data-i18n="ah.e.pcb2">Kontrol kartının 3B görünümü, alt yüz</figcaption></figure>
           <figure class="g reveal"><img src="assets/arc-hit/elec-bench-t.webp" srcset="assets/arc-hit/elec-bench-t.webp 760w, assets/arc-hit/elec-bench.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="570" loading="lazy" alt="" data-lb="elec" data-full="assets/arc-hit/elec-bench.webp" data-cap-key="ah.e.g5"><figcaption data-i18n="ah.e.g5">Tezgâh testi: motorlar, sürücüler ve sinyal kulesi birlikte</figcaption></figure>
         </div>
       </div>
@@ -647,10 +747,11 @@
     <span class="lb__count" id="lbCount"></span>
   </div>
 
-  <script src="arc-hit.i18n.js?v=7"></script>
-  <script src="i18n.js?v=26"></script>
+  <script src="arc-hit.i18n.js?v=8"></script>
+  <script src="i18n.js?v=27"></script>
   <script src="main.js?v=10"></script>
   <script src="range.js?v=3"></script>
   <script src="arc-hit.js?v=1"></script>
+  <script src="board.js?v=1"></script>
 </body>
 </html>
