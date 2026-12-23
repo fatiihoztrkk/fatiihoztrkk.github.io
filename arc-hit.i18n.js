@@ -228,6 +228,8 @@ window.EN_PAGE = {
   'ah.s.o4d': 'A full paper on the system is being written.',
   'ah.s.fig': 'A target from a test session: shots were numbered and marked, and group statistics were extracted.',
 
+  'ah.d.num': 'Your turn',
+  'ah.d.h': 'Can you hold as steady as the robot?',
   'ah.n.k': 'What’s next?',
   'ah.n.h': 'Want to talk about the project?',
   'ah.n.p': 'Get in touch for technical details, collaboration or a similar system.',

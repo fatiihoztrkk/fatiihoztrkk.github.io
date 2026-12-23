@@ -18,7 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=13">
   <link rel="stylesheet" href="arc-hit.css?v=4">
-  <link rel="stylesheet" href="theme.css?v=5">
+  <link rel="stylesheet" href="theme.css?v=6">
   <script>
     document.documentElement.classList.add('js');
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
@@ -586,6 +586,33 @@
       </div>
     </section>
 
+    <!-- ================= DUEL ================= -->
+    <section class="range" id="dene">
+        <div class="range__stage" id="range" aria-hidden="true">
+          <svg class="range__face" viewBox="0 0 1000 1000">
+            <circle class="r-w" cx="500" cy="500" r="500"/><circle class="r-l" cx="500" cy="500" r="450"/><circle class="r-k" cx="500" cy="500" r="400"/><circle class="r-l r-l--w" cx="500" cy="500" r="350"/><circle class="r-b" cx="500" cy="500" r="300"/><circle class="r-l" cx="500" cy="500" r="250"/><circle class="r-r" cx="500" cy="500" r="200"/><circle class="r-l" cx="500" cy="500" r="150"/><circle class="r-g" cx="500" cy="500" r="100"/><circle class="r-l" cx="500" cy="500" r="50"/><circle class="r-l" cx="500" cy="500" r="25"/>
+            <g transform="translate(500 500)">
+              <circle class="grp" r="0"/><g id="arShadow"></g><g id="arrows"></g>
+              <g class="sight"><path class="o" d="M-46 0H-20M20 0H46M0-46V-20M0 20V46"/><circle r="32"/><circle r="32"/><path d="M-46 0H-20M20 0H46M0-46V-20M0 20V46"/></g>
+            </g>
+          </svg>
+          <img class="range__bot" src="assets/arc-hit/render-angle.webp" width="1080" height="1080" alt="" loading="lazy">
+        </div>
+        <div class="wrap">
+          <div class="range__copy">
+            <span class="section__num" data-i18n="ah.d.num">Sen dene</span>
+            <h2 data-i18n="ah.d.h">Robot kadar sabit durabilir misin?</h2>
+            <div class="duel">
+              <div class="duel__row">
+                <div class="duel__p"><span data-i18n="rg.you">Sen</span><b id="youGroup">·</b><div class="duel__dots" id="youDots"></div><button type="button" id="youShoot" data-i18n="rg.try">Sen dene</button></div>
+                <div class="duel__p duel__p--bot"><span>ARC-HIT</span><b id="botGroup">·</b><div class="duel__dots" id="botDots"></div><button type="button" id="botShoot" data-i18n="rg.bot">ARC-HIT atsın</button></div>
+              </div>
+              <p class="duel__msg" id="duelMsg" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+    </section>
+
     <!-- ================= NEXT ================= -->
     <section class="section next">
       <div class="wrap">
@@ -620,9 +647,10 @@
     <span class="lb__count" id="lbCount"></span>
   </div>
 
-  <script src="arc-hit.i18n.js?v=6"></script>
-  <script src="i18n.js?v=22"></script>
+  <script src="arc-hit.i18n.js?v=7"></script>
+  <script src="i18n.js?v=23"></script>
   <script src="main.js?v=10"></script>
+  <script src="range.js?v=3"></script>
   <script src="arc-hit.js?v=1"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Giriş hedefi: "Sen ve ARC-HIT" atış turu.
+/* ARC-HIT sayfası: "Sen ve ARC-HIT" atış turu.
    Ziyaretçinin nişangâhı el titremesiyle salınır; ARC-HIT merkeze küçük bir dağılımla atar.
    Ölçek: 1000 birim = 40 cm hedef yüzü (2,5 birim = 1 mm). */
 (function () {
@@ -181,5 +181,7 @@
   new MutationObserver(write).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   write();
-  series(600);
+  // Robotun ilk serisi, bölüm ekrana girince başlar
+  const first = new IntersectionObserver(es => { if (es[0].isIntersecting) { first.disconnect(); series(500); } }, { threshold: .35 });
+  first.observe(stage);
 })();
