@@ -4,7 +4,7 @@
   if (!sys) return;
   const buttons = [...sys.querySelectorAll('[data-go]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const STEP = n => ({ 2: 5400, 3: 6400, 4: 8000 })[n] || 4000, WIPE = 1050, EASE = 'cubic-bezier(.62, 0, .28, 1)';   // theme.css ile aynı
+  const STEP = n => ({ 2: 5400, 3: 6400, 4: 9000 })[n] || 4000, WIPE = 1050, EASE = 'cubic-bezier(.62, 0, .28, 1)';   // theme.css ile aynı
   const edge = sys.querySelector('.sys__edge');
   let timer = 0, on = false;
 
@@ -16,6 +16,18 @@
     edge.animate(y.map(v => ({ transform: `translateY(${v}px)` })), { duration: WIPE, easing: EASE });
     edge.animate({ opacity: [0, 1, 1, 0], offset: [0, .12, .88, 1] }, { duration: WIPE });
   }
+  /* ---------- Kol geometrisi (3. ve 4. katman) ----------
+     Motor alttaki taşıyıcıyı ray üzerinde sürer, boyu sabit destek çubuğu yatar, kol üst mafsalda döner. */
+  const RIG = { O: [541, 468], P: [839, 468], F: [839, 798], DEG: 180 / Math.PI };
+  RIG.pose = (deg, head, strut, foot) => {
+    const { O, P, F, DEG } = RIG, r = deg / DEG, LB = P[0] - O[0], LS = F[1] - P[1];
+    const t = [O[0] + LB * Math.cos(r), O[1] + LB * Math.sin(r)], h = F[1] - t[1], fx = t[0] - Math.sqrt(Math.max(LS * LS - h * h, 0));
+    const el = id => document.getElementById(id);
+    el(head).setAttribute('transform', `rotate(${deg} ${O})`);
+    el(strut).setAttribute('transform', `translate(${t}) rotate(${Math.atan2(h, fx - t[0]) * DEG - 90}) translate(${-P[0]} ${-P[1]})`);
+    el(foot).setAttribute('transform', `translate(${fx - F[0]} 0)`);
+  };
+
   /* ---------- 3. katman: kol açısı için kapalı çevrim simülasyonu ----------
      Gerçek mekanizma: motor alttaki taşıyıcıyı ray üzerinde sürer, boyu sabit destek çubuğu yatar, kol üst mafsalda döner.
      Açı, taşıyıcı konumundan kosinüs teoremiyle bulunur (α = φ − γ). */
@@ -101,95 +113,100 @@
     };
   })();
 
-  /* ---------- 4. katman: okları bulma ve atışı düzeltme ----------
-     Oklar kameranın önünden hedefe perspektifle uçar. Hedef yüzü 40 cm: yarıçap 250 birim = 200 mm. */
+  /* ---------- 4. katman: hedefin merkezine hizalanma ----------
+     Kamera merkezi bulur → tabla yana kayar (yatay hata) → kol açılanır (dikey hata) → kilit → atış.
+     Kamera sabit kolonda durduğu için yatay harekette görüntü kayar, dikeyde nişan noktası yükselir. */
   const vision = (function () {
     const $ = id => document.getElementById(id);
-    const feed = $('feed'), C = [320, 340], MM = .8, FLY = 520, KEEP = 5;
-    const DIST = 6, NEAR = .75, LEN = .8;                  // hedef uzaklığı, çıkış derinliği, ok boyu (m)
-    let shots = [], timers = [], raf = 0, fixed = false;
+    const feed = $('feed'), CX = 400, MM = 1.6, FLY = 520, DIST = 6, NEAR = .75, LEN = .8;
+    // tx: hedefin görüntüdeki yatay yeri, ty: dikey yeri, aim: nişanın yüksekliği, pan: tablanın toplam kayması
+    const v = { tx: 590, ty: 215, aim: 395, pan: -190 };
+    let step = 'wait', shot = null, tweens = [], timers = [], raf = 0, found = 0;
     const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const clear = () => { timers.forEach(clearTimeout); timers = []; tweens = []; };
+    const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    const run = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    function tween(to, ms) { const from = {}; Object.keys(to).forEach(k => { from[k] = v[k]; }); tweens.push({ from, to, t0: performance.now(), ms: reduce ? 1 : ms }); run(); }
 
-    // Hedef düzlemi ölçüsündeki (wx, wy) noktasının z derinliğindeki görüntüsü
-    const see = (wx, wy, z) => { const f = DIST / z; return [C[0] + wx * f, C[1] + wy * f, f]; };
-    function shape(s, now) {
-      const t = reduce ? 9 : (now - s.t0) / FLY;
-      if (t < 0) return '';
-      const u = Math.min(t, 1), z = NEAR + (DIST - NEAR) * u, hx = s.x - C[0], hy = s.y - C[1];
-      const pos = q => [38 + (hx - 38) * q, 46 + (hy - 46) * q - 90 * q * (1 - q)];   // alttan çıkar, hafif yay çizer
-      const w = pos(u), tip = see(w[0], w[1], z);
-      const age = Math.max(0, (now - s.t0 - FLY) / 1000);
-      const buzz = t > 1 && age < .9 && !reduce ? 13 * Math.exp(-6.5 * age) * Math.sin(age * 62) : 0;   // saplanınca titrer
-      const zn = Math.max(.32, z - LEN), nk = see(w[0] + 40 - buzz * .5, w[1] + 33 + buzz, zn);
-      const dx = nk[0] - tip[0], dy = nk[1] - tip[1], roll = s.roll + (1 - u) * 7;
-      const p = (q, ang, rad) => { const f = tip[2] + (nk[2] - tip[2]) * q; return [tip[0] + dx * q + Math.cos(ang) * rad * f, tip[1] + dy * q + Math.sin(ang) * rad * f].map(n => n.toFixed(1)).join(' '); };
-      let h = '';
-      if (t < 1) {
-        const b = pos(Math.max(0, u - .1)), bz = NEAR + (DIST - NEAR) * Math.max(0, u - .1), tl = see(b[0], b[1], bz);
-        h += `<path class="tl" stroke-width="${7 * tip[2]}" d="M${tip[0]} ${tip[1]}L${tl[0]} ${tl[1]}"/>`;
-      } else {
-        h += `<path class="sh" stroke-width="6" d="M${tip[0]} ${tip[1]}l${-dx * .75} ${dy * .8 + 6}"/>`;
-        if (age < .4 && !reduce) h += `<circle class="rg" cx="${tip[0]}" cy="${tip[1]}" r="${8 + 70 * Math.sqrt(age / .4)}" stroke-width="${5 * (1 - age / .4)}" opacity="${1 - age / .4}"/>`;
-      }
+    function arrow(now) {
+      const hx = v.tx + shot.ox - CX, hy = v.ty + shot.oy - 290, t = reduce ? 9 : (now - shot.t0) / FLY, u = Math.min(t, 1);
+      const z = NEAR + (DIST - NEAR) * u, see = (x, y, d) => [CX + x * DIST / d, 290 + y * DIST / d, DIST / d];
+      const pos = k => [30 + (hx - 30) * k, 40 + (hy - 40) * k - 70 * k * (1 - k)];        // alttan çıkar, hafif yay çizer
+      const w = pos(u), tip = see(w[0], w[1], z), age = Math.max(0, (now - shot.t0 - FLY) / 1000);
+      const buzz = t > 1 && age < .9 && !reduce ? 10 * Math.exp(-6.5 * age) * Math.sin(age * 62) : 0;   // saplanınca titrer
+      const nk = see(w[0] + 34 - buzz * .5, w[1] + 28 + buzz, Math.max(.32, z - LEN)), dx = nk[0] - tip[0], dy = nk[1] - tip[1], roll = 1 + (1 - u) * 7;
+      const p = (k, g, rad) => { const f = tip[2] + (nk[2] - tip[2]) * k; return `${(tip[0] + dx * k + Math.cos(g) * rad * f).toFixed(1)} ${(tip[1] + dy * k + Math.sin(g) * rad * f).toFixed(1)}`; };
       const line = `d="M${p(0, 0, 0)}L${p(1, 0, 0)}"`;
-      h += `<path class="ae" stroke-width="${9 * tip[2]}" ${line}/><path class="as" stroke-width="${5 * tip[2]}" ${line}/>`;
-      [0, 1, 2].map(k => roll + k * 2.0944).sort((m, n) => Math.sin(m) - Math.sin(n)).forEach(g => {
-        const main = Math.abs(((g - roll) % 6.2832 + 6.2832) % 6.2832) < .01;
-        h += `<path class="v${main ? ' v2' : ''}" d="M${p(.52, g, 0)}L${p(.7, g, 12)}L${p(1, g, 14)}L${p(.94, g, 0)}Z"/>`;
+      let h = '';
+      if (t < 1) { const k = Math.max(0, u - .1), b = pos(k), q = see(b[0], b[1], NEAR + (DIST - NEAR) * k); h += `<path class="tl" stroke-width="${6 * tip[2]}" d="M${tip[0]} ${tip[1]}L${q[0]} ${q[1]}"/>`; }
+      else if (age < .4 && !reduce) h += `<circle class="rg" cx="${tip[0]}" cy="${tip[1]}" r="${8 + 60 * Math.sqrt(age / .4)}" stroke-width="${5 * (1 - age / .4)}" opacity="${1 - age / .4}"/>`;
+      h += `<path class="ae" stroke-width="${8 * tip[2]}" ${line}/><path class="as" stroke-width="${4.5 * tip[2]}" ${line}/>`;
+      [0, 1, 2].map(k => [k, roll + k * 2.0944]).sort((m, n) => Math.sin(m[1]) - Math.sin(n[1])).forEach(([k, g]) => {
+        h += `<path class="v${k ? '' : ' v2'}" d="M${p(.52, g, 0)}L${p(.7, g, 10)}L${p(1, g, 12)}L${p(.94, g, 0)}Z"/>`;
       });
-      return h + `<circle class="nk" cx="${nk[0]}" cy="${nk[1]}" r="${3.6 * nk[2]}"/>`;
+      return h + `<circle class="nk" cx="${nk[0]}" cy="${nk[1]}" r="${3.2 * nk[2]}"/>`;
     }
-    function frame() {
-      const now = performance.now();
-      $('vArrows').innerHTML = shots.map(s => shape(s, now)).join('');
-      const last = Math.max(...shots.map(s => s.t0 + FLY).filter(t => t <= now), 0), g = (now - last) / 1000;
-      const jolt = last && g < .5 && !reduce ? 5 * Math.exp(-9 * g) * Math.cos(g * 55) : 0;
-      $('vFace').setAttribute('transform', `translate(${(jolt * .4).toFixed(2)} ${jolt.toFixed(2)})`);
-      raf = !reduce && shots.some(s => now - s.t0 < FLY + 1000) ? requestAnimationFrame(frame) : 0;
+    function draw(now) {
+      const en = document.documentElement.lang === 'en';
+      const age = shot ? (now - shot.t0 - FLY) / 1000 : -1, jolt = age >= 0 && age < .5 && !reduce ? 4 * Math.exp(-9 * age) * Math.cos(age * 55) : 0;
+      $('vTarget').setAttribute('transform', `translate(${v.tx} ${v.ty + jolt})`);
+      $('vWall').setAttribute('transform', `translate(${-(((v.pan % 200) + 200) % 200)} 0)`);
+      $('vAim').setAttribute('transform', `translate(${CX} ${v.aim})`);
+      const s = 48 * Math.tanh(v.pan / 230); $('vPlate').setAttribute('transform', `translate(${.868 * s} ${-.497 * s})`);
+      RIG.pose(Math.max(.4, Math.min(9.6, 9.6 - (v.aim - 90) * .0235)), 'bHead', 'bStrut', 'bFoot');
+      $('vArrows').innerHTML = shot ? arrow(now) : '';
+      const ex = v.tx - CX, ey = v.aim - v.ty, seen = step !== 'wait';
+      let m = '';
+      if (seen) {
+        const k = reduce ? 1 : Math.min(1, (now - found) / 350), rr = 134 + 60 * (1 - k);
+        m += `<g opacity="${k}"><circle class="vo" cx="${v.tx}" cy="${v.ty}" r="${rr}"/><circle class="vd" cx="${v.tx}" cy="${v.ty}" r="${rr}"/></g>`;
+        if (Math.abs(ex) > 3 || Math.abs(ey) > 3) {
+          const l = `M${CX} ${v.aim}H${v.tx}V${v.ty}`;
+          m += `<g opacity="${k}"><path class="vxo" d="${l}"/><path class="vx" d="${l}"/></g>`;
+        }
+      }
+      $('vMarks').innerHTML = m;
+      feed.classList.toggle('is-lock', step === 'lock' || step === 'hit');
+      $('figX').classList.toggle('is-on', step !== 'y'); $('figY').classList.toggle('is-on', step !== 'x');
+      const T = { wait: ['hedef aranıyor', 'looking for target'], seen: ['merkez bulundu', 'centre found'], x: ['yatay hizalama', 'aligning sideways'], y: ['dikey hizalama', 'aligning height'], lock: ['hizalandı', 'aligned'], hit: ['atış yapıldı', 'arrow shot'] };
+      $('vState').textContent = T[step][+en];
+      const f = n => { n = Math.round(n * MM); return (n < 0 ? '−' : n > 0 ? '+' : '') + Math.abs(n); };
+      $('vErr').textContent = seen ? (step === 'hit' ? `${en ? 'miss' : 'sapma'} ${Math.round(Math.hypot(shot.ox, shot.oy) * MM)} mm` : `x ${f(ex)} · y ${f(ey)} mm`) : '';
     }
-    function fire(x, y) {
-      shots = shots.concat({ x, y, t0: performance.now(), roll: Math.random() * 6 }).slice(-KEEP);
-      if (!raf) raf = requestAnimationFrame(frame);
+    function frame(now) {
+      tweens = tweens.filter(w => {
+        const u = Math.min(1, Math.max(0, (now - w.t0) / w.ms));
+        Object.keys(w.to).forEach(k => { v[k] = w.from[k] + (w.to[k] - w.from[k]) * ease(u); });
+        return u < 1;
+      });
+      draw(now);
+      raf = tweens.length || (shot && now - shot.t0 < FLY + 1000) || now - found < 400 ? requestAnimationFrame(frame) : 0;
     }
-    const box = (s, at) => {
-      const n = see(s.x - C[0] + 40, s.y - C[1] + 33, DIST - LEN), x = Math.min(s.x, n[0]) - 17, y = Math.min(s.y, n[1]) - 17;
-      return `<g class="hit" style="--at:${at}s"><rect class="bx4" x="${x}" y="${y}" width="${Math.abs(n[0] - s.x) + 34}" height="${Math.abs(n[1] - s.y) + 34}" rx="5"/><circle class="tp" cx="${s.x}" cy="${s.y}" r="7"/></g>`;
-    };
-    const boxes = atOf => { $('vBoxes').innerHTML = shots.map(s => box(s, atOf(s))).join(''); };
-    function report(at) {
-      const en = document.documentElement.lang === 'en', n = shots.length, g = fixed ? shots.slice(-1) : shots;
-      const mx = g.reduce((q, s) => q + s.x, 0) / g.length - C[0], my = C[1] - g.reduce((q, s) => q + s.y, 0) / g.length;
-      const f = v => (Math.round(v * MM) < 0 ? '−' : '+') + Math.abs(Math.round(v * MM));
-      const put = (id, t, d) => { $(id).innerHTML = `<tspan class="late" style="--at:${d}s">${t}</tspan>`; };
-      put('vCount', en ? `${n} arrow${n > 1 ? 's' : ''} found` : `${n} ok bulundu`, at);
-      put('vMiss', fixed ? (en ? 'after correction' : 'düzeltme sonrası') : (en ? 'miss from centre' : 'merkezden sapma'), at + .2);
-      put('vMiss2', `x ${f(mx)} · y ${f(my)} mm`, at + .2);
-      const p = `M${C}L${C[0] + mx} ${C[1] - my}`;
-      $('vErr').innerHTML = fixed ? '' : `<g class="late" style="--at:${at + .2}s"><path class="eo" d="${p}"/><path class="er" d="${p}"/><circle class="gc" cx="${C[0] + mx}" cy="${C[1] - my}" r="9"/></g>`;
+    const set = s => { step = s; run(); };
+    // Merkez bulunduktan sonraki sıra
+    function align(at) {
+      later(() => { found = performance.now(); set('seen'); }, at);
+      later(() => { set('x'); tween({ tx: CX, pan: v.pan + v.tx - CX }, 1200); }, at + 900);
+      later(() => { set('y'); tween({ aim: v.ty }, 1200); }, at + 2300);
+      later(() => set('lock'), at + 3650);
+      later(() => { shot = { ox: 5, oy: -3, t0: performance.now() }; run(); }, at + 4350);
+      later(() => set('hit'), at + 4350 + FLY);
     }
-    const blank = () => { $('vBoxes').innerHTML = $('vErr').innerHTML = $('vCount').innerHTML = $('vMiss').innerHTML = $('vMiss2').innerHTML = ''; feed.classList.remove('is-scan'); };
-
-    // Gösteri: üç atış → tarama → sapma → düzeltilmiş atış
+    function finish() { v.pan += v.tx - CX; v.tx = CX; v.aim = v.ty; shot = { ox: 5, oy: -3, t0: -1e4 }; set('hit'); }
     function scan() {
-      clear(); shots = []; fixed = false; blank(); $('vArrows').innerHTML = '';
-      const side = Math.random() < .5 ? -1 : 1, gx = C[0] + side * (92 + Math.random() * 25), gy = C[1] - 20 + Math.random() * 70, r0 = Math.random() * 6.28;
-      const group = [0, 1, 2].map(k => [gx + Math.cos(r0 + k * 2.09) * 52, gy + Math.sin(r0 + k * 2.09) * 52].map(Math.round));
-      const look = () => { boxes(s => ((s.y - 60) / 560 * 1.1).toFixed(2)); feed.style.setProperty('--sd', '0s'); feed.classList.add('is-scan'); report(1.15); };
-      if (reduce) { group.forEach(h => fire(...h)); look(); return; }
-      group.forEach((h, k) => later(() => fire(...h), 1450 + k * 480));
-      later(look, 3300);
-      later(() => fire(C[0] + 6, C[1] - 5), 5500);
-      later(() => { fixed = true; boxes(s => s === shots[shots.length - 1] ? 0 : -1); report(.1); }, 5500 + FLY + 260);
+      clear(); shot = null; Object.assign(v, { tx: 590, ty: 215, aim: 395, pan: -190 });
+      if (reduce) { finish(); return; }
+      set('wait'); align(1500);
     }
     feed.addEventListener('click', e => {
       const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(feed.getScreenCTM().inverse());
-      if (Math.hypot(p.x - C[0], p.y - C[1]) > 245) return;
-      stop(); clear(); fixed = false; blank();
-      fire(Math.round(p.x), Math.round(p.y));
-      later(() => { boxes(s => s === shots[shots.length - 1] ? 0 : -1); report(.15); }, reduce ? 0 : FLY + 260);
+      stop(); clear(); shot = null; set('wait');
+      const to = { tx: Math.max(130, Math.min(670, p.x)), ty: Math.max(130, Math.min(420, p.y)) };
+      if (reduce) { Object.assign(v, to); finish(); return; }
+      tween(to, 450); align(600);
     });
-    new MutationObserver(() => { if ($('vCount').innerHTML) report(-1); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    new MutationObserver(run).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    draw(0);
     return { scan, clear };
   })();
 

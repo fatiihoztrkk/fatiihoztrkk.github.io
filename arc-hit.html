@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=13">
-  <link rel="stylesheet" href="arc-hit.css?v=5">
-  <link rel="stylesheet" href="theme.css?v=10">
+  <link rel="stylesheet" href="arc-hit.css?v=7">
+  <link rel="stylesheet" href="theme.css?v=11">
   <script>
     document.documentElement.classList.add('js');
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
@@ -189,6 +189,79 @@
           <p class="section__lead" data-i18n="ah.me.lead">Yayın 34 lbf’e (≈151 N) varan çekme kuvvetini ve atış anındaki dinamik yükleri esnemeden taşıyan, aynı zamanda nişan açısını mikron seviyesinde ayarlayabilen modüler bir yapı.</p>
         </header>
 
+        <!-- Robot turu: modeldeki noktaya tıkla, yaklaş, gerçek parçayı gör (tour.js) -->
+        <div class="xb rt" id="tur">
+          <div class="xb__bar">
+            <div><h3 data-i18n="rt.h">Robotu keşfet</h3><p data-i18n="rt.hint">Bir noktaya tıkla, oraya yaklaş ve gerçek parçayı gör.</p></div>
+            <button type="button" class="xb__back" id="rtBack" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4L6 10l6 6"/></svg><span data-i18n="rt.all">Tüm robot</span></button>
+          </div>
+          <div class="xb__stage">
+            <div class="xb__w" id="rtWorld"><img src="assets/arc-hit/render-angle.webp" width="1080" height="1080" loading="lazy" alt="ARC-HIT robotunun 3B modeli" data-i18n-attr="alt:ah.r.3"><button type="button" class="xb__s" data-id="bow" data-z="2.7" style="left:235px;top:300px"><i>1</i><span data-i18n="rt.bow">Yay bağlantısı ve mafsal</span></button><button type="button" class="xb__s" data-id="cam" data-z="3.4" style="left:233px;top:414px"><i>2</i><span data-i18n="rt.cam">Kamera</span></button><button type="button" class="xb__s" data-id="col" data-z="2.3" style="left:282px;top:520px"><i>3</i><span data-i18n="rt.col">Ana kolon</span></button><button type="button" class="xb__s" data-id="draw" data-z="2.3" style="left:395px;top:395px"><i>4</i><span data-i18n="rt.draw">Çekme ekseni</span></button><button type="button" class="xb__s" data-id="rel" data-z="3.2" style="left:478px;top:468px"><i>5</i><span data-i18n="rt.rel">Bırakıcı ve yük hücresi</span></button><button type="button" class="xb__s" data-id="mot" data-z="2.5" style="left:640px;top:560px"><i>6</i><span data-i18n="rt.mot">Çekme motoru</span></button><button type="button" class="xb__s" data-id="lift" data-z="2.1" style="left:430px;top:640px"><i>7</i><span data-i18n="rt.lift">Açı ekseni</span></button><button type="button" class="xb__s" data-id="pan" data-z="2.9" style="left:432px;top:928px"><i>8</i><span data-i18n="rt.pan">Yatay hizalama</span></button><button type="button" class="xb__s" data-id="cha" data-z="2.2" style="left:235px;top:828px"><i>9</i><span data-i18n="rt.cha">Alt şasi</span></button><button type="button" class="xb__s" data-id="safe" data-z="3" style="left:541px;top:752px"><i>10</i><span data-i18n="rt.safe">Işık kulesi ve acil stop</span></button><button type="button" class="xb__s" data-id="elec" data-z="2.6" style="left:690px;top:950px"><i>11</i><span data-i18n="rt.elec">Elektronik tepsisi</span></button></div>
+            <div class="rt__pic" id="rtPic" aria-hidden="true"><img id="rtImg" alt=""><span class="rt__tag"><span data-i18n="rt.p">Gerçek</span><span data-i18n="rt.m">3B model</span></span></div>
+            <div class="rt__th" id="rtThumbs"></div>
+            <ol class="rt__list" id="rtList"><li><button type="button" data-pick="bow"><i>1</i><span data-i18n="rt.bow">Yay bağlantısı ve mafsal</span></button></li><li><button type="button" data-pick="cam"><i>2</i><span data-i18n="rt.cam">Kamera</span></button></li><li><button type="button" data-pick="col"><i>3</i><span data-i18n="rt.col">Ana kolon</span></button></li><li><button type="button" data-pick="draw"><i>4</i><span data-i18n="rt.draw">Çekme ekseni</span></button></li><li><button type="button" data-pick="rel"><i>5</i><span data-i18n="rt.rel">Bırakıcı ve yük hücresi</span></button></li><li><button type="button" data-pick="mot"><i>6</i><span data-i18n="rt.mot">Çekme motoru</span></button></li><li><button type="button" data-pick="lift"><i>7</i><span data-i18n="rt.lift">Açı ekseni</span></button></li><li><button type="button" data-pick="pan"><i>8</i><span data-i18n="rt.pan">Yatay hizalama</span></button></li><li><button type="button" data-pick="cha"><i>9</i><span data-i18n="rt.cha">Alt şasi</span></button></li><li><button type="button" data-pick="safe"><i>10</i><span data-i18n="rt.safe">Işık kulesi ve acil stop</span></button></li><li><button type="button" data-pick="elec"><i>11</i><span data-i18n="rt.elec">Elektronik tepsisi</span></button></li></ol>
+            <div class="xb__b" id="rtBubble" role="region" aria-live="polite" hidden>
+              <button type="button" class="xb__x" id="rtClose" aria-label="Kapat" data-i18n-attr="aria-label:xb.close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+              <article class="xb__a" data-for="bow" data-pics="proto-pivot:40,62 render-head build-08-bow:42,45" hidden>
+                <h4 data-i18n="rt.bow">Yay bağlantısı ve mafsal</h4>
+                <p data-i18n="rt.bow.d">Yay gövdesinden buraya bağlanır. Üst kol bu mafsalın etrafında döner; yay da kolla birlikte açılandığı için <b>atış hattı her açıda aynı kalır</b>.</p>
+                <ul><li data-i18n="rt.bow.c0">Klasik yay</li><li data-i18n="rt.bow.c1">Dönme merkezi</li></ul>
+              </article>
+              <article class="xb__a" data-for="cam" data-pics="proto-camera:25,68 proto-aim:50,45" hidden>
+                <h4 data-i18n="rt.cam">Kamera</h4>
+                <p data-i18n="rt.cam.d">Kolona sabit durur ve 18 metredeki hedefi izler. Hedefin merkezini bulur, görüntünün ortasıyla arasındaki farkı ölçer. Robot bu farka göre <b>kendini hedefin merkezine hizalar</b>.</p>
+                <ul><li>Raspberry Pi HQ</li><li>12 MP</li><li data-i18n="rt.cam.c2">Zoom objektif</li></ul>
+              </article>
+              <article class="xb__a" data-for="col" data-pics="tour-column:50,40 proto-cutout" hidden>
+                <h4 data-i18n="rt.col">Ana kolon</h4>
+                <p data-i18n="rt.col.d">Yayı ve üst kolu taşır, atış anındaki yükü şasiye aktarır. <b>30×90 mm</b> sigma profiller özel bağlantı parçalarıyla tek bir gövde gibi sıkılır, böylece kolon esnemez.</p>
+                <ul><li data-i18n="rt.col.c0">Alüminyum 6063-T5</li><li>30×90 mm</li></ul>
+              </article>
+              <article class="xb__a" data-for="draw" data-pics="build-09-release:50,50 render-axis" hidden>
+                <h4 data-i18n="rt.draw">Çekme ekseni</h4>
+                <p data-i18n="rt.draw.d">Yayı geren eksen. Bilyalı vida döndükçe araba raylar üzerinde geri gider ve kirişi <b>her atışta aynı noktaya</b> çeker. İnsan kolunun yarattığı fark ortadan kalkar.</p>
+                <ul><li>FSU 1605</li><li data-i18n="rt.draw.c1">5 mm hatve</li><li data-i18n="rt.draw.c2">Lineer ray</li></ul>
+              </article>
+              <article class="xb__a" data-for="rel" data-pics="build-10-trigger:45,45 build-09-release:55,45" hidden>
+                <h4 data-i18n="rt.rel">Bırakıcı ve yük hücresi</h4>
+                <p data-i18n="rt.rel.d">Kirişi mekanik bir bırakıcı tutar, servo tetiği düşürünce ok temiz bir şekilde çıkar. Hemen arkasındaki yük hücresi çekme kuvvetini ölçer; <b>34 lbf</b> aşılırsa sistem durur.</p>
+                <ul><li data-i18n="rt.rel.c0">S tipi yük hücresi</li><li data-i18n="rt.rel.c1">Servo tetik</li></ul>
+              </article>
+              <article class="xb__a" data-for="mot" data-pics="tour-motor:80,50 render-axis" hidden>
+                <h4 data-i18n="rt.mot">Çekme motoru</h4>
+                <p data-i18n="rt.mot.d">Kapağın altındaki step motor bilyalı vidayı bir kaplin üzerinden döndürür. Motorun torku gerekenin yaklaşık <b>9 katı</b>, bu yüzden yay tam gergin beklerken adım kaçırmaz.</p>
+                <ul><li>NEMA 23</li><li data-i18n="rt.mot.c1">1,2 Nm</li></ul>
+              </article>
+              <article class="xb__a" data-for="lift" data-pics="tour-arm:35,60 tour-lift:30,50 render-back" hidden>
+                <h4 data-i18n="rt.lift">Açı ekseni</h4>
+                <p data-i18n="rt.lift.d">Alttaki taşıyıcı ray üzerinde ileri geri gider. Taşıyıcıya bağlı destek kolu yatar ya da dikleşir, üst kol da buna göre açılanır. Böylece <b>doğrusal hareket yükseliş açısına</b> dönüşür.</p>
+                <ul><li data-i18n="rt.lift.c0">Bilyalı vida</li><li data-i18n="rt.lift.c1">Kaldıraç prensibi</li></ul>
+              </article>
+              <article class="xb__a" data-for="pan" data-pics="build-05-carriage:70,45 build-03-screw:50,62 render-top" hidden>
+                <h4 data-i18n="rt.pan">Yatay hizalama</h4>
+                <p data-i18n="rt.pan.d">Üst tablanın altında birbirine paralel iki lineer modül var. Tabla; kolon, kol ve yayla birlikte bu modüllerin üzerinde <b>yana kayar</b> ve robot hedefin merkezine hizalanır.</p>
+                <ul><li data-i18n="rt.pan.c0">2 lineer modül</li><li>NEMA 23</li></ul>
+              </article>
+              <article class="xb__a" data-for="cha" data-pics="build-04-axes:50,55 render-chassis build-02-joint:45,55" hidden>
+                <h4 data-i18n="rt.cha">Alt şasi</h4>
+                <p data-i18n="rt.cha.d">Her şeyin oturduğu iskelet. <b>20×40 mm</b> sigma profiller kaynak yapılmadan, köşe bağlantılarıyla birleşir. Üstündeki 3 mm paslanmaz tabla yaklaşık 35 kg taşır, lastik ayaklar atış sarsıntısını sönümler.</p>
+                <ul><li data-i18n="rt.cha.c0">Alüminyum 6063-T5</li><li data-i18n="rt.cha.c1">Paslanmaz tabla</li></ul>
+              </article>
+              <article class="xb__a" data-for="safe" data-pics="tour-light:50,50 render-base" hidden>
+                <h4 data-i18n="rt.safe">Işık kulesi ve acil stop</h4>
+                <p data-i18n="rt.safe.d">Işık kulesi robotun durumunu uzaktan gösterir, içindeki sesli uyarı da çevredekilere haber verir. Kırmızı butona basınca <b>bütün hareket durur</b>.</p>
+                <ul><li>24 V</li><li data-i18n="rt.safe.c1">Sesli uyarı</li><li data-i18n="rt.safe.c2">Acil stop</li></ul>
+              </article>
+              <article class="xb__a" data-for="elec" data-pics="elec-tray:50,55 elec-tray-render build-06-tray:50,85" hidden>
+                <h4 data-i18n="rt.elec">Elektronik tepsisi</h4>
+                <p data-i18n="rt.elec.d">Güç kaynağı, motor sürücüleri, röle ve <b>kendi tasarladığım kontrol kartı</b> tek tepside toplanır. Tepsi şasinin arkasına bir bütün olarak takılır.</p>
+                <a class="xb__sch" href="#kart" data-i18n="rt.in">Elektroniğin içine gir</a>
+              </article>
+              <div class="xb__nav"><button type="button" id="rtPrev" aria-label="Önceki" data-i18n-attr="aria-label:ah.prev"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4L6 10l6 6"/></svg></button><span id="rtNum"></span><button type="button" id="rtNext" aria-label="Sonraki" data-i18n-attr="aria-label:ah.next"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div>
+            </div>
+          </div>
+        </div>
+
         <div class="split split--wide">
           <figure class="shot reveal">
             <img src="assets/arc-hit/sketch-t.webp" srcset="assets/arc-hit/sketch-t.webp 760w, assets/arc-hit/sketch.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="570" loading="lazy" alt="Beyaz tahtadaki ilk konsept çizimi" data-i18n-attr="alt:ah.me.sketch"
@@ -269,7 +342,7 @@
           <figure class="g reveal"><img src="assets/arc-hit/render-back-t.webp" srcset="assets/arc-hit/render-back-t.webp 760w, assets/arc-hit/render-back.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="760" loading="lazy" alt="Arka görünüm" data-i18n-attr="alt:ah.r.2" data-lb="renders" data-full="assets/arc-hit/render-back.webp" data-cap-key="ah.r.2"><figcaption data-i18n="ah.r.2">Arka görünüm ve kaldıraç kolu</figcaption></figure>
           <figure class="g reveal"><img src="assets/arc-hit/render-angle-t.webp" srcset="assets/arc-hit/render-angle-t.webp 760w, assets/arc-hit/render-angle.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="760" loading="lazy" alt="Yükseltilmiş nişan konumu" data-i18n-attr="alt:ah.r.3" data-lb="renders" data-full="assets/arc-hit/render-angle.webp" data-cap-key="ah.r.3"><figcaption data-i18n="ah.r.3">Yükseltilmiş nişan konumu</figcaption></figure>
           <figure class="g reveal"><img src="assets/arc-hit/render-side-t.webp" srcset="assets/arc-hit/render-side-t.webp 760w, assets/arc-hit/render-side.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="608" loading="lazy" alt="Yan görünüm" data-i18n-attr="alt:ah.r.4" data-lb="renders" data-full="assets/arc-hit/render-side.webp" data-cap-key="ah.r.4"><figcaption data-i18n="ah.r.4">Yan görünüm: atış hattı</figcaption></figure>
-          <figure class="g reveal"><img src="assets/arc-hit/render-axis-t.webp" srcset="assets/arc-hit/render-axis-t.webp 760w, assets/arc-hit/render-axis.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="428" loading="lazy" alt="Üst eksen ve kamera kutusu" data-i18n-attr="alt:ah.r.5" data-lb="renders" data-full="assets/arc-hit/render-axis.webp" data-cap-key="ah.r.5"><figcaption data-i18n="ah.r.5">Üst eksen, bırakıcı ve kamera kutusu</figcaption></figure>
+          <figure class="g reveal"><img src="assets/arc-hit/render-axis-t.webp" srcset="assets/arc-hit/render-axis-t.webp 760w, assets/arc-hit/render-axis.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="428" loading="lazy" alt="Üst eksen ve motor kutusu" data-i18n-attr="alt:ah.r.5" data-lb="renders" data-full="assets/arc-hit/render-axis.webp" data-cap-key="ah.r.5"><figcaption data-i18n="ah.r.5">Üst eksen, bırakıcı ve motor kutusu</figcaption></figure>
           <figure class="g reveal"><img src="assets/arc-hit/render-top-t.webp" srcset="assets/arc-hit/render-top-t.webp 760w, assets/arc-hit/render-top.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="760" height="428" loading="lazy" alt="Üstten görünüm" data-i18n-attr="alt:ah.r.6" data-lb="renders" data-full="assets/arc-hit/render-top.webp" data-cap-key="ah.r.6"><figcaption data-i18n="ah.r.6">Üstten görünüm: iki lineer modül</figcaption></figure>
         </div>
 
@@ -304,7 +377,7 @@
       <div class="wrap">
         <header class="section__head">
           <span class="section__num" data-i18n="ah.nav.elec">Elektronik</span>
-          <h2 data-i18n="ah.e.h">Ekibimizin tasarladığı kontrol kartı</h2>
+          <h2 data-i18n="ah.e.h">Kendi tasarladığım kontrol kartı</h2>
           <p class="section__lead" data-i18n="ah.e.lead">Üst seviye görüntü işleme ile gerçek zamanlı hareket kontrolünü birbirinden ayıran iki katmanlı mimari. Motor gürültüsü, sensör ve mantık hatlarından ayrı güç hatlarıyla yalıtıldı.</p>
         </header>
 
@@ -389,8 +462,8 @@
               </article>
               <article class="xb__a" data-for="rly" hidden>
                 <h4 data-i18n="xb.rly">Röle modülü</h4>
-                <p data-i18n="xb.rly.d">Küçük bir mantık sinyaliyle daha yüksek gerilimli yükleri açıp kapatır. Kontrol tarafı ile yük tarafı birbirinden ayrı kalır.</p>
-                <ul><li data-i18n="xb.rly.c0">4 kanal</li></ul>
+                <p data-i18n="xb.rly.d">Robotun üzerindeki ışık kulesini sürer. Kontrol kartının küçük sinyali röleyi çeker, röle de kulenin 24 V’luk ışıklarını açıp kapatır. Böylece robotun durumu uzaktan görülür.</p>
+                <ul><li data-i18n="xb.rly.c0">4 kanal</li><li data-i18n="xb.rly.c1">Işık kulesi</li></ul>
               </article>
               <article class="xb__a" data-for="mcu" hidden>
                 <h4 data-i18n="xb.mcu">Mikrodenetleyici</h4>
@@ -747,11 +820,12 @@
     <span class="lb__count" id="lbCount"></span>
   </div>
 
-  <script src="arc-hit.i18n.js?v=8"></script>
-  <script src="i18n.js?v=27"></script>
+  <script src="arc-hit.i18n.js?v=9"></script>
+  <script src="i18n.js?v=28"></script>
   <script src="main.js?v=10"></script>
   <script src="range.js?v=3"></script>
   <script src="arc-hit.js?v=1"></script>
   <script src="board.js?v=1"></script>
+  <script src="tour.js?v=1"></script>
 </body>
 </html>

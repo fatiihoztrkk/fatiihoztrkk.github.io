@@ -103,7 +103,6 @@ h3 { font-weight: 700; letter-spacing: -.012em; }
 .is-ready .cam { transition: transform calc(var(--t) * 1.15) var(--e); }
 .cam { transform-origin: 0 0; }
 .sys[data-s="2"] .cam { transform: translate(-440px, -432px) scale(1.45); }
-.sys[data-s="4"] .cam { transform: translate(330px, 540px) scale(.5); }
 /* Elektronik: kart tepsiden çıkıp öne gelir */
 .sys__o2 .g { stroke: var(--f-gold); stroke-width: 3; stroke-dasharray: 1; opacity: .8; }
 .brd { transform-origin: 0 0; } .brd .tr { fill: #2c2c2c; stroke: #555; stroke-width: 3; } .brd .pt { transform-box: fill-box; transform-origin: 50% 50%; }
@@ -134,21 +133,20 @@ h3 { font-weight: 700; letter-spacing: -.012em; }
 #sysAngle::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; border: 4px solid #fff; background: var(--f-gold); }
 #sysAngle::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 4px solid #fff; background: var(--f-gold); }
 /* Yapay zekâ ve görü: kamera görüntüsü öne gelir, oklar bulunur */
-.cone { fill: none; stroke: var(--f-gold); stroke-width: 3; opacity: .8; }
-.feed { transform-origin: 455px 688px; cursor: crosshair; }
-.feed .b { fill: none; stroke: #fff; stroke-width: 7; } .feed .n { stroke: #35d14a; stroke-width: 5; opacity: 0; }
+.feed { transform-origin: 400px 300px; cursor: crosshair; }
+.feed .fb { fill: #3a3d40; } .feed .fl { fill: #2a2c2e; } .feed .wl path { fill: none; stroke: #55595d; stroke-width: 3; } .feed .leg { fill: none; stroke: #b98a52; stroke-width: 10; stroke-linecap: round; }
+#vAim path, #vAim circle { fill: none; } .ao { stroke: #000; stroke-width: 11; opacity: .55; } .ai { stroke: #fff; stroke-width: 5; } .is-lock .ai { stroke: #35d14a; }
+.vd { fill: none; stroke: #35d14a; stroke-width: 5; } .vo { fill: none; stroke: #0b2a10; stroke-width: 10; } .vx { fill: none; stroke: var(--f-gold); stroke-width: 6; } .vxo { fill: none; stroke: #161616; stroke-width: 12; }
+.fig { opacity: .38; transition: opacity .35s; } .fig.is-on { opacity: 1; } .fig .ar { fill: none; stroke: var(--f-gold); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.feed .b { fill: none; stroke: #fff; stroke-width: 7; }
 .feed .sh { stroke: #000; opacity: .32; stroke-linecap: round; } .feed .ae { stroke: #fff; stroke-linecap: round; } .feed .as { stroke: #1b1b1b; stroke-linecap: round; }
 .feed .v { fill: #fff; stroke: #1b1b1b; stroke-width: 1.2; stroke-linejoin: round; } .feed .v2 { fill: #ff7a1a; } .feed .nk { fill: #ff7a1a; stroke: #1b1b1b; stroke-width: 1.2; }
 .feed .rg { fill: none; stroke: #fff; } .feed .tl { stroke: #fff; stroke-linecap: round; opacity: .28; }
 .feed .bx4 { fill: none; stroke: #35d14a; stroke-width: 4.5; } .feed .tp { fill: #35d14a; stroke: #0b2a10; stroke-width: 2; }
-.feed .er { stroke: #fff; stroke-width: 5; fill: none; } .feed .eo { stroke: #161616; stroke-width: 10; fill: none; } .feed .gc { fill: #fff; stroke: #161616; stroke-width: 4; }
 .sys[data-s="4"] .feed { animation: sy-feed .9s .55s cubic-bezier(.3, 0, .15, 1) both; }
-.sys[data-s="4"] .cone { animation: sy-in .4s .9s both; }
-.sys[data-s="4"] .feed.is-scan .n { animation: sy-scan 1.2s var(--sd, 0s) linear; }
 .feed .hit { transform-box: fill-box; transform-origin: center; animation: sy-lock .35s var(--at, 0s) cubic-bezier(.2, .9, .3, 1) both; }
 .feed .late, .lbl--v .late { animation: sy-in .4s var(--at, 0s) both; }
-@keyframes sy-feed { from { transform: scale(.04); opacity: 0; } 25% { opacity: 1; } }
-@keyframes sy-scan { from { transform: none; opacity: 1; } 96% { opacity: 1; } to { transform: translateY(556px); opacity: 0; } }
+@keyframes sy-feed { from { transform: scale(.7); opacity: 0; } }
 .sys__o5 { fill: #35d14a; transform-box: fill-box; transform-origin: center; opacity: 0; }
 .sys[data-s="5"] .sys__o5 { animation: sy-lamp 1.5s ease-out 3 .75s; }
 @keyframes sy-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -179,7 +177,7 @@ h3 { font-weight: 700; letter-spacing: -.012em; }
 .is-auto li:has(> [aria-expanded="true"])::before { animation: sy-bar 4s linear both; }
 .is-auto li:nth-child(2):has(> [aria-expanded="true"])::before { animation-duration: 5.4s; }
 .is-auto li:nth-child(3):has(> [aria-expanded="true"])::before { animation-duration: 6.4s; }
-.is-auto li:nth-child(4):has(> [aria-expanded="true"])::before { animation-duration: 8s; }
+.is-auto li:nth-child(4):has(> [aria-expanded="true"])::before { animation-duration: 9s; }
 @keyframes sy-bar { to { transform: none; } }
 
 /* ARC-HIT sayfasındaki atış turu */
