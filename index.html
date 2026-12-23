@@ -14,8 +14,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="theme.css?v=1">
   <script>
     document.documentElement.classList.add('js');
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
@@ -39,7 +40,7 @@
   }
   </script>
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
   <div class="progress" id="progress" aria-hidden="true"></div>
 
@@ -66,9 +67,9 @@
       </a>
       <nav class="nav__links" id="navLinks" data-i18n-attr="aria-label:nav.menu" aria-label="Ana menü">
         <a href="#hakkimda" data-i18n="nav.about">Hakkımda</a>
+        <a href="#projeler" data-i18n="nav.projects">Projeler</a>
         <a href="#yetkinlikler" data-i18n="nav.skills">Yetkinlikler</a>
         <a href="#deneyim" data-i18n="nav.exp">Deneyim</a>
-        <a href="#projeler" data-i18n="nav.projects">Projeler</a>
         <a href="#yayinlar" data-i18n="nav.pubs">Yayınlar</a>
         <a href="#iletisim" data-i18n="nav.contact">İletişim</a>
       </nav>
@@ -89,58 +90,40 @@
   <main id="main">
     <!-- ================= HERO ================= -->
     <section class="hero">
-      <div class="hero__grid" aria-hidden="true"></div>
-      <div class="wrap hero__inner">
-        <div class="hero__copy">
-          <p class="eyebrow"><span data-i18n="hero.eyebrow">Yıldız Teknik Üniversitesi Mekatronik · Yüksek Lisans devam ediyor</span></p>
-          <h1 data-i18n="hero.title">Sistem mimarisini kurgulayan ve onu <span class="accent">çalışır donanıma</span> dönüştüren mekatronik mühendisi.</h1>
-          <p class="lead" data-i18n="hero.lead">Mekanik, elektronik, gömülü yazılım ve yapay zekâ katmanlarını tek bir sistemde birleştiriyorum. TÜBİTAK destekli robotik bir test platformunun mimarisini tasarlayıp mekanikten yazılıma kadar tüm katmanlarını geliştirdim.</p>
-          <div class="hero__cta">
-            <a href="#projeler" class="btn btn--primary"><span data-i18n="hero.cta">Projeleri incele</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a href="assets/Fatih_Ozturk_CV_tr.pdf" data-cv class="btn btn--ghost" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-              <span data-i18n="hero.cv">CV'yi indir</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Kapalı çevrim sistem diyagramı -->
-        <figure class="hero__diagram" data-i18n-attr="aria-label:dia.aria" aria-label="Kapalı çevrim mekatronik sistem diyagramı: kamera, görüntü işleme, kontrolcü, sürücü ve aktüatör">
-          <svg viewBox="0 0 420 340" role="img">
-            <defs>
-              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M0 0L10 5L0 10z" class="d-arrow"/>
-              </marker>
-            </defs>
-            <!-- katman etiketleri -->
-            <text x="20" y="28" class="d-layer" data-i18n="dia.l1">AI / GÖRÜ</text>
-            <text x="20" y="148" class="d-layer" data-i18n="dia.l2">GÖMÜLÜ</text>
-            <text x="20" y="268" class="d-layer" data-i18n="dia.l3">MEKANİK</text>
-            <line x1="20" y1="110" x2="400" y2="110" class="d-sep"/>
-            <line x1="20" y1="230" x2="400" y2="230" class="d-sep"/>
-
-            <!-- bloklar -->
-            <g class="d-block"><rect x="40" y="44" width="120" height="48" rx="8"/><text x="100" y="66" data-i18n="dia.cam">Kamera</text><text x="100" y="82" class="d-sub" data-i18n="dia.cam2">3× senkron</text></g>
-            <g class="d-block d-block--accent"><rect x="250" y="44" width="130" height="48" rx="8"/><text x="315" y="66" data-i18n="dia.vis">Görüntü İşleme</text><text x="315" y="82" class="d-sub" data-i18n="dia.vis2">Hata vektörü</text></g>
-            <g class="d-block d-block--accent"><rect x="250" y="164" width="130" height="48" rx="8"/><text x="315" y="186" data-i18n="dia.ctl">Kontrolcü</text><text x="315" y="202" class="d-sub">STM32 · PID</text></g>
-            <g class="d-block"><rect x="40" y="164" width="120" height="48" rx="8"/><text x="100" y="186" data-i18n="dia.drv">Sürücü</text><text x="100" y="202" class="d-sub" data-i18n="dia.drv2">İzole güç</text></g>
-            <g class="d-block"><rect x="40" y="284" width="120" height="44" rx="8"/><text x="100" y="304" data-i18n="dia.act">Aktüatör</text><text x="100" y="319" class="d-sub" data-i18n="dia.act2">Nişan ekseni</text></g>
-            <g class="d-block"><rect x="250" y="284" width="130" height="44" rx="8"/><text x="315" y="304" data-i18n="dia.mech">Mekanizma</text><text x="315" y="319" class="d-sub" data-i18n="dia.mech2">Çekme · bırakma</text></g>
-
-            <!-- akış -->
-            <path d="M160 68 H246" class="d-flow" marker-end="url(#arr)"/>
-            <path d="M315 92 V160" class="d-flow" marker-end="url(#arr)"/>
-            <path d="M250 188 H164" class="d-flow" marker-end="url(#arr)"/>
-            <path d="M100 212 V280" class="d-flow" marker-end="url(#arr)"/>
-            <path d="M160 306 H246" class="d-flow" marker-end="url(#arr)"/>
-            <!-- geri besleme -->
-            <path d="M380 306 H404 V20 H100 V40" class="d-feedback" marker-end="url(#arr)"/>
-            <text x="389" y="170" class="d-fb-label" transform="rotate(90 389 170)" data-i18n="dia.fb">Görsel geri besleme</text>
+      <div class="range">
+        <div class="range__stage" id="range" aria-hidden="true">
+          <svg class="range__face" viewBox="0 0 1000 1000">
+            <circle class="r-w" cx="500" cy="500" r="500"/><circle class="r-l" cx="500" cy="500" r="450"/><circle class="r-k" cx="500" cy="500" r="400"/><circle class="r-l r-l--w" cx="500" cy="500" r="350"/><circle class="r-b" cx="500" cy="500" r="300"/><circle class="r-l" cx="500" cy="500" r="250"/><circle class="r-r" cx="500" cy="500" r="200"/><circle class="r-l" cx="500" cy="500" r="150"/><circle class="r-g" cx="500" cy="500" r="100"/><circle class="r-l" cx="500" cy="500" r="50"/><circle class="r-l" cx="500" cy="500" r="25"/>
+            <g transform="translate(500 500)">
+              <circle class="grp" r="0"/><g id="arShadow"></g><g id="arrows"></g>
+              <g class="sight"><path class="o" d="M-46 0H-20M20 0H46M0-46V-20M0 20V46"/><circle r="32"/><circle r="32"/><path d="M-46 0H-20M20 0H46M0-46V-20M0 20V46"/></g>
+            </g>
           </svg>
-          <figcaption data-i18n="dia.cap">ARC-HIT · kapalı çevrim mimari</figcaption>
-        </figure>
+          <img class="range__bot" src="assets/arc-hit/render-angle.webp" width="1080" height="1080" alt="" fetchpriority="high">
+        </div>
+        <div class="wrap range__inner">
+          <div class="range__copy">
+            <p class="eyebrow"><span data-i18n="hero.eyebrow">Yıldız Teknik Üniversitesi Mekatronik · Yüksek Lisans devam ediyor</span></p>
+            <h1 data-i18n="hero.title">Sistem mimarisini kurgulayan ve onu <span class="accent">çalışır donanıma</span> dönüştüren mekatronik mühendisi.</h1>
+            <p class="lead" data-i18n="hero.lead">Mekanik, elektronik, gömülü yazılım ve yapay zekâ katmanlarını tek bir sistemde birleştiriyorum. TÜBİTAK destekli robotik bir test platformunun mimarisini tasarlayıp mekanikten yazılıma kadar tüm katmanlarını geliştirdim.</p>
+            <div class="hero__cta">
+              <a href="#projeler" class="btn btn--primary"><span data-i18n="hero.cta">Projeleri incele</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a href="assets/Fatih_Ozturk_CV_tr.pdf" data-cv class="btn btn--ghost" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+                <span data-i18n="hero.cv">CV'yi indir</span>
+              </a>
+            </div>
+            <div class="shots">
+              <div><span data-i18n="rg.last">Son atış</span><b id="shotScore">·</b></div>
+              <div><span data-i18n="rg.group">Grupman</span><b id="shotGroup">·</b></div>
+              <button type="button" id="shotSeries" data-i18n="rg.five">5 atış yap</button>
+              <p data-i18n="rg.note">Hedefe tıkla, ARC-HIT atsın. Simülasyondaki dağılım, testlerde ölçülen 42 mm grupman ortalamasına göre ayarlı.</p>
+            </div>
+          </div>
+
+        </div>
       </div>
 
       <div class="wrap">
@@ -192,151 +175,8 @@
       </div>
     </section>
 
-    <!-- ================= SKILLS ================= -->
-    <section class="section section--alt" id="yetkinlikler">
-      <div class="wrap">
-        <header class="section__head">
-          <span class="section__num" data-i18n="sk.num">Yetkinlikler</span>
-          <h2 data-i18n="sk.h">Bir mekatronik sistemin her katmanı</h2>
-          <p class="section__lead" data-i18n="sk.lead">Kavramdan çalışan prototipe: mekanik tasarım, elektronik, gömülü yazılım, robotik ve algı/karar katmanı.</p>
-        </header>
-        <div class="layers">
-          <article class="layer reveal">
-            <div class="layer__head">
-              <span class="layer__idx">L1</span>
-              <div class="layer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></div>
-            </div>
-            <h3 data-i18n="sk.1">Mekanik &amp; Üretim</h3>
-            <p data-i18n="sk.1p">Mekanizma tasarımı, hassas konumlandırma, prototip imalatı.</p>
-            <ul class="chips"><li>SolidWorks</li><li>Fusion 360</li><li>CNC / CAM</li><li data-i18n="sk.3d">3B baskı</li></ul>
-          </article>
-          <article class="layer reveal">
-            <div class="layer__head">
-              <span class="layer__idx">L2</span>
-              <div class="layer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div>
-            </div>
-            <h3 data-i18n="sk.2">Elektronik &amp; PCB</h3>
-            <p data-i18n="sk.2p">İzole güç hatları, motor sürme, gürültüye dayanıklı kart tasarımı.</p>
-            <ul class="chips"><li>KiCad</li><li>Proteus</li><li data-i18n="sk.pcb">PCB tasarımı</li><li>PLC</li></ul>
-          </article>
-          <article class="layer reveal">
-            <div class="layer__head">
-              <span class="layer__idx">L3</span>
-              <div class="layer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
-            </div>
-            <h3 data-i18n="sk.3">Gömülü Sistemler &amp; Kontrol</h3>
-            <p data-i18n="sk.3p">Bare-metal yazılım, haberleşme mimarisi, kapalı çevrim kontrol.</p>
-            <ul class="chips"><li>STM32 (HAL / register)</li><li>C · C++</li><li>CAN Bus</li><li>MATLAB / Simulink</li><li>Linux</li></ul>
-          </article>
-          <article class="layer reveal">
-            <div class="layer__head">
-              <span class="layer__idx">L4</span>
-              <div class="layer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 8V4M9 4h6"/><circle cx="9.5" cy="13" r="1.2"/><circle cx="14.5" cy="13" r="1.2"/><path d="M2 12v3M22 12v3"/></svg></div>
-            </div>
-            <h3 data-i18n="sk.5">Robotik &amp; Otonom Sistemler</h3>
-            <p data-i18n="sk.5p">Robot modelleme ve simülasyon, sensör füzyonu, durum kestirimi.</p>
-            <ul class="chips"><li>ROS · ROS2</li><li>Gazebo</li><li>URDF</li><li>RViz</li><li data-i18n="sk.fus">Sensör füzyonu</li><li data-i18n="c.ekf">Kalman filtresi</li></ul>
-          </article>
-          <article class="layer reveal">
-            <div class="layer__head">
-              <span class="layer__idx">L5</span>
-              <div class="layer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/></svg></div>
-            </div>
-            <h3 data-i18n="sk.4">Yapay Zekâ &amp; Bilgisayarlı Görü</h3>
-            <p data-i18n="sk.4p">Gerçek zamanlı görüntü işleme, nesne tespiti, derin öğrenme.</p>
-            <ul class="chips"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>YOLO</li><li>PyTorch</li><li>TensorFlow · Keras</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= EXPERIENCE ================= -->
-    <section class="section" id="deneyim">
-      <div class="wrap">
-        <header class="section__head">
-          <span class="section__num" data-i18n="ex.num">Deneyim</span>
-          <h2 data-i18n="ex.h">Laboratuvardan sahaya</h2>
-        </header>
-
-        <ol class="timeline">
-          <li class="reveal">
-            <div class="timeline__date" data-i18n="ex.a.d">Eyl 2023 - Tem 2026</div>
-            <div class="timeline__card">
-              <div class="timeline__top">
-                <div>
-                  <h3><a class="lab" href="https://asillab.com" target="_blank" rel="noopener">Advanced Systems &amp; Invention Laboratories</a> (ASIL)</h3>
-                  <p class="timeline__where" data-i18n="ex.a.w">İstanbul · Robotik &amp; yapay zekâ laboratuvarı</p>
-                </div>
-                <span class="tag" data-i18n="ex.a.t">Araştırma</span>
-              </div>
-              <div class="roles">
-                <div><strong data-i18n="ex.a.r1">Lisans Öğrenci Ekip Lideri</strong><span data-i18n="ex.a.r1d">Tem 2025 - Tem 2026</span></div>
-                <div><strong data-i18n="ex.a.r2">Lisans Araştırmacı</strong><span data-i18n="ex.a.r2d">Eyl 2023 - Haz 2025</span></div>
-              </div>
-              <ul class="bullets">
-                <li data-i18n="ex.a.1">Multidisipliner bir robotik ve yapay zekâ laboratuvarında <strong>20 kişilik</strong> lisans araştırma ekibine liderlik ettim; yeni katılacak öğrencilerin seçim sürecini ve teknik eğitim planlarını yürüttüm.</li>
-                <li data-i18n="ex.a.2">Bitirme projem <strong>ARC-HIT</strong>'in sistem tasarımını proje lideri olarak baştan sona üstlendim.</li>
-                <li data-i18n="ex.a.3">Araştırma projelerinde makine öğrenmesi, derin öğrenme, CNN ve nesne tespiti (YOLO) uygulamaları geliştirdim.</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="reveal">
-            <div class="timeline__date" data-i18n="ex.e.d">Oca 2026 - Şub 2026</div>
-            <div class="timeline__card">
-              <div class="timeline__top">
-                <div>
-                  <h3 data-i18n="ex.e.h">Enlighter Tıbbi Cihaz Teknolojileri</h3>
-                  <p class="timeline__where" data-i18n="ex.e.w">İstanbul · Ar-Ge Mühendisliği Stajyeri</p>
-                </div>
-                <span class="tag" data-i18n="ex.e.t">Medikal</span>
-              </div>
-              <ul class="bullets">
-                <li data-i18n="ex.e.1">Medikal cihaz kartlarının şirket içinde prototiplenmesini sağlayan <strong>CNC tabanlı PCB üretim makinesinin</strong> alt sistemlerini tasarladım.</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="reveal">
-            <div class="timeline__date" data-i18n="ex.s.d">Ağu 2025 - Şub 2026</div>
-            <div class="timeline__card">
-              <div class="timeline__top">
-                <div>
-                  <h3>TÜBİTAK 2247-C STAR</h3>
-                  <p class="timeline__where" data-i18n="ex.s.w">Lisans Araştırmacısı</p>
-                </div>
-                <span class="tag" data-i18n="ex.s.t">Optik · Mikroakışkan</span>
-              </div>
-              <ul class="bullets">
-                <li data-i18n="ex.s.1"><strong>PDMS mikroakışkan çipler</strong> ürettim.</li>
-                <li data-i18n="ex.s.2">Hücre ve sferoid sertlik ölçümü için <strong>Michelson tabanlı faz kaydırmalı holografi</strong> sisteminin entegrasyonuna katkı sağladım.</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="reveal">
-            <div class="timeline__date" data-i18n="ex.t.d">Tem 2025 - Ağu 2025</div>
-            <div class="timeline__card">
-              <div class="timeline__top">
-                <div>
-                  <h3 data-i18n="ex.t.h">TAAC Havacılık Teknolojileri</h3>
-                  <p class="timeline__where" data-i18n="ex.t.w">İstanbul · Gömülü Sistem Stajyeri</p>
-                </div>
-                <span class="tag" data-i18n="ex.t.t">Havacılık</span>
-              </div>
-              <ul class="bullets">
-                <li data-i18n="ex.t.1">STM32 üzerinde <strong>register seviyesinde bare-metal</strong> gömülü yazılım geliştirdim; düğümler arası şifreli veri aktarımı uyguladım.</li>
-                <li data-i18n="ex.t.2">Bir havacılık uygulaması için <strong>CAN tabanlı veri aktarım merkezinin</strong> mimarisini tasarladım; düğüm topolojisini ve mesaj yönlendirme yapısını belirledim.</li>
-                <li data-i18n="ex.t.3">Düğümler arası haberleşmeyi ve yazılımın gerçek hedefteki çalışmasını donanım üzerinde doğruladım.</li>
-              </ul>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
     <!-- ================= PROJECTS ================= -->
-    <section class="section section--alt" id="projeler">
+    <section class="section" id="projeler">
       <div class="wrap">
         <header class="section__head">
           <span class="section__num" data-i18n="pr.num">Projeler</span>
@@ -523,8 +363,188 @@
       </div>
     </section>
 
+    <!-- ================= SKILLS ================= -->
+    <section class="section ring ring--k" id="yetkinlikler">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="sk.num">Yetkinlikler</span>
+          <h2 data-i18n="sk.h">Bir mekatronik sistemin her katmanı</h2>
+          <p class="section__lead" data-i18n="sk.lead">Kavramdan çalışan prototipe: mekanik tasarım, elektronik, gömülü yazılım, robotik ve algı/karar katmanı.</p>
+        </header>
+        <div class="stack">
+        <!-- Kapalı çevrim sistem diyagramı -->
+        <figure class="hero__diagram" data-i18n-attr="aria-label:dia.aria" aria-label="Kapalı çevrim mekatronik sistem diyagramı: kamera, görüntü işleme, kontrolcü, sürücü ve aktüatör">
+          <svg viewBox="0 0 420 340" role="img">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" class="d-arrow"/>
+              </marker>
+            </defs>
+            <!-- katman etiketleri -->
+            <text x="20" y="28" class="d-layer" data-i18n="dia.l1">AI / GÖRÜ</text>
+            <text x="20" y="148" class="d-layer" data-i18n="dia.l2">GÖMÜLÜ</text>
+            <text x="20" y="268" class="d-layer" data-i18n="dia.l3">MEKANİK</text>
+            <line x1="20" y1="110" x2="400" y2="110" class="d-sep"/>
+            <line x1="20" y1="230" x2="400" y2="230" class="d-sep"/>
+
+            <!-- bloklar -->
+            <g class="d-block"><rect x="40" y="44" width="120" height="48" rx="8"/><text x="100" y="66" data-i18n="dia.cam">Kamera</text><text x="100" y="82" class="d-sub" data-i18n="dia.cam2">3× senkron</text></g>
+            <g class="d-block d-block--accent"><rect x="250" y="44" width="130" height="48" rx="8"/><text x="315" y="66" data-i18n="dia.vis">Görüntü İşleme</text><text x="315" y="82" class="d-sub" data-i18n="dia.vis2">Hata vektörü</text></g>
+            <g class="d-block d-block--accent"><rect x="250" y="164" width="130" height="48" rx="8"/><text x="315" y="186" data-i18n="dia.ctl">Kontrolcü</text><text x="315" y="202" class="d-sub">STM32 · PID</text></g>
+            <g class="d-block"><rect x="40" y="164" width="120" height="48" rx="8"/><text x="100" y="186" data-i18n="dia.drv">Sürücü</text><text x="100" y="202" class="d-sub" data-i18n="dia.drv2">İzole güç</text></g>
+            <g class="d-block"><rect x="40" y="284" width="120" height="44" rx="8"/><text x="100" y="304" data-i18n="dia.act">Aktüatör</text><text x="100" y="319" class="d-sub" data-i18n="dia.act2">Nişan ekseni</text></g>
+            <g class="d-block"><rect x="250" y="284" width="130" height="44" rx="8"/><text x="315" y="304" data-i18n="dia.mech">Mekanizma</text><text x="315" y="319" class="d-sub" data-i18n="dia.mech2">Çekme · bırakma</text></g>
+
+            <!-- akış -->
+            <path d="M160 68 H246" class="d-flow" marker-end="url(#arr)"/>
+            <path d="M315 92 V160" class="d-flow" marker-end="url(#arr)"/>
+            <path d="M250 188 H164" class="d-flow" marker-end="url(#arr)"/>
+            <path d="M100 212 V280" class="d-flow" marker-end="url(#arr)"/>
+            <path d="M160 306 H246" class="d-flow" marker-end="url(#arr)"/>
+            <!-- geri besleme -->
+            <path d="M380 306 H404 V20 H100 V40" class="d-feedback" marker-end="url(#arr)"/>
+            <text x="389" y="170" class="d-fb-label" transform="rotate(90 389 170)" data-i18n="dia.fb">Görsel geri besleme</text>
+          </svg>
+          <figcaption data-i18n="dia.cap">ARC-HIT · kapalı çevrim mimari</figcaption>
+        </figure>
+        <div class="layers">
+          <article class="layer reveal">
+            <div class="layer__head">
+              <span class="layer__idx">L1</span>
+              <div class="layer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></div>
+            </div>
+            <h3 data-i18n="sk.1">Mekanik &amp; Üretim</h3>
+            <p data-i18n="sk.1p">Mekanizma tasarımı, hassas konumlandırma, prototip imalatı.</p>
+            <ul class="chips"><li>SolidWorks</li><li>Fusion 360</li><li>CNC / CAM</li><li data-i18n="sk.3d">3B baskı</li></ul>
+          </article>
+          <article class="layer reveal">
+            <div class="layer__head">
+              <span class="layer__idx">L2</span>
+              <div class="layer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div>
+            </div>
+            <h3 data-i18n="sk.2">Elektronik &amp; PCB</h3>
+            <p data-i18n="sk.2p">İzole güç hatları, motor sürme, gürültüye dayanıklı kart tasarımı.</p>
+            <ul class="chips"><li>KiCad</li><li>Proteus</li><li data-i18n="sk.pcb">PCB tasarımı</li><li>PLC</li></ul>
+          </article>
+          <article class="layer reveal">
+            <div class="layer__head">
+              <span class="layer__idx">L3</span>
+              <div class="layer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+            </div>
+            <h3 data-i18n="sk.3">Gömülü Sistemler &amp; Kontrol</h3>
+            <p data-i18n="sk.3p">Bare-metal yazılım, haberleşme mimarisi, kapalı çevrim kontrol.</p>
+            <ul class="chips"><li>STM32 (HAL / register)</li><li>C · C++</li><li>CAN Bus</li><li>MATLAB / Simulink</li><li>Linux</li></ul>
+          </article>
+          <article class="layer reveal">
+            <div class="layer__head">
+              <span class="layer__idx">L4</span>
+              <div class="layer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 8V4M9 4h6"/><circle cx="9.5" cy="13" r="1.2"/><circle cx="14.5" cy="13" r="1.2"/><path d="M2 12v3M22 12v3"/></svg></div>
+            </div>
+            <h3 data-i18n="sk.5">Robotik &amp; Otonom Sistemler</h3>
+            <p data-i18n="sk.5p">Robot modelleme ve simülasyon, sensör füzyonu, durum kestirimi.</p>
+            <ul class="chips"><li>ROS · ROS2</li><li>Gazebo</li><li>URDF</li><li>RViz</li><li data-i18n="sk.fus">Sensör füzyonu</li><li data-i18n="c.ekf">Kalman filtresi</li></ul>
+          </article>
+          <article class="layer reveal">
+            <div class="layer__head">
+              <span class="layer__idx">L5</span>
+              <div class="layer__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/></svg></div>
+            </div>
+            <h3 data-i18n="sk.4">Yapay Zekâ &amp; Bilgisayarlı Görü</h3>
+            <p data-i18n="sk.4p">Gerçek zamanlı görüntü işleme, nesne tespiti, derin öğrenme.</p>
+            <ul class="chips"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>YOLO</li><li>PyTorch</li><li>TensorFlow · Keras</li></ul>
+          </article>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section ring ring--b" id="deneyim">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="section__num" data-i18n="ex.num">Deneyim</span>
+          <h2 data-i18n="ex.h">Laboratuvardan sahaya</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="reveal">
+            <div class="timeline__date" data-i18n="ex.a.d">Eyl 2023 - Tem 2026</div>
+            <div class="timeline__card">
+              <div class="timeline__top">
+                <div>
+                  <h3><a class="lab" href="https://asillab.com" target="_blank" rel="noopener">Advanced Systems &amp; Invention Laboratories</a> (ASIL)</h3>
+                  <p class="timeline__where" data-i18n="ex.a.w">İstanbul · Robotik &amp; yapay zekâ laboratuvarı</p>
+                </div>
+                <span class="tag" data-i18n="ex.a.t">Araştırma</span>
+              </div>
+              <div class="roles">
+                <div><strong data-i18n="ex.a.r1">Lisans Öğrenci Ekip Lideri</strong><span data-i18n="ex.a.r1d">Tem 2025 - Tem 2026</span></div>
+                <div><strong data-i18n="ex.a.r2">Lisans Araştırmacı</strong><span data-i18n="ex.a.r2d">Eyl 2023 - Haz 2025</span></div>
+              </div>
+              <ul class="bullets">
+                <li data-i18n="ex.a.1">Multidisipliner bir robotik ve yapay zekâ laboratuvarında <strong>20 kişilik</strong> lisans araştırma ekibine liderlik ettim; yeni katılacak öğrencilerin seçim sürecini ve teknik eğitim planlarını yürüttüm.</li>
+                <li data-i18n="ex.a.2">Bitirme projem <strong>ARC-HIT</strong>'in sistem tasarımını proje lideri olarak baştan sona üstlendim.</li>
+                <li data-i18n="ex.a.3">Araştırma projelerinde makine öğrenmesi, derin öğrenme, CNN ve nesne tespiti (YOLO) uygulamaları geliştirdim.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="reveal">
+            <div class="timeline__date" data-i18n="ex.e.d">Oca 2026 - Şub 2026</div>
+            <div class="timeline__card">
+              <div class="timeline__top">
+                <div>
+                  <h3 data-i18n="ex.e.h">Enlighter Tıbbi Cihaz Teknolojileri</h3>
+                  <p class="timeline__where" data-i18n="ex.e.w">İstanbul · Ar-Ge Mühendisliği Stajyeri</p>
+                </div>
+                <span class="tag" data-i18n="ex.e.t">Medikal</span>
+              </div>
+              <ul class="bullets">
+                <li data-i18n="ex.e.1">Medikal cihaz kartlarının şirket içinde prototiplenmesini sağlayan <strong>CNC tabanlı PCB üretim makinesinin</strong> alt sistemlerini tasarladım.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="reveal">
+            <div class="timeline__date" data-i18n="ex.s.d">Ağu 2025 - Şub 2026</div>
+            <div class="timeline__card">
+              <div class="timeline__top">
+                <div>
+                  <h3>TÜBİTAK 2247-C STAR</h3>
+                  <p class="timeline__where" data-i18n="ex.s.w">Lisans Araştırmacısı</p>
+                </div>
+                <span class="tag" data-i18n="ex.s.t">Optik · Mikroakışkan</span>
+              </div>
+              <ul class="bullets">
+                <li data-i18n="ex.s.1"><strong>PDMS mikroakışkan çipler</strong> ürettim.</li>
+                <li data-i18n="ex.s.2">Hücre ve sferoid sertlik ölçümü için <strong>Michelson tabanlı faz kaydırmalı holografi</strong> sisteminin entegrasyonuna katkı sağladım.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="reveal">
+            <div class="timeline__date" data-i18n="ex.t.d">Tem 2025 - Ağu 2025</div>
+            <div class="timeline__card">
+              <div class="timeline__top">
+                <div>
+                  <h3 data-i18n="ex.t.h">TAAC Havacılık Teknolojileri</h3>
+                  <p class="timeline__where" data-i18n="ex.t.w">İstanbul · Gömülü Sistem Stajyeri</p>
+                </div>
+                <span class="tag" data-i18n="ex.t.t">Havacılık</span>
+              </div>
+              <ul class="bullets">
+                <li data-i18n="ex.t.1">STM32 üzerinde <strong>register seviyesinde bare-metal</strong> gömülü yazılım geliştirdim; düğümler arası şifreli veri aktarımı uyguladım.</li>
+                <li data-i18n="ex.t.2">Bir havacılık uygulaması için <strong>CAN tabanlı veri aktarım merkezinin</strong> mimarisini tasarladım; düğüm topolojisini ve mesaj yönlendirme yapısını belirledim.</li>
+                <li data-i18n="ex.t.3">Düğümler arası haberleşmeyi ve yazılımın gerçek hedefteki çalışmasını donanım üzerinde doğruladım.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ================= PUBLICATIONS ================= -->
-    <section class="section" id="yayinlar">
+    <section class="section ring ring--r" id="yayinlar">
       <div class="wrap">
         <header class="section__head">
           <span class="section__num" data-i18n="pu.num">Yayınlar</span>
@@ -576,7 +596,7 @@
     </section>
 
     <!-- ================= CONTACT ================= -->
-    <section class="section contact" id="iletisim">
+    <section class="section contact ring ring--g" id="iletisim">
       <div class="wrap">
         <div class="contact__card">
           <div class="hero__grid" aria-hidden="true"></div>
@@ -612,7 +632,8 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=19"></script>
+  <script src="i18n.js?v=20"></script>
+  <script src="range.js?v=1"></script>
   <script src="main.js?v=8"></script>
 </body>
 </html>
