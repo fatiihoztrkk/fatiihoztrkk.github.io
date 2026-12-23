@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=13">
-  <link rel="stylesheet" href="theme.css?v=1">
+  <link rel="stylesheet" href="theme.css?v=2">
   <script>
     document.documentElement.classList.add('js');
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
@@ -115,11 +115,12 @@
                 <span data-i18n="hero.cv">CV'yi indir</span>
               </a>
             </div>
-            <div class="shots">
-              <div><span data-i18n="rg.last">Son atış</span><b id="shotScore">·</b></div>
-              <div><span data-i18n="rg.group">Grupman</span><b id="shotGroup">·</b></div>
-              <button type="button" id="shotSeries" data-i18n="rg.five">5 atış yap</button>
-              <p data-i18n="rg.note">Hedefe tıkla, ARC-HIT atsın. Simülasyondaki dağılım, testlerde ölçülen 42 mm grupman ortalamasına göre ayarlı.</p>
+            <div class="duel">
+              <div class="duel__row">
+                <div class="duel__p"><span data-i18n="rg.you">Sen</span><b id="youGroup">·</b><div class="duel__dots" id="youDots"></div><button type="button" id="youShoot" data-i18n="rg.try">Sen dene</button></div>
+                <div class="duel__p duel__p--bot"><span>ARC-HIT</span><b id="botGroup">·</b><div class="duel__dots" id="botDots"></div><button type="button" id="botShoot" data-i18n="rg.bot">ARC-HIT atsın</button></div>
+              </div>
+              <p class="duel__msg" id="duelMsg" aria-live="polite"></p>
             </div>
           </div>
 
@@ -365,6 +366,7 @@
 
     <!-- ================= SKILLS ================= -->
     <section class="section ring ring--k" id="yetkinlikler">
+      <div class="zone" aria-hidden="true"><i>3</i><i>4</i></div>
       <div class="wrap">
         <header class="section__head">
           <span class="section__num" data-i18n="sk.num">Yetkinlikler</span>
@@ -460,6 +462,7 @@
 
     <!-- ================= EXPERIENCE ================= -->
     <section class="section ring ring--b" id="deneyim">
+      <div class="zone" aria-hidden="true"><i>5</i><i>6</i></div>
       <div class="wrap">
         <header class="section__head">
           <span class="section__num" data-i18n="ex.num">Deneyim</span>
@@ -545,6 +548,7 @@
 
     <!-- ================= PUBLICATIONS ================= -->
     <section class="section ring ring--r" id="yayinlar">
+      <div class="zone" aria-hidden="true"><i>7</i><i>8</i></div>
       <div class="wrap">
         <header class="section__head">
           <span class="section__num" data-i18n="pu.num">Yayınlar</span>
@@ -601,6 +605,11 @@
         <div class="contact__card">
           <div class="hero__grid" aria-hidden="true"></div>
           <div class="contact__inner">
+            <svg class="bull reveal" viewBox="0 0 132 132" aria-hidden="true">
+              <g class="bull__f"><circle cx="66" cy="66" r="64" fill="none" stroke="#121212" stroke-width="2"/><circle cx="66" cy="66" r="32" fill="none" stroke="#121212" stroke-width="2"/><path d="M60 60l12 12M72 60l-12 12" stroke="#121212" stroke-width="2.5"/>
+                <g class="bull__a"><path d="M66 66L112 128" stroke="rgba(0,0,0,.25)" stroke-width="4" stroke-linecap="round"/><path d="M66 66L144 112" stroke="#121212" stroke-width="4" stroke-linecap="round"/><path d="M142 110L128 92L108 80L116 95Z" fill="#35d14a"/><path d="M142 110L120 109L101 97L116 95Z" fill="#1f9c33"/></g>
+              </g>
+            </svg>
             <span class="section__num" data-i18n="co.num">İletişim</span>
             <h2 data-i18n="co.h">Bir sonraki sistemi birlikte inşa edelim.</h2>
             <p class="lead" data-i18n="co.p">Mekatronik sistemler, robotik, gömülü sistemler ve bilgisayarlı görü alanlarındaki iş fırsatları, Ar-Ge projeleri ve akademik iş birlikleri için ulaşabilirsiniz.</p>
@@ -632,8 +641,8 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=20"></script>
-  <script src="range.js?v=1"></script>
-  <script src="main.js?v=8"></script>
+  <script src="i18n.js?v=21"></script>
+  <script src="range.js?v=2"></script>
+  <script src="main.js?v=9"></script>
 </body>
 </html>

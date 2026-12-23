@@ -24,10 +24,9 @@ const EN = {
   'hero.lead': 'I bring mechanical design, custom electronics, embedded software and AI together in one system. I designed, built and validated a TÜBİTAK-funded robotic test platform, every layer from mechanics to software.',
   'hero.cta': 'View projects',
   'hero.cv': 'Download CV',
-  'rg.last': 'Last shot',
-  'rg.group': 'Group size',
-  'rg.five': 'Shoot 5 arrows',
-  'rg.note': 'Click the target and ARC-HIT shoots. The scatter in this simulation is tuned to the 42 mm average group size measured in testing.',
+  'rg.you': 'You',
+  'rg.try': 'Your turn',
+  'rg.bot': 'ARC-HIT shoots',
 
   'dia.aria': 'Closed-loop mechatronic system diagram: camera, vision processing, controller, driver and actuator',
   'dia.l1': 'AI / VISION',
