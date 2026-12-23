@@ -55,7 +55,7 @@ const EN = {
   'st.4b': 'Out of 4.00 · Ranked 3rd',
 
   'ab.num': 'About',
-  'ab.h': 'Not in a single layer,<br>across the whole system.',
+  'ab.h': 'I don’t just use technology.<br>I build it.',
   'ab.p1': 'A machine only works when its mechanical, electronic and software layers are right at the same time. That is why, rather than specialising in a single field, I prefer to design the system as a whole and get the interfaces between those layers right.',
   'ab.p2': 'Over three years at <a class="lab" href="https://asillab.com" target="_blank" rel="noopener">Advanced Systems &amp; Invention Laboratories</a> (ASIL) I grew from undergraduate researcher to leading a 20-person team. In aerospace and medical-device internships I built embedded systems as part of real products, and in TÜBİTAK-funded research I worked with optical measurement systems and microfluidic chips.',
   'edu.t': 'Education',
