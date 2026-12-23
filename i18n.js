@@ -19,7 +19,7 @@ const EN = {
   'theme': 'Toggle theme',
   'menu': 'Open menu',
 
-  'hero.eyebrow': 'Yildiz Technical University Mechatronics · M.Sc. in progress',
+  'hero.eyebrow': 'Yildiz Technical University Mechatronics&nbsp;· M.Sc. in progress',
   'hero.title': 'Mechatronics engineer who takes systems from architecture to <span class="accent">working hardware</span>.',
   'hero.lead': 'I bring mechanical design, custom electronics, embedded software and AI together in one system. I designed, built and validated a TÜBİTAK-funded robotic test platform, every layer from mechanics to software.',
   'hero.cta': 'View projects',
@@ -33,7 +33,7 @@ const EN = {
   'sy.4': 'AI and vision',
   'sy.4d': 'From camera to decision: sense, measure, self-correct.',
   'sy.5': 'Working system',
-  'sy.5d': 'Four layers, one robot: ARC-HIT.',
+  'sy.5d': 'Four layers,<br>one robot: ARC-HIT.',
   'sy.go': 'View the project',
   'sy.re': 'Replay',
   'rg.you': 'You',

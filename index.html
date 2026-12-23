@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=13">
-  <link rel="stylesheet" href="theme.css?v=6">
+  <link rel="stylesheet" href="theme.css?v=7">
   <script>
     document.documentElement.classList.add('js');
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
@@ -93,7 +93,7 @@
       <div class="top">
         <div class="wrap top__inner">
           <div class="top__copy">
-            <p class="eyebrow"><span data-i18n="hero.eyebrow">Yıldız Teknik Üniversitesi Mekatronik · Yüksek Lisans devam ediyor</span></p>
+            <p class="eyebrow"><span data-i18n="hero.eyebrow">Yıldız Teknik Üniversitesi Mekatronik&nbsp;· Yüksek Lisans devam ediyor</span></p>
             <h1 data-i18n="hero.title">Sistem mimarisini kurgulayan ve onu <span class="accent">çalışır donanıma</span> dönüştüren mekatronik mühendisi.</h1>
             <p class="lead" data-i18n="hero.lead">Mekanik, elektronik, gömülü yazılım ve yapay zekâ katmanlarını tek bir sistemde birleştiriyorum. TÜBİTAK destekli robotik bir test platformunun mimarisini tasarlayıp mekanikten yazılıma kadar tüm katmanlarını geliştirdim.</p>
             <div class="hero__cta">
@@ -108,22 +108,16 @@
           </div>
         </div>
         <div class="sys" id="sys" data-s="5">
-          <svg class="sys__rig" viewBox="0 0 800 1080" aria-hidden="true">
-            <defs>
-              <clipPath id="cE"><path d="M546 966L764 836L796 925L786 978L624 1060L556 1034Z"/><rect x="518" y="708" width="46" height="110"/></clipPath>
+          <div class="sys__p sys__p1" aria-hidden="true"><svg class="sys__rig" viewBox="0 0 800 1080"><defs>
+              <clipPath id="cE"><path d="M546 966L764 836L796 925L786 978L624 1060L556 1034Z"/><rect x="527" y="714" width="28" height="98" rx="8"/></clipPath>
               <clipPath id="cM"><circle cx="402" cy="676" r="78"/><circle cx="508" cy="478" r="74"/><circle cx="246" cy="290" r="72"/></clipPath>
               <clipPath id="cW"><rect x="0" y="930" width="300" height="140"/></clipPath>
-            </defs>
-            <image class="sys__lines" href="assets/arc-hit/render-lines.webp" width="1080" height="1080"/>
-            <image class="sys__full" href="assets/arc-hit/render-angle.webp" width="1080" height="1080"/>
-            <g clip-path="url(#cE)"><image class="sys__e" href="assets/arc-hit/render-angle.webp" width="1080" height="1080"/></g>
-            <g clip-path="url(#cM)"><image class="sys__m" href="assets/arc-hit/render-angle.webp" width="1080" height="1080"/></g>
-            <g class="sys__o sys__o1"><path d="M190 250L720 620M281 200V720M400 700L520 440M340 640L640 850"/><path class="s" d="M281 440A150 150 0 0 1 392 392"/><circle cx="281" cy="312" r="9"/><circle cx="508" cy="470" r="9"/><circle cx="402" cy="676" r="9"/></g>
-            <g class="sys__o sys__o2"><path d="M688 950L600 890L470 815L402 690L505 480L290 335L248 292M640 930L541 905V800"/><circle cx="688" cy="950" r="12"/><circle cx="402" cy="690" r="10"/><circle cx="505" cy="480" r="10"/><circle cx="248" cy="292" r="10"/><circle cx="541" cy="800" r="10"/></g>
-            <g class="sys__o sys__o3"><circle cx="402" cy="676" r="82"/><circle cx="508" cy="478" r="78"/><circle cx="246" cy="290" r="76"/><g clip-path="url(#cW)"><path class="w" d="M0 985h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34"/><path class="w w2" d="M0 1052h53v-34h66v34h53v-34h66v34h53v-34h66v34h53v-34h66v34h53v-34h66v34h53v-34h66v34"/></g></g>
-            <g class="sys__o sys__o4"><path class="b" d="M0 180V110H70M620 110H690V180M690 640V710H620M70 710H0V640"/><path class="k" d="M285 660L248 292L505 480L402 690M505 480L626 575M248 292L190 170"/><g class="p"><circle cx="285" cy="660" r="11"/><circle cx="248" cy="292" r="11"/><circle cx="505" cy="480" r="11"/><circle cx="402" cy="690" r="11"/><circle cx="626" cy="575" r="11"/><circle cx="190" cy="170" r="11"/></g><path class="n" d="M4 114H686"/></g>
-            <circle class="sys__o sys__o5" cx="541" cy="781" r="24"/>
-          </svg>
+            </defs><image href="assets/arc-hit/render-lines.webp" width="1080" height="1080"/><g class="sys__o sys__o1"><path d="M190 250L720 620M281 200V720M400 700L520 440M340 640L640 850"/><path class="s" d="M281 440A150 150 0 0 1 392 392"/><circle cx="281" cy="312" r="9"/><circle cx="508" cy="470" r="9"/><circle cx="402" cy="676" r="9"/></g></svg></div>
+          <div class="sys__p sys__p2" aria-hidden="true"><svg class="sys__rig" viewBox="0 0 800 1080"><image href="assets/arc-hit/render-lines.webp" width="1080" height="1080" opacity=".6"/><g clip-path="url(#cE)"><image href="assets/arc-hit/render-angle.webp" width="1080" height="1080"/></g><g class="sys__o sys__o2"><path class="d" pathLength="1" d="M688 950L600 890L470 815L402 690L505 480L290 335L248 292"/><path class="f" d="M688 950L600 890L470 815L402 690L505 480L290 335L248 292"/><path class="d" pathLength="1" d="M640 930L541 905V800"/><path class="f" d="M640 930L541 905V800"/><circle style="--i:0" cx="688" cy="950" r="11"/><circle style="--i:1" cx="541" cy="800" r="11"/><circle style="--i:2" cx="402" cy="690" r="11"/><circle style="--i:3" cx="505" cy="480" r="11"/><circle style="--i:4" cx="248" cy="292" r="11"/></g></svg></div>
+          <div class="sys__p sys__p3" aria-hidden="true"><svg class="sys__rig" viewBox="0 0 800 1080"><image href="assets/arc-hit/render-lines.webp" width="1080" height="1080" opacity=".6"/><g clip-path="url(#cE)"><image href="assets/arc-hit/render-angle.webp" width="1080" height="1080"/></g><g clip-path="url(#cM)"><image href="assets/arc-hit/render-angle.webp" width="1080" height="1080"/></g><g class="sys__o sys__o3"><circle style="--i:0" cx="402" cy="676" r="82"/><circle style="--i:1" cx="508" cy="478" r="78"/><circle style="--i:2" cx="246" cy="290" r="76"/><g clip-path="url(#cW)"><path class="w" d="M0 985h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34h20v-34h20v34"/><path class="w w2" d="M0 1052h53v-34h66v34h53v-34h66v34h53v-34h66v34h53v-34h66v34h53v-34h66v34h53v-34h66v34"/></g></g></svg></div>
+          <div class="sys__p sys__p4" aria-hidden="true"><svg class="sys__rig" viewBox="0 0 800 1080"><image href="assets/arc-hit/render-lines.webp" width="1080" height="1080" opacity=".3"/><image href="assets/arc-hit/render-angle.webp" width="1080" height="1080" opacity=".38"/><g clip-path="url(#cE)"><image href="assets/arc-hit/render-angle.webp" width="1080" height="1080"/></g><g clip-path="url(#cM)"><image href="assets/arc-hit/render-angle.webp" width="1080" height="1080"/></g><g class="sys__o sys__o4"><path class="b" d="M0 180V110H70M620 110H690V180M690 640V710H620M70 710H0V640"/><path class="k" pathLength="1" d="M285 660L248 292L190 170"/><path class="k k2" pathLength="1" d="M248 292L505 480L626 575M505 480L402 690"/><circle style="--i:0" cx="285" cy="660" r="11"/><circle style="--i:1" cx="248" cy="292" r="11"/><circle style="--i:2" cx="190" cy="170" r="11"/><circle style="--i:3" cx="505" cy="480" r="11"/><circle style="--i:4" cx="626" cy="575" r="11"/><circle style="--i:5" cx="402" cy="690" r="11"/></g></svg></div>
+          <div class="sys__p sys__p5" aria-hidden="true"><svg class="sys__rig" viewBox="0 0 800 1080"><image href="assets/arc-hit/render-angle.webp" width="1080" height="1080"/><circle class="sys__o sys__o5" cx="541" cy="781" r="24"/></svg></div>
+          <span class="sys__edge" aria-hidden="true"></span>
           <ol class="sys__list">
             <li><button type="button" data-go="1" aria-expanded="false"><i>1</i><span data-i18n="sy.1">Mekanik</span></button>
               <div class="sys__d"><div><p data-i18n="sy.1d">Gövde ve hareket mekanizması: önce çizim, sonra metal.</p><small>SolidWorks · Fusion 360 · CNC</small></div></div></li>
@@ -134,7 +128,7 @@
             <li><button type="button" data-go="4" aria-expanded="false"><i>4</i><span data-i18n="sy.4">Yapay zekâ ve görü</span></button>
               <div class="sys__d"><div><p data-i18n="sy.4d">Kameradan karara: algıla, ölç, kendini düzelt.</p><small>Python · OpenCV · YOLO</small></div></div></li>
             <li><button type="button" data-go="5" aria-expanded="true"><i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span data-i18n="sy.5">Çalışan sistem</span></button>
-              <div class="sys__d"><div><p data-i18n="sy.5d">Dört katman, tek robot: ARC-HIT.</p><small><a href="arc-hit.html" data-i18n="sy.go">Projeyi incele</a><button type="button" id="sysReplay" data-i18n="sy.re">Baştan oynat</button></small></div></div></li>
+              <div class="sys__d"><div><p data-i18n="sy.5d">Dört katman,<br>tek robot: ARC-HIT.</p><small><a href="arc-hit.html" data-i18n="sy.go">Projeyi incele</a><button type="button" id="sysReplay" data-i18n="sy.re">Baştan oynat</button></small></div></div></li>
           </ol>
         </div>
       </div>
@@ -650,8 +644,8 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=23"></script>
-  <script src="sys.js?v=1"></script>
+  <script src="i18n.js?v=24"></script>
+  <script src="sys.js?v=2"></script>
   <script src="main.js?v=10"></script>
 </body>
 </html>
