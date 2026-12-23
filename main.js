@@ -29,18 +29,11 @@ links.addEventListener('click', e => {
 // Navigasyon kenarlığı + okuma çubuğu
 const nav = document.querySelector('.nav');
 const bar = document.getElementById('progress');
-// Okuma çubuğu: ok, sayfa ilerledikçe sağdaki küçük hedefe uçar
-bar.innerHTML = '<svg viewBox="0 0 40 16"><path d="M2 8H34" stroke="currentColor" stroke-width="2"/><path d="M40 8L31 4.4V11.6Z" fill="currentColor"/><path d="M1 8L4 2H13L11 8Z" fill="#35d14a"/><path d="M1 8L4 14H13L11 8Z" fill="#1f9c33"/></svg>';
-const goal = document.createElement('div');
-goal.className = 'progress__t';
-goal.setAttribute('aria-hidden', 'true');
-bar.after(goal);
 const onScroll = () => {
   nav.classList.toggle('is-scrolled', scrollY > 8);
   const max = document.documentElement.scrollHeight - innerHeight;
   const p = max > 0 ? Math.min(scrollY / max, 1) : 0;
   bar.style.setProperty('--p', p);
-  goal.classList.toggle('is-hit', p > .995);
 };
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();

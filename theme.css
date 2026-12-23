@@ -55,12 +55,7 @@ h3 { font-weight: 700; letter-spacing: -.012em; }
 .nav__links { font-size: .96rem; color: var(--text); }
 .nav__links a { padding: 6px 0; }
 .nav__links a.is-active::after, .nav__links a:hover::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 0; background: var(--t-red); }
-.progress { top: 67px; height: 2px; width: max(38px, calc(var(--p, 0) * (100% - 15px))); background: linear-gradient(90deg, transparent, var(--text) 60%); }
-.progress svg { position: absolute; right: -2px; top: -7px; width: 40px; height: 16px; overflow: visible; }
-.progress__t { position: fixed; z-index: 60; right: 4px; top: 57px; width: 22px; height: 22px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, var(--f-gold) 0 22%, var(--f-red) 23% 42%, var(--f-blue) 43% 62%, #161616 63% 82%, #fff 83%); box-shadow: 0 0 0 1px #161616; }
-.progress__t.is-hit { animation: thud .5s ease-out; }
-@keyframes thud { 20% { transform: scale(1.7) rotate(-8deg); } 55% { transform: scale(.92) rotate(4deg); } }
+.progress { top: 67px; height: 3px; width: calc(var(--p, 0) * 100%); background: var(--t-red); }
 .btn, .icon-btn { border-radius: 999px; }
 .btn { font-weight: 650; }
 .btn:hover { transform: none; }
@@ -212,16 +207,9 @@ h3 { font-weight: 700; letter-spacing: -.012em; }
 
 /* ---------- İletişim: merkez ---------- */
 .home .contact { overflow: hidden; padding-bottom: 90px; }
-.home .contact::before { content: ""; position: absolute; left: 50%; top: 52%; width: min(150vw, 1500px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid rgba(18, 18, 18, .55); box-shadow: none; }
-.home .contact::after { content: ""; position: absolute; left: 50%; top: 52%; width: min(105vw, 900px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid rgba(18, 18, 18, .55); }
+.home .contact::before, .home .contact::after { content: none; }
 .home .contact .wrap { position: relative; z-index: 1; }
 .home .contact__card { border: 0; background: none; padding: 20px 0; overflow: visible; }
-.bull { display: block; width: 132px; height: 132px; margin: 0 auto 18px; overflow: visible; }
-.js .bull.reveal { opacity: 1; transform: none; }
-.bull__a { transition: transform .32s cubic-bezier(.4, 0, .9, .6) .25s, opacity .1s .25s; }
-.js .bull:not(.is-visible) .bull__a { transform: translate(560px, 330px) scale(2.2); opacity: 0; }
-.bull__f { transform-box: view-box; transform-origin: 66px 66px; }
-.bull.is-visible .bull__f { animation: thud .5s ease-out .56s; }
 .home .contact h2 { font-size: clamp(2.2rem, 5.4vw, 4.4rem); font-weight: 800; }
 .home .contact .lead { max-width: 54ch; }
 .home .contact__mail { font: 750 clamp(1.15rem, 2.8vw, 2rem) var(--font); font-stretch: 112%; border-bottom: 3px solid; }
@@ -293,8 +281,7 @@ h3 { font-weight: 700; letter-spacing: -.012em; }
   .nav__cv { height: 40px; padding: 0 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .range__bot.is-kick, .bull.is-visible .bull__f, .progress__t.is-hit { animation: none; }
-  .js .bull:not(.is-visible) .bull__a { transform: none; opacity: 1; }
+  .range__bot.is-kick { animation: none; }
 }
 /* Sayfalar arası geçiş: yeni sayfa merkezden halka halinde açılır */
 @media (prefers-reduced-motion: no-preference) {
