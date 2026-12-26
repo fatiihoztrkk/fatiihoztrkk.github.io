@@ -198,6 +198,7 @@ const EN = {
   'c.cl': 'Closed-loop control',
   'c.ip': 'Image processing',
   'c.sim': 'Simulation',
+  'pr.b.v1': 'Top camera',
   'pr.b.t': 'Computer vision',
   'pr.b.d': 'Dec 2024 - Jun 2025',
   'pr.b.h': 'AI-Based Athlete Posture Analysis System',

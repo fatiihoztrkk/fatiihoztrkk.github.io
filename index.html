@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=14">
-  <link rel="stylesheet" href="theme.css?v=15">
+  <link rel="stylesheet" href="theme.css?v=19">
   <script>
     document.documentElement.classList.add('js');
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
@@ -252,22 +252,9 @@
         <div class="project-grid">
           <!-- Duruş analizi -->
           <article class="card reveal">
-            <div class="card__art" aria-hidden="true">
-              <svg viewBox="0 0 320 160">
-                <g class="art-line">
-                  <!-- 3 kamera -->
-                  <rect x="30" y="30" width="26" height="16" rx="3"/><path d="M56 38 L140 80" class="art-ray"/>
-                  <rect x="147" y="10" width="26" height="16" rx="3"/><path d="M160 26 L160 60" class="art-ray"/>
-                  <rect x="264" y="30" width="26" height="16" rx="3"/><path d="M264 38 L180 80" class="art-ray"/>
-                  <!-- sporcu iskeleti -->
-                  <circle cx="160" cy="72" r="8"/>
-                  <path d="M160 80 V118 M160 90 L132 98 L110 94 M160 90 L190 92 M160 118 L146 148 M160 118 L174 148"/>
-                  <path d="M108 70 Q96 94 108 118" class="art-bow"/>
-                </g>
-                <g class="art-joint"><circle cx="160" cy="90" r="3"/><circle cx="132" cy="98" r="3"/><circle cx="190" cy="92" r="3"/><circle cx="160" cy="118" r="3"/><circle cx="146" cy="148" r="3"/><circle cx="174" cy="148" r="3"/></g>
-                <text x="198" y="104" class="art-text">θ = 87.4°</text>
-              </svg>
-            </div>
+            <a class="card__media posecam" href="posture.html" tabindex="-1" aria-hidden="true">
+              <img src="assets/posture/card-top.webp" width="1280" height="720" alt="" loading="lazy"><svg viewBox="0 0 1280 720" preserveAspectRatio="xMaxYMid slice"><g class="pb pb--o"><path pathLength="1" d="M163 344L429 422L697 484L1054 443L1189 372L908 363"/></g><g class="pb"><path pathLength="1" d="M163 344L429 422L697 484L1054 443L1189 372L908 363"/></g><g class="pj"><circle cx="163" cy="344" r="11"/><circle cx="429" cy="422" r="11"/><circle cx="697" cy="484" r="11"/><circle cx="1054" cy="443" r="11"/><circle cx="1189" cy="372" r="11"/><circle cx="908" cy="363" r="11"/></g></svg><span class="project__vtag" data-i18n="pr.b.v1">Tepe kamera</span>
+            </a>
             <div class="card__body">
               <div class="project__meta"><span class="tag" data-i18n="pr.b.t">Bilgisayarlı görü</span><span class="project__date" data-i18n="pr.b.d">Ara 2024 - Haz 2025</span></div>
               <h3><a class="project__link" href="posture.html" data-i18n="pr.b.h">Yapay Zekâ Tabanlı Sporcu Duruş Analiz Sistemi</a></h3>
@@ -662,7 +649,7 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=29"></script>
+  <script src="i18n.js?v=30"></script>
   <script src="sys.js?v=9"></script>
   <script src="main.js?v=10"></script>
 </body>

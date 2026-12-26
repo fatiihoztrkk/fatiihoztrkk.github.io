@@ -477,3 +477,15 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; }
 .thanks h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 0; }
 .thanks p { margin: 0; max-width: 60ch; font-size: 1.15rem; line-height: 1.55; }
 @media (max-width: 640px) { .thanks { grid-template-columns: 1fr; margin-bottom: 40px; } }
+
+/* ---------- Duruş analizi kartı: tepe kameranın gerçek karesi, gerçek poz noktaları ---------- */
+.posecam img { object-position: right; }
+.posecam svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.home .card:hover .posecam img { transform: none; }
+.pb { fill: none; stroke: var(--f-gold); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.pb--o { stroke: #121212; stroke-width: 16; opacity: .55; }
+.pj { fill: #fff; stroke: #121212; stroke-width: 5; }
+.card.is-visible .pb path { stroke-dasharray: 1; animation: pose-line 1.3s cubic-bezier(.62, 0, .28, 1) .7s both; }
+@keyframes pose-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (max-width: 640px) { .pb { stroke-width: 20; } .pb--o { stroke-width: 32; } .pj circle { r: 20px; } }
+@media (prefers-reduced-motion: reduce) { .card.is-visible .pb path { animation: none; } }
