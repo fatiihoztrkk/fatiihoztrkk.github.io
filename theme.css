@@ -489,3 +489,9 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; }
 @keyframes pose-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (max-width: 640px) { .pb { stroke-width: 20; } .pb--o { stroke-width: 32; } .pj circle { r: 20px; } }
 @media (prefers-reduced-motion: reduce) { .card.is-visible .pb path { animation: none; } }
+
+/* ---------- Menüden gelince: bölümün üst boşluğunu atla, başlık menünün hemen altında dursun ---------- */
+.section[id] { scroll-margin-top: -72px; }
+.section.ring[id] { scroll-margin-top: calc(-5.5vw - 12px); }
+#iletisim.section { scroll-margin-top: 0px; }
+@media (max-width: 640px) { .section[id], .section.ring[id] { scroll-margin-top: -44px; } }
