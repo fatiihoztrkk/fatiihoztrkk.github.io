@@ -10,7 +10,7 @@
 .ph .hero__grid { mask-image: radial-gradient(ellipse at 20% 10%, #000 0%, transparent 65%); -webkit-mask-image: radial-gradient(ellipse at 20% 10%, #000 0%, transparent 65%); }
 .ph .wrap { position: relative; }
 .ph__back { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--muted); margin-bottom: 36px; transition: color .15s, gap .2s; }
-.ph__back:hover { color: var(--text); gap: 12px; }
+.ph__back:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
 .ph__head { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; margin-bottom: 40px; }
 .ph__kicker { font: 600 .82rem var(--font); color: var(--accent); margin: 0 0 10px; }
 .ph__title { font-size: clamp(3.4rem, 9vw, 6.6rem); font-weight: 800; letter-spacing: -.055em; line-height: .92; margin: 0; }
@@ -19,8 +19,8 @@
 .ph__intro .lead strong { color: var(--text); font-weight: 600; }
 .ph__note { display: flex; align-items: center; gap: 10px; margin: 18px 0 0; padding: 10px 14px; border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 10px; font-size: .9rem; color: var(--muted); width: fit-content; }
 .ph__note strong { color: var(--text); font-weight: 600; }
-.ph__note-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: ph-pulse 2s ease-in-out infinite; }
-@keyframes ph-pulse { 50% { opacity: .35; } }
+.ph__note-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
 .ph__intro .hero__cta { margin-top: 24px; }
 
 .ph__media { position: relative; margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #111; aspect-ratio: 21 / 9; cursor: zoom-in; }
@@ -32,7 +32,7 @@
 .ph__facts { display: grid; grid-template-columns: repeat(5, 1fr); margin: 28px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .ph__facts > div { padding: 16px 18px 16px 0; }
 .ph__facts > div + div { padding-left: 18px; border-left: 1px solid var(--line); }
-.ph__facts dt { font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.ph__facts dt { font: 500 .75rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
 .ph__facts dd { margin: 4px 0 0; font-weight: 600; font-size: .95rem; }
 
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
@@ -85,12 +85,12 @@
 .flow__n { font: 600 .8rem var(--mono); color: var(--accent); margin-bottom: 14px; }
 .flow__step h3 { font-size: 1.1rem; margin-bottom: 8px; }
 .flow__step p { color: var(--muted); font-size: .93rem; margin-bottom: 16px; }
-.flow__hw { margin-top: auto; align-self: flex-start; font: 500 .72rem var(--mono); color: var(--muted); padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); }
+.flow__hw { margin-top: auto; align-self: flex-start; font: 500 .75rem var(--mono); color: var(--muted); padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); }
 
 /* ---------- Spesifikasyon listesi ---------- */
 .specs { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
 .specs > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.specs dt { font: 600 .72rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); padding-top: 3px; }
+.specs dt { font: 600 .75rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); padding-top: 3px; }
 .specs dd { margin: 0; color: var(--muted); font-size: .95rem; }
 .specs b { color: var(--text); font-weight: 600; }
 
@@ -136,18 +136,18 @@
 /* ---------- Elektronik ---------- */
 .arch { margin: 0 0 56px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
 .arch svg { width: 100%; height: auto; display: block; }
-.arch figcaption { font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-top: 12px; }
-.a-layer { font: 600 10px var(--mono); fill: var(--muted); letter-spacing: .12em; }
+.arch figcaption { font: 500 .75rem var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-top: 12px; }
+.a-layer { font: 600 11px var(--mono); fill: var(--muted); letter-spacing: .05em; }
 .a-sep { stroke: var(--line); stroke-dasharray: 3 4; }
 .a-box rect { fill: var(--surface-2); stroke: var(--line); stroke-width: 1.3; }
 .a-box--key rect { fill: var(--accent-soft); stroke: var(--accent); }
 .a-box text { font: 600 13px var(--font); fill: var(--text); text-anchor: middle; }
-.a-box .a-sub { font: 500 10px var(--mono); fill: var(--muted); }
+.a-box .a-sub { font: 500 11px var(--mono); fill: var(--muted); }
 .a-flow { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 5; animation: flow 1.2s linear infinite; }
 .a-flow--back { stroke: var(--muted); }
 .a-pwr { fill: none; stroke: #e0a100; stroke-width: 1.6; stroke-dasharray: 2 4; }
 .a-arrow { fill: var(--accent); }
-.a-lbl { font: 600 10px var(--mono); fill: var(--muted); }
+.a-lbl { font: 600 11px var(--mono); fill: var(--muted); }
 
 .split--elec { grid-template-columns: 1.15fr 1fr; align-items: center; }
 .pcb { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #c9cbe0; }
@@ -194,7 +194,7 @@
 .chain { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px; }
 .chain div { display: flex; flex-direction: column; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .chain b { font: 700 1.05rem var(--mono); letter-spacing: -.02em; }
-.chain span { font-size: .72rem; color: var(--muted); }
+.chain span { font-size: .75rem; color: var(--muted); }
 .chain i { font: 600 .9rem var(--mono); font-style: normal; color: var(--muted); }
 .chain__out { border-color: var(--accent) !important; background: var(--accent-soft) !important; }
 .chain__out b { color: var(--accent); }
