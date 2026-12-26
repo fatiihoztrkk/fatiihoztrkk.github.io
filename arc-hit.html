@@ -18,7 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=14">
   <link rel="stylesheet" href="arc-hit.css?v=8">
-  <link rel="stylesheet" href="theme.css?v=13">
+  <link rel="stylesheet" href="theme.css?v=14">
   <script>
     document.documentElement.classList.add('js');
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
@@ -89,7 +89,7 @@
         <div class="ph__head">
           <div>
             <p class="ph__kicker" data-i18n="ah.kicker">Bitirme Projesi</p>
-            <h1 class="ph__title">ARC-HIT</h1>
+            <h1 class="ph__title ph__logo"><img src="assets/arc-hit/logo.svg" width="1092" height="266" alt="ARC-HIT"></h1>
             <p class="ph__full">Artificial Robotic Control &amp; High-Precision Insight Technology</p>
           </div>
           <div class="ph__intro">
@@ -789,6 +789,10 @@
     <!-- ================= NEXT ================= -->
     <section class="section next">
       <div class="wrap">
+        <div class="thanks">
+          <h2 data-i18n="ah.t.h">Teşekkür</h2>
+          <p data-i18n="ah.t.p">Bu projede birlikte çalıştığım ekip arkadaşım <strong>Gökçe Binat</strong>’a emeği ve desteği için teşekkür ederim.</p>
+        </div>
         <div class="next__card">
           <div>
             <p class="ph__kicker" data-i18n="ah.n.k">Sırada ne var?</p>
@@ -820,7 +824,7 @@
     <span class="lb__count" id="lbCount"></span>
   </div>
 
-  <script src="arc-hit.i18n.js?v=9"></script>
+  <script src="arc-hit.i18n.js?v=10"></script>
   <script src="i18n.js?v=29"></script>
   <script src="main.js?v=10"></script>
   <script src="range.js?v=3"></script>

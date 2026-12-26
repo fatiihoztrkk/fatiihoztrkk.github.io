@@ -328,6 +328,8 @@ window.EN_PAGE = {
 
   'ah.d.num': 'Your turn',
   'ah.d.h': 'Can you hold as steady as the robot?',
+  'ah.t.h': 'Thank you',
+  'ah.t.p': 'To <strong>Gökçe Binat</strong>, my teammate on this project, for the hard work and support.',
   'ah.n.k': 'What’s next?',
   'ah.n.h': 'Want to talk about the project?',
   'ah.n.p': 'Get in touch for technical details, collaboration or a similar system.',

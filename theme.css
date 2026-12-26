@@ -466,3 +466,12 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; }
 .btn:active, .icon-btn:active, .sys__pp:active { transform: translateY(1px); }
 .home .pub p a { display: inline-block; padding: 4px 0; }
 @media (max-width: 360px) { .home .section__head h2 { font-size: 1.75rem; } .nav .brand__mark { display: none; } .nav__inner { gap: 4px; } .brand__name { font-size: 15px; } }
+
+/* ---------- ARC-HIT logosu ve teşekkür ---------- */
+/* Logonun halka araları şeffaf; altın zeminde beyaz kalsın diye amblemin arkasına beyaz daire */
+.ph__logo { line-height: 0; }
+.ph__logo img { display: block; width: 100%; max-width: 560px; height: auto; background: radial-gradient(circle closest-side, #fff 70%, transparent 70.6%) left center / 24.36% 100% no-repeat; }
+.thanks { display: grid; grid-template-columns: auto 1fr; gap: 12px 40px; align-items: baseline; margin-bottom: 56px; }
+.thanks h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 0; }
+.thanks p { margin: 0; max-width: 60ch; font-size: 1.15rem; line-height: 1.55; }
+@media (max-width: 640px) { .thanks { grid-template-columns: 1fr; margin-bottom: 40px; } }
