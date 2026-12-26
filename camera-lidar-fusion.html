@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="lf.meta.title">Kamera-Lidar Füzyonu · Fatih Öztürk</title>
-  <meta name="description" data-i18n-attr="content:lf.meta.desc" content="Waymo Open Dataset üzerinde kamera ve lidar verisini birleştiren çoklu nesne takip hattı: 3B nesne tespiti, genişletilmiş Kalman filtresi, iz yönetimi, veri ilişkilendirme, sensör füzyonu ve güvenlik skoru.">
+  <title data-i18n="lf.meta.title" data-tr="Kamera-Lidar Füzyonu · Fatih Öztürk">Camera-Lidar Fusion · Fatih Öztürk</title>
+  <meta name="description" data-i18n-attr="content:lf.meta.desc" data-tr="Waymo Open Dataset üzerinde kamera ve lidar verisini birleştiren çoklu nesne takip hattı: 3B nesne tespiti, genişletilmiş Kalman filtresi, iz yönetimi, veri ilişkilendirme, sensör füzyonu ve güvenlik skoru." content="A multi-object tracking pipeline that fuses camera and lidar data on the Waymo Open Dataset: 3D object detection, extended Kalman filter, track management, data association, sensor fusion and a safety score.">
   <meta name="author" content="Fatih Öztürk">
-  <meta property="og:title" content="Kamera-Lidar Füzyonu">
-  <meta property="og:description" content="Waymo Open Dataset üzerinde EKF tabanlı kamera-lidar füzyonu ile çoklu araç takibi">
+  <meta property="og:title" content="Camera-Lidar Fusion">
+  <meta property="og:description" content="Multi-vehicle tracking with EKF-based camera-lidar fusion on the Waymo Open Dataset">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.fatihozturk.net/camera-lidar-fusion.html">
   <meta property="og:image" content="https://www.fatihozturk.net/assets/fusion/cam-050.webp">
@@ -26,9 +26,9 @@
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
     (function () {
       var q = new URLSearchParams(location.search).get('lang'), saved = null;
-      try { saved = localStorage.getItem('lang'); } catch (e) {}
-      var lang = (q === 'en' || q === 'tr') ? q : saved || ((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
-      window.__lang = lang;
+      try { saved = sessionStorage.getItem('lang'); localStorage.removeItem('lang'); } catch (e) {}
+      var lang = (q === 'en' || q === 'tr') ? q : saved || 'en';   // varsayılan her zaman İngilizce
+      window.__lang = document.documentElement.lang = lang;
       if (lang === 'en') document.documentElement.classList.add('i18n-pending');
     })();
   </script>
@@ -180,7 +180,7 @@
               <div><dt data-i18n="lf.e.r">Sonuç</dt><dd data-i18n="lf.e.rv">Sekans 2, kare 150-200: tek onaylı iz, ortalama <b>0,21 m</b> RMSE. Hedef ≤ 0,35 m.</dd></div>
             </dl>
           </div>
-          <pre class="code code--block reveal"><code><span class="c-c"># durum geçişi (dt = 0.1 s)</span>
+          <pre class="code code--block reveal"><code><span class="c-c" data-i18n="lf.e.c1"># durum geçişi (dt = 0.1 s)</span>
 F = [[<span class="c-n">1</span>,<span class="c-n">0</span>,<span class="c-n">0</span>,dt,<span class="c-n">0</span>, <span class="c-n">0</span> ],
      [<span class="c-n">0</span>,<span class="c-n">1</span>,<span class="c-n">0</span>,<span class="c-n">0</span>, dt,<span class="c-n">0</span> ],
      [<span class="c-n">0</span>,<span class="c-n">0</span>,<span class="c-n">1</span>,<span class="c-n">0</span>, <span class="c-n">0</span>, dt],
@@ -188,10 +188,10 @@ F = [[<span class="c-n">1</span>,<span class="c-n">0</span>,<span class="c-n">0<
      [<span class="c-n">0</span>,<span class="c-n">0</span>,<span class="c-n">0</span>,<span class="c-n">0</span>, <span class="c-n">1</span>, <span class="c-n">0</span> ],
      [<span class="c-n">0</span>,<span class="c-n">0</span>,<span class="c-n">0</span>,<span class="c-n">0</span>, <span class="c-n">0</span>, <span class="c-n">1</span> ]]
 
-<span class="c-c"># güncelleme</span>
-γ = z − h(x)            <span class="c-c"># inovasyon</span>
+<span class="c-c" data-i18n="lf.e.c2"># güncelleme</span>
+γ = z − h(x)            <span class="c-c" data-i18n="lf.e.c3"># inovasyon</span>
 S = H·P·Hᵀ + R
-K = P·Hᵀ·S⁻¹            <span class="c-c"># Kalman kazancı</span>
+K = P·Hᵀ·S⁻¹            <span class="c-c" data-i18n="lf.e.c4"># Kalman kazancı</span>
 x ← x + K·γ
 P ← (I − K·H)·P</code></pre>
         </div>
@@ -420,8 +420,8 @@ d   = √(x² + y²)</code></pre>
     <span class="lb__count" id="lbCount"></span>
   </div>
 
-  <script src="fusion.i18n.js?v=1"></script>
-  <script src="i18n.js?v=30"></script>
+  <script src="fusion.i18n.js?v=2"></script>
+  <script src="i18n.js?v=31"></script>
   <script src="main.js?v=10"></script>
   <script src="arc-hit.js?v=1"></script>
   <script src="fusion.js?v=1"></script>

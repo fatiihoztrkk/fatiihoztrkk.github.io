@@ -1,5 +1,6 @@
 /* EKG anomali tespiti sayfası: İngilizce metinler (i18n.js tarafından birleştirilir) */
 window.EN_PAGE = {
+  'ec.s.2hw': 'N → 0 · others → 1',
   'ec.meta.title': 'ECG Anomaly Detection · Fatih Öztürk',
   'ec.meta.desc': 'Supervised classification and unsupervised anomaly detection trained only on normal beats, on 108,144 heartbeats from 48 records of the MIT-BIH Arrhythmia Database.',
   'ec.home': 'Fatih Öztürk · home',

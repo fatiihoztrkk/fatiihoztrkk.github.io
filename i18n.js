@@ -89,10 +89,10 @@ const EN = {
   'edu.t': 'Education',
   'edu.ms.d': 'Sep 2026 - Present',
   'edu.ms': 'M.Sc. Mechatronics Engineering',
-  'edu.ytu': 'Yıldız Technical University',
+  'edu.ytu': 'Yildiz Technical University',
   'edu.bs.d': 'Graduated · Jul 2026',
   'edu.bs': 'B.Sc. Mechatronics Engineering',
-  'edu.bs.u': 'Yıldız Technical University · 100% English',
+  'edu.bs.u': 'Yildiz Technical University · 100% English',
   'edu.b1': 'GPA 3.47 / 4.00',
   'edu.b2': 'Ranked 3rd in department',
   'edu.b3': 'Honours',
@@ -193,7 +193,7 @@ const EN = {
   'pr.a.al2': 'An image-processing pipeline extracting the target centre and post-shot impact point as an angular error vector, plus automated shot-group statistics.',
   'pr.a.o': 'Outcomes',
   'pr.a.o2': 'Funded by TÜBİTAK 2209-B (Project No: 1139B412503297). A paper on the angular positioning mechanism was presented at MEKON 2026; a full paper on the system is being written.',
-  'pr.a.adv': 'Advisor: Prof. Dr. Hüseyin Üvet · Yıldız Technical University',
+  'pr.a.adv': 'Advisor: Prof. Dr. Hüseyin Üvet · Yildiz Technical University',
   'c.arch': 'System architecture',
   'c.cl': 'Closed-loop control',
   'c.ip': 'Image processing',
@@ -236,12 +236,12 @@ const CV = { tr: 'assets/Fatih_Ozturk_CV_tr.pdf', en: 'assets/Fatih_Ozturk_CV_en
   const textEls = [...document.querySelectorAll('[data-i18n]')];
   const attrEls = [...document.querySelectorAll('[data-i18n-attr]')];
   // Türkçe orijinalleri sakla
-  textEls.forEach(el => { el.__tr = el.innerHTML; });
+  textEls.forEach(el => { el.__tr = el.dataset.tr || el.innerHTML; });
   attrEls.forEach(el => {
     el.__trAttr = {};
     el.dataset.i18nAttr.split(';').forEach(pair => {
       const [attr] = pair.split(':');
-      el.__trAttr[attr] = el.getAttribute(attr);
+      el.__trAttr[attr] = el.dataset.tr || el.getAttribute(attr);
     });
   });
 
@@ -267,13 +267,13 @@ const CV = { tr: 'assets/Fatih_Ozturk_CV_tr.pdf', en: 'assets/Fatih_Ozturk_CV_en
     root.classList.remove('i18n-pending');
   }
 
-  let current = window.__lang === 'en' ? 'en' : 'tr';
+  let current = window.__lang === 'tr' ? 'tr' : 'en';
   apply(current);
 
   btn.addEventListener('click', () => {
     current = current === 'en' ? 'tr' : 'en';
     apply(current);
-    try { localStorage.setItem('lang', current); } catch (e) {}
+    try { sessionStorage.setItem('lang', current); } catch (e) {}
     const url = new URL(location.href);
     if (url.searchParams.has('lang')) { url.searchParams.set('lang', current); history.replaceState(null, '', url); }
   });

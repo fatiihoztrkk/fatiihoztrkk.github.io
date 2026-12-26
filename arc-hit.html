@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="ah.meta.title">ARC-HIT: Robotik Atış Standardizasyon Sistemi · Fatih Öztürk</title>
-  <meta name="description" data-i18n-attr="content:ah.meta.desc" content="ARC-HIT: oku her seferinde aynı açı ve kuvvetle atarak kusurlu okları tespit eden, yapay zekâ destekli robotik atış standardizasyon sistemi. Mekanik, elektronik, kinematik ve arayüz.">
+  <title data-i18n="ah.meta.title" data-tr="ARC-HIT: Robotik Atış Standardizasyon Sistemi · Fatih Öztürk">ARC-HIT: Robotic Shot Standardisation System · Fatih Öztürk</title>
+  <meta name="description" data-i18n-attr="content:ah.meta.desc" data-tr="ARC-HIT: oku her seferinde aynı açı ve kuvvetle atarak kusurlu okları tespit eden, yapay zekâ destekli robotik atış standardizasyon sistemi. Mekanik, elektronik, kinematik ve arayüz." content="ARC-HIT: an AI-assisted robotic archery platform that shoots every arrow at the same angle and force to detect defective arrows. Mechanics, electronics, kinematics and interface.">
   <meta name="author" content="Fatih Öztürk">
-  <meta property="og:title" content="ARC-HIT: Robotik Atış Standardizasyon Sistemi">
-  <meta property="og:description" content="Yapay zekâ destekli robotik atış standardizasyon sistemi · TÜBİTAK 2209-B · Yıldız Teknik Üniversitesi Mekatronik">
+  <meta property="og:title" content="ARC-HIT: Robotic Shot Standardisation System">
+  <meta property="og:description" content="AI-assisted robotic shot standardisation system · TÜBİTAK 2209-B · Yildiz Technical University Mechatronics">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.fatihozturk.net/arc-hit.html">
   <meta property="og:image" content="https://www.fatihozturk.net/assets/arc-hit/hero-corridor.webp">
@@ -24,9 +24,9 @@
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
     (function () {
       var q = new URLSearchParams(location.search).get('lang'), saved = null;
-      try { saved = localStorage.getItem('lang'); } catch (e) {}
-      var lang = (q === 'en' || q === 'tr') ? q : saved || ((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
-      window.__lang = lang;
+      try { saved = sessionStorage.getItem('lang'); localStorage.removeItem('lang'); } catch (e) {}
+      var lang = (q === 'en' || q === 'tr') ? q : saved || 'en';   // varsayılan her zaman İngilizce
+      window.__lang = document.documentElement.lang = lang;
       if (lang === 'en') document.documentElement.classList.add('i18n-pending');
     })();
   </script>
@@ -825,7 +825,7 @@
   </div>
 
   <script src="arc-hit.i18n.js?v=10"></script>
-  <script src="i18n.js?v=30"></script>
+  <script src="i18n.js?v=31"></script>
   <script src="main.js?v=10"></script>
   <script src="range.js?v=3"></script>
   <script src="arc-hit.js?v=1"></script>

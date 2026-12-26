@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="ra.meta.title">LLM Kod Ajanı için RL ile Strateji Seçimi · Fatih Öztürk</title>
-  <meta name="description" data-i18n-attr="content:ra.meta.desc" content="Yerel bir LLM kod ajanının her görevde hangi üretim ayarını kullanacağını Thompson örneklemeli bağlamsal bandit ile seçen pekiştirmeli öğrenme karar mekanizması.">
+  <title data-i18n="ra.meta.title" data-tr="LLM Kod Ajanı için RL ile Strateji Seçimi · Fatih Öztürk">RL-Based Strategy Selection for an LLM Coding Agent · Fatih Öztürk</title>
+  <meta name="description" data-i18n-attr="content:ra.meta.desc" data-tr="Yerel bir LLM kod ajanının her görevde hangi üretim ayarını kullanacağını Thompson örneklemeli bağlamsal bandit ile seçen pekiştirmeli öğrenme karar mekanizması." content="A reinforcement learning decision layer that uses a Thompson sampling contextual bandit to choose which generation setting a local LLM coding agent should use for each task.">
   <meta name="author" content="Fatih Öztürk">
-  <meta property="og:title" content="Yerel LLM Kod Ajanı için RL ile Strateji Seçimi">
-  <meta property="og:description" content="Thompson örneklemeli bağlamsal bandit ile yerel LLM kod ajanında üretim ayarı seçimi">
+  <meta property="og:title" content="RL-Based Strategy Selection for a Local LLM Coding Agent">
+  <meta property="og:description" content="Choosing generation settings for a local LLM coding agent with a Thompson sampling contextual bandit">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.fatihozturk.net/rl-coding-agent.html">
-  <meta property="og:image" content="https://www.fatihozturk.net/assets/og/rl.jpg">
+  <meta property="og:image" content="https://www.fatihozturk.net/assets/og/rl-en.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -30,9 +30,9 @@
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
     (function () {
       var q = new URLSearchParams(location.search).get('lang'), saved = null;
-      try { saved = localStorage.getItem('lang'); } catch (e) {}
-      var lang = (q === 'en' || q === 'tr') ? q : saved || ((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
-      window.__lang = lang;
+      try { saved = sessionStorage.getItem('lang'); localStorage.removeItem('lang'); } catch (e) {}
+      var lang = (q === 'en' || q === 'tr') ? q : saved || 'en';   // varsayılan her zaman İngilizce
+      window.__lang = document.documentElement.lang = lang;
       if (lang === 'en') document.documentElement.classList.add('i18n-pending');
     })();
   </script>
@@ -363,7 +363,7 @@ Episode 3:  2 steps, Total Reward:   0.00
   </footer>
 
   <script src="rl.i18n.js?v=1"></script>
-  <script src="i18n.js?v=30"></script>
+  <script src="i18n.js?v=31"></script>
   <script src="main.js?v=10"></script>
   <script src="rl.js?v=1"></script>
 </body>

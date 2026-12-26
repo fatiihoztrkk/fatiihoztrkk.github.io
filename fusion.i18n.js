@@ -1,5 +1,9 @@
 /* Kamera-Lidar Füzyonu sayfası: İngilizce metinler (i18n.js tarafından birleştirilir) */
 window.EN_PAGE = {
+  'lf.e.c1': '# state transition (dt = 0.1 s)',
+  'lf.e.c2': '# update',
+  'lf.e.c3': '# innovation',
+  'lf.e.c4': '# Kalman gain',
   'lf.meta.title': 'Camera-Lidar Fusion · Fatih Öztürk',
   'lf.meta.desc': 'A multi-object tracking pipeline that fuses camera and lidar data on the Waymo Open Dataset: 3D object detection, extended Kalman filter, track management, data association, sensor fusion and a safety score.',
   'lf.home': 'Fatih Öztürk · home',

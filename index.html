@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="meta.title">Fatih Öztürk · Mekatronik Mühendisi</title>
-  <meta name="description" data-i18n-attr="content:meta.desc" content="Fatih Öztürk · Mekatronik sistemlerde deneyimli mühendis. Sistem mimarisi, gömülü sistemler, robotik ve bilgisayarlı görü.">
+  <title data-i18n="meta.title" data-tr="Fatih Öztürk · Mekatronik Mühendisi">Fatih Öztürk · Mechatronics Engineer</title>
+  <meta name="description" data-i18n-attr="content:meta.desc" data-tr="Fatih Öztürk · Mekatronik sistemlerde deneyimli mühendis. Sistem mimarisi, gömülü sistemler, robotik ve bilgisayarlı görü." content="Fatih Öztürk · Mechatronics engineer experienced in mechatronic systems: system architecture, embedded systems, robotics and computer vision.">
   <meta name="author" content="Fatih Öztürk">
-  <meta property="og:title" content="Fatih Öztürk · Mekatronik Mühendisi">
-  <meta property="og:description" content="Sistem mimarisini kurgulayan ve onu çalışır donanıma dönüştüren mekatronik mühendisi.">
+  <meta property="og:title" content="Fatih Öztürk · Mechatronics Engineer">
+  <meta property="og:description" content="Mechatronics engineer who takes systems from architecture to working hardware.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.fatihozturk.net/">
-  <meta property="og:image" content="https://www.fatihozturk.net/assets/og/home.jpg">
+  <meta property="og:image" content="https://www.fatihozturk.net/assets/og/home-en.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,9 +26,9 @@
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
     (function () {
       var q = new URLSearchParams(location.search).get('lang'), saved = null;
-      try { saved = localStorage.getItem('lang'); } catch (e) {}
-      var lang = (q === 'en' || q === 'tr') ? q : saved || ((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
-      window.__lang = lang;
+      try { saved = sessionStorage.getItem('lang'); localStorage.removeItem('lang'); } catch (e) {}
+      var lang = (q === 'en' || q === 'tr') ? q : saved || 'en';   // varsayılan her zaman İngilizce
+      window.__lang = document.documentElement.lang = lang;
       if (lang === 'en') document.documentElement.classList.add('i18n-pending');
     })();
   </script>
@@ -37,9 +37,9 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Fatih Öztürk",
-    "jobTitle": "Mekatronik Mühendisi",
+    "jobTitle": "Mechatronics Engineer",
     "url": "https://www.fatihozturk.net/",
-    "alumniOf": "Yıldız Teknik Üniversitesi",
+    "alumniOf": "Yildiz Technical University",
     "sameAs": ["https://www.linkedin.com/in/fatiihozturk", "https://github.com/fatiihoztrkk"]
   }
   </script>
@@ -649,7 +649,7 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=30"></script>
+  <script src="i18n.js?v=31"></script>
   <script src="sys.js?v=9"></script>
   <script src="main.js?v=10"></script>
 </body>
