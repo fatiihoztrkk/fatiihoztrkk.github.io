@@ -241,6 +241,8 @@
   buttons.forEach(b => b.addEventListener('click', () => { stop(); go(+b.dataset.go); }));
   document.getElementById('sysReplay').addEventListener('click', () => { play(1); buttons[0].focus({ preventScroll: true }); });
 
+  document.getElementById('sysPause').addEventListener('click', () => { if (on) stop(); else play(+sys.dataset.s); });
+
   if (reduce) { go(5); return; }
   go(1);
   requestAnimationFrame(() => requestAnimationFrame(() => sys.classList.add('is-ready')));

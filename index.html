@@ -10,13 +10,17 @@
   <meta property="og:description" content="Sistem mimarisini kurgulayan ve onu çalışır donanıma dönüştüren mekatronik mühendisi.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.fatihozturk.net/">
+  <meta property="og:image" content="https://www.fatihozturk.net/assets/og/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.fatihozturk.net/">
   <link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=13">
-  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="theme.css?v=12">
   <script>
     document.documentElement.classList.add('js');
     document.documentElement.dataset.theme = 'light'; try { localStorage.removeItem('theme'); } catch (e) {}
@@ -132,12 +136,16 @@
             <li><button type="button" data-go="5" aria-expanded="true"><i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span data-i18n="sy.5">Çalışan sistem</span></button>
               <div class="sys__d"><div><p data-i18n="sy.5d">Dört katman,<br>tek robot: ARC-HIT.</p><small><a href="arc-hit.html" data-i18n="sy.go">Projeyi incele</a><button type="button" id="sysReplay" data-i18n="sy.re">Baştan oynat</button></small></div></div></li>
           </ol>
+          <button type="button" class="sys__pp" id="sysPause">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="pp-a" d="M6 5h4v14H6zM14 5h4v14h-4z"/><path class="pp-b" d="M7 4.5v15l12-7.5z"/></svg>
+            <span class="pp-a" data-i18n="sy.pa">Duraklat</span><span class="pp-b" data-i18n="sy.pl">Oynat</span>
+          </button>
         </div>
       </div>
 
       <div class="wrap">
         <dl class="stats">
-          <div><dt data-i18n="st.1">Araştırma deneyimi</dt><dd data-count="3">3</dd><span data-i18n="st.1b">Yıl · <a class="lab" href="https://asillab.com" target="_blank" rel="noopener" title="Advanced Systems &amp; Invention Laboratories">ASIL</a></span></div>
+          <div><dt data-i18n="st.1">ARC-HIT grupman çapı</dt><dd><b data-count="42">42</b> <i>mm</i></dd><span data-i18n="st.1b">18 m mesafe, 150 atış ortalaması</span></div>
           <div><dt data-i18n="st.2">Yönetilen ekip</dt><dd data-count="20">20</dd><span data-i18n="st.2b">Kişilik araştırma ekibi</span></div>
           <div><dt data-i18n="st.3">Yayın &amp; bildiri</dt><dd data-count="4">4</dd><span>MEKON · arXiv · medRxiv</span></div>
           <div><dt data-i18n="st.4">Lisans derecesi</dt><dd>3.47</dd><span data-i18n="st.4b">GANO · Bölüm 3.sü</span></div>
@@ -159,6 +167,8 @@
           </div>
         </div>
 
+        <div class="about__side">
+        <img class="about__photo" src="assets/fatih-ozturk.webp" width="960" height="720" loading="lazy" alt="Fatih Öztürk">
         <aside class="edu" aria-label="Eğitim" data-i18n-attr="aria-label:edu.t">
           <h3 class="edu__title" data-i18n="edu.t">Eğitim</h3>
           <div class="edu__item">
@@ -181,6 +191,7 @@
             <span data-i18n="edu.lang2">Türkçe (ana dil) · İngilizce (ileri)</span>
           </div>
         </aside>
+        </div>
       </div>
     </section>
 
@@ -425,6 +436,7 @@
             <h3 data-i18n="sk.1">Mekanik &amp; Üretim</h3>
             <p data-i18n="sk.1p">Mekanizma tasarımı, hassas konumlandırma, prototip imalatı.</p>
             <ul class="chips"><li>SolidWorks</li><li>Fusion 360</li><li>CNC / CAM</li><li data-i18n="sk.3d">3B baskı</li></ul>
+            <p class="layer__use"><span data-i18n="sk.use">Kullandığım yer</span><a href="arc-hit.html">ARC-HIT</a><a href="posture.html" data-i18n="u.ps">Duruş analizi</a><a href="#deneyim" data-i18n="u.en">Enlighter stajı</a></p>
           </article>
           <article class="layer reveal">
             <div class="layer__head">
@@ -434,6 +446,7 @@
             <h3 data-i18n="sk.2">Elektronik &amp; PCB</h3>
             <p data-i18n="sk.2p">İzole güç hatları, motor sürme, gürültüye dayanıklı kart tasarımı.</p>
             <ul class="chips"><li>KiCad</li><li>Proteus</li><li data-i18n="sk.pcb">PCB tasarımı</li><li>PLC</li></ul>
+            <p class="layer__use"><span data-i18n="sk.use">Kullandığım yer</span><a href="arc-hit.html#kart" data-i18n="u.pcb">ARC-HIT kontrol kartı</a></p>
           </article>
           <article class="layer reveal">
             <div class="layer__head">
@@ -443,6 +456,7 @@
             <h3 data-i18n="sk.3">Gömülü Sistemler &amp; Kontrol</h3>
             <p data-i18n="sk.3p">Bare-metal yazılım, haberleşme mimarisi, kapalı çevrim kontrol.</p>
             <ul class="chips"><li>STM32 (HAL / register)</li><li>C · C++</li><li>CAN Bus</li><li>MATLAB / Simulink</li><li>Linux</li></ul>
+            <p class="layer__use"><span data-i18n="sk.use">Kullandığım yer</span><a href="arc-hit.html">ARC-HIT</a><a href="#deneyim" data-i18n="u.ta">TAAC stajı</a></p>
           </article>
           <article class="layer reveal">
             <div class="layer__head">
@@ -452,6 +466,7 @@
             <h3 data-i18n="sk.5">Robotik &amp; Otonom Sistemler</h3>
             <p data-i18n="sk.5p">Robot modelleme ve simülasyon, sensör füzyonu, durum kestirimi.</p>
             <ul class="chips"><li>ROS · ROS2</li><li>Gazebo</li><li>URDF</li><li>RViz</li><li data-i18n="sk.fus">Sensör füzyonu</li><li data-i18n="c.ekf">Kalman filtresi</li></ul>
+            <p class="layer__use"><span data-i18n="sk.use">Kullandığım yer</span><a href="camera-lidar-fusion.html" data-i18n="u.fu">Kamera-lidar füzyonu</a><a href="ros-ball-chaser.html">ROS Ball Chaser</a></p>
           </article>
           <article class="layer reveal">
             <div class="layer__head">
@@ -461,6 +476,7 @@
             <h3 data-i18n="sk.4">Yapay Zekâ &amp; Bilgisayarlı Görü</h3>
             <p data-i18n="sk.4p">Gerçek zamanlı görüntü işleme, nesne tespiti, derin öğrenme.</p>
             <ul class="chips"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>YOLO</li><li>PyTorch</li><li>TensorFlow · Keras</li></ul>
+            <p class="layer__use"><span data-i18n="sk.use">Kullandığım yer</span><a href="posture.html" data-i18n="u.ps">Duruş analizi</a><a href="camera-lidar-fusion.html" data-i18n="u.fu">Kamera-lidar füzyonu</a><a href="ecg-anomaly.html" data-i18n="u.ec">EKG tespiti</a><a href="rl-coding-agent.html" data-i18n="u.rl">RL kod ajanı</a></p>
           </article>
         </div>
         </div>
@@ -646,8 +662,8 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=28"></script>
-  <script src="sys.js?v=8"></script>
+  <script src="i18n.js?v=29"></script>
+  <script src="sys.js?v=9"></script>
   <script src="main.js?v=10"></script>
 </body>
 </html>

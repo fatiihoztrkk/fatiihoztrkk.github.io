@@ -423,3 +423,36 @@ h3 { font-weight: 700; letter-spacing: -.012em; }
   ::view-transition-new(root) { animation: iris .55s cubic-bezier(.6, 0, .2, 1); }
   @keyframes iris { from { clip-path: circle(0 at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
 }
+
+/* ---------- Giriş: duraklat düğmesi ---------- */
+.sys__pp { z-index: 3; position: absolute; bottom: 28px; right: max(24px, calc((100vw - 1296px) / 2)); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 2px solid currentColor; border-radius: 999px; background: none; color: var(--c); font: 700 .95rem var(--font); cursor: pointer; }
+.sys[data-s="5"] .sys__pp, .sys.is-auto .pp-b, .sys:not(.is-auto) .pp-a { display: none; }
+.home .stats dd b { font-weight: inherit; } .home .stats dd i { font-size: .45em; font-style: normal; letter-spacing: 0; }
+
+/* ---------- Hakkımda: fotoğraf ---------- */
+.about__side { display: grid; gap: 20px; }
+.about__photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: var(--radius); }
+
+/* ---------- Yetkinlikler: kullanıldığı işler ---------- */
+.home .layer__head { grid-row: 1 / 5; }
+.home .layer .layer__use { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 10px; font-size: 1rem; }
+.layer__use a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.layer__use a:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Telefon: kısa proje kartları ---------- */
+@media (max-width: 640px) {
+  .sys__pp { bottom: 18px; right: 24px; }
+  .home .project-grid { gap: 0; }
+  .home .card { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; align-items: start; padding: 24px 0 14px; border-top: 1px solid var(--line); }
+  .home .card__body { display: contents; }
+  .home .card__media, .home .card__art { grid-row: 1 / 3; width: 112px; aspect-ratio: 1; }
+  .home .card .project__meta { display: block; margin: 0 0 4px; }
+  .home .card .project__date { display: block; }
+  .home .card h3 { font-size: 1.2rem; line-height: 1.22; margin: 0; }
+  .home .card__body > p, .home .card .more, .home .card .project__cta { grid-column: 1 / -1; }
+  .home .card__body > p { margin: 14px 0 6px; font-size: 1rem; }
+  .home .layer { padding: 22px 0; }
+  .home .layer .layer__use { gap: 0 16px; margin-top: 8px; } .layer__use a { min-height: 32px; } .layer__use span { flex-basis: 100%; }
+  .home .card .more, .home .card .chips, .home .card .project__vtag { display: none; }
+  .home .card .project__cta { justify-self: start; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+}
